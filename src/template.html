@@ -116,7 +116,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer;text-decoration:none}
 .btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .field{display:grid;gap:4px;margin:0 0 12px}
-.field select,.field input[type=number]{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 10px;width:100%}
+.field select,.field input[type=number]{font-weight:600;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 10px;width:100%}
 .big{font-size:2rem;font-weight:800;color:var(--accent);line-height:1.1}
 .qopt{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
 .qopt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--surface))}
@@ -199,7 +199,9 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
   ul{padding-left:1.25em}
   .steps>li{padding:0 0 16px}.steps>li::after{display:none}.steps>li::before{width:32px;height:32px}
   .steps>li>h3{display:flex;align-items:center;min-height:32px;padding-left:42px;margin-bottom:6px}
-  #tankSvg{width:84px}}
+  #tankSvg{width:84px}
+  .card .fig.inset{margin-left:-10px;margin-right:-10px;padding:6px 4px}}
+@media (max-width:380px){.fig{padding:8px 2px}.fig figcaption,.fig>h3,.fig .ctl,.fig .status{margin-left:6px;margin-right:6px}}
 </style>
 
 <header class="top">

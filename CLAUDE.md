@@ -6,7 +6,8 @@ Follow these on every change. They come from the owner's requests.
 - Most readers use a phone. Check every change at 360–390 px wide, light and dark.
 - **Font size:** body text 17 px (17.5 px under 600 px wide). Secondary text (captions, legends, hints, tables, tabs, pills) no smaller than about 15 px (.95rem). No sideways scrolling.
 - **Font weight:** body 450, Chinese 500 (`--w-body`); headings 800, card titles 700, buttons, tabs and chips 600–700. No thin text.
-- **Words inside pictures (SVG):** pictures shrink to about 70% on a phone, so set SVG labels at 16–19 px in the viewBox.
+- **Words inside pictures (SVG):** labels must show at 15 px or more on a 390 px phone. A picture shows at about 352 px wide there, so the font size in the viewBox must be at least 15 × viewBox width ÷ 352: 16 for a 360-wide picture, 18 for 400, 19 for 440, 21 for 480. Wrap long labels onto two lines rather than shrink them.
+- Form fields (calculator dropdowns and number box) show their value at weight 600.
 - **Light mode is paper white:** cards `#FBFAF5` on a soft paper page `#F1EDE3`, as in Soil Recovery. Never pure white, except behind the QR code (it must stay `#fff` to scan).
 - **No wasted width on phones:** a card's icon sits beside its title, and the text below runs the full card width (never an icon column beside the text). On phones every table becomes a stacked list: the first cell in bold, the other cells below it (labelled with their column name when the table has 3 or more columns; a source-only cell sits beside the first cell). Numbered steps put the number beside the step title, with the text at full width. On wider screens tables stay tables. Words in a picture's box must fit inside it; long labels go on two lines.
 - **Pictures** are drawn in the app as SVG (no image files, so they work offline and follow light/dark). They show only facts the text already cites, carry a cited caption, and are called teaching sketches when they are not to scale. Current set: Overview cycle; How it is made: kiln slider, yield bars (step 6), bamboo-pole condenser, a drawing on each kiln card; Refining: five-step strip, settling jar, pH scale; What is in it: compound bars, where the compounds come from, use-dose plant; Farm uses: farm map (tap a label to jump to its card), liquid calcium steps, charcoal vs ash; calculator tank; Safety gear. Prefer a picture to a paragraph when a page feels text-heavy.
@@ -31,7 +32,7 @@ Follow these on every change. They come from the owner's requests.
 - Keep the Woo Brothers share box (QR, WhatsApp, Copy, "More apps: Woo Brothers · woobrothers.my").
 
 ## Before pushing
-Run `python3 build.py`, then `node tests/app-test.js index.html`, `node tests/back-test.js index.html` and `node tests/offline-test.js`. Publish by pushing to `main` (GitHub Pages).
+Run `python3 build.py`, then `node tests/app-test.js index.html`, `node tests/back-test.js index.html`, `node tests/text-test.js index.html` (text size, weight and labels inside pictures, in all three languages) and `node tests/offline-test.js`. Publish by pushing to `main` (GitHub Pages).
 
 ## Research notes
 - `docs/research/calcium.md`: evidence behind the liquid calcium card (shells or GML steeped in wood vinegar). No crop trial of the wood-vinegar version exists; keep the card's "Do not claim" limits when editing it.

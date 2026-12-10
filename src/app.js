@@ -208,13 +208,13 @@ function wrap2(t, max = 14) {
   return [t.slice(0, at + (t[at] === " " ? 0 : 1)).trim(), t.slice(at + 1).trim()];
 }
 // a centred label of one or two lines; y is the first baseline
-const lbl = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 16}" font-weight="${o.w || 600}" text-anchor="${o.a || "middle"}" fill="${o.fill || "var(--ink)"}">${wrap2(t, o.max || 14).map((s, i) => `<tspan x="${x}" dy="${i ? 19 : 0}">${esc(s)}</tspan>`).join("")}</text>`;
+const lbl = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 16}" font-weight="${o.w || 600}" text-anchor="${o.a || "middle"}" fill="${o.fill || "var(--ink)"}">${wrap2(t, o.max || 14).map((s, i) => `<tspan x="${x}" dy="${i ? Math.round((o.size || 16) * 1.2) : 0}">${esc(s)}</tspan>`).join("")}</text>`;
 // four numbered panels in a 2 × 2 grid (calcium steps, safety)
 function panels4(draw, labels, numbered) {
   return [0, 1, 2, 3].map(i => {
     const x = 5 + (i % 2) * 180, y = 5 + Math.floor(i / 2) * 184;
     return `<g transform="translate(${x} ${y})"><rect width="170" height="176" rx="14" fill="var(--surface2)" stroke="var(--line)"/>
-      ${numbered ? `<circle cx="20" cy="20" r="13" fill="var(--accent)"/><text x="20" y="25.5" font-size="15" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${i + 1}</text>` : ""}
+      ${numbered ? `<circle cx="20" cy="20" r="14" fill="var(--accent)"/><text x="20" y="25.8" font-size="16" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${i + 1}</text>` : ""}
       ${draw[i]}${lbl(85, wrap2(labels[i], 17).length > 1 ? 140 : 150, labels[i], { max: 17 })}</g>`;
   }).join("");
 }
@@ -239,12 +239,12 @@ function condSVG(f) {
     ${drips}
     <path d="M208 168 h56 v40 a6 6 0 0 1 -6 6 h-44 a6 6 0 0 1 -6 -6z" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>
     <rect x="211" y="196" width="50" height="15" rx="3" fill="#C98A3A"/>
-    ${lbl(236, 232, f.collector, { w: 500, size: 15 })}
+    ${lbl(236, 232, f.collector, { w: 500, size: 16 })}
     ${lbl(214, 46, f.pole, { max: 22 })}
     <path d="M${jx} ${jy - 13} L${jx + 14} ${jy - 30}" stroke="var(--muted)" stroke-width="1.5"/>
-    ${lbl(jx + 18, jy - 34, f.joint, { a: "start", w: 500, size: 15 })}
+    ${lbl(jx + 18, jy - 34, f.joint, { a: "start", w: 500, size: 16 })}
     <path d="M${holes[0][0] - 5} ${holes[0][1] + 8} L160 136" stroke="var(--muted)" stroke-width="1.5"/>
-    ${lbl(152, 154, f.holes, { w: 500, size: 15, max: 12 })}
+    ${lbl(152, 154, f.holes, { w: 500, size: 16, max: 12 })}
   </svg>`;
 }
 
@@ -257,15 +257,15 @@ function charAshSVG(f) {
     <rect x="112" y="10" width="136" height="24" rx="10" fill="#7FAE54"/>
     ${[150, 210].map(x => `<rect x="${x - 3}" y="9" width="6" height="26" rx="2" fill="#4E7F33"/>`).join("")}
     ${lbl(180, 58, f.bamboo)}
-    ${arrow(150, 66, 104, 118)}${arrow(210, 66, 256, 118)}
-    ${lbl(52, 84, f.kiln, { w: 500, size: 15, max: 11 })}
-    ${lbl(308, 84, f.open, { w: 500, size: 15, max: 11 })}
+    ${arrow(166, 66, 124, 116)}${arrow(194, 66, 236, 116)}
+    ${lbl(60, 84, f.kiln, { w: 500, size: 16, max: 11 })}
+    ${lbl(300, 84, f.open, { w: 500, size: 16, max: 11 })}
     ${chunk(70, 150, -8)}${chunk(110, 158, 12)}${chunk(88, 176, -20)}
     <path d="M222 190 Q232 146 270 140 Q308 146 318 190 Z" fill="#B9B3AA"/>
     ${[[248, 168], [266, 156], [286, 172], [300, 182], [258, 182], [276, 178]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2" fill="#E8E4DD"/>`).join("")}
     ${lbl(90, 214, f.charcoal, { w: 800, size: 17, max: 18 })}${lbl(270, 214, f.ash, { w: 800, size: 17, max: 18 })}
-    ${lbl(90, 236, f.charcoalNote, { w: 500, size: 15, max: 16, fill: "var(--muted)" })}
-    ${lbl(270, 236, f.ashNote, { w: 500, size: 15, max: 16, fill: "var(--muted)" })}
+    ${lbl(90, 236, f.charcoalNote, { w: 500, size: 16, max: 16, fill: "var(--muted)" })}
+    ${lbl(270, 236, f.ashNote, { w: 500, size: 16, max: 16, fill: "var(--muted)" })}
   </svg>`;
 }
 
@@ -324,8 +324,8 @@ function yieldSVG(f) {
     <text x="22" y="86" font-size="24" text-anchor="middle">⬛</text>${bar(66, 22.3 / 90, "#3A332D")}${lbl(x0 + W * 22.3 / 90 + 8, 85, f.charcoal + " · 22.3 kg", { a: "start", max: 40 })}
     <text x="22" y="138" font-size="24" text-anchor="middle">🧪</text>${bar(118, 2.24 / 90, "#C98A3A")}${lbl(x0 + 14, 137, f.vinegar + " · 2.24 L", { a: "start", max: 40 })}
     <path d="M${x0 + W * .3} 150 V160" stroke="var(--accent)" stroke-width="2.5"/><path d="M${x0 + W * .3} 186 V194" stroke="var(--accent)" stroke-width="3"/>
-    ${lbl(x0 + W * .3, 176, f.theory + " · 30%", { max: 40, w: 500, size: 15, fill: "var(--muted)" })}
-    <path d="M${x0} 190 H${x0 + W}" stroke="var(--line)" stroke-width="2"/>${[0, .25, .5, .75, 1].map(p => `<path d="M${x0 + W * p} 186 v8" stroke="var(--line)" stroke-width="2"/><text x="${x0 + W * p}" y="210" font-size="15" text-anchor="${p === 1 ? "end" : "middle"}" fill="var(--muted)">${p * 100}%</text>`).join("")}
+    ${lbl(x0 + W * .3, 176, f.theory + " · 30%", { max: 40, w: 500, size: 16, fill: "var(--muted)" })}
+    <path d="M${x0} 190 H${x0 + W}" stroke="var(--line)" stroke-width="2"/>${[0, .25, .5, .75, 1].map(p => `<path d="M${x0 + W * p} 186 v8" stroke="var(--line)" stroke-width="2"/><text x="${x0 + W * p}" y="210" font-size="16" text-anchor="${p === 1 ? "end" : "middle"}" fill="var(--muted)">${p * 100}%</text>`).join("")}
   </svg>`;
 }
 
@@ -341,8 +341,8 @@ function flowSVG(f) {
     ${[0, 1, 2, 3].map(i => `<path d="M${36 + i * 72 + 26} 40 h18" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ahf)"/>`).join("")}
     <defs><marker id="ahf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
     ${icons.map((ic, i) => `<g transform="translate(${36 + i * 72} 40)"><circle r="30" fill="var(--surface2)" stroke="var(--line)"/>${ic}</g>
-      <circle cx="${36 + i * 72 - 22}" cy="16" r="10" fill="var(--accent)"/><text x="${36 + i * 72 - 22}" y="21" font-size="13" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${i + 1}</text>
-      ${lbl(36 + i * 72, 96, f.steps[i], { max: 8, size: 15 })}`).join("")}
+      <circle cx="${36 + i * 72 - 22}" cy="16" r="12" fill="var(--accent)"/><text x="${36 + i * 72 - 22}" y="21.8" font-size="16" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${i + 1}</text>
+      ${lbl(36 + i * 72, 96, f.steps[i], { max: 8, size: 16 })}`).join("")}
   </svg>`;
 }
 
@@ -351,14 +351,14 @@ function phSVG(f) {
   const x = p => 20 + p * 320 / 7, cols = ["#C0392B", "#D35400", "#E67E22", "#F1C40F", "#C9D44A", "#8CC152", "#5BB55B"];
   return `<svg viewBox="0 0 360 178" role="img" aria-label="${esc(f.caption)}">
     ${cols.map((c, i) => `<rect x="${x(i)}" y="74" width="${320 / 7 + .5}" height="30" fill="${c}"/>`).join("")}
-    ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<text x="${x(i)}" y="124" font-size="15" text-anchor="middle" fill="var(--muted)">${i}</text>`).join("")}
+    ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<text x="${x(i)}" y="124" font-size="16" text-anchor="middle" fill="var(--muted)">${i}</text>`).join("")}
     <path d="M${x(1.5)} 60 V68 H${x(3.7)} V60" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
-    ${lbl(x(2.6), 52, f.standard + " 1.5–3.7", { max: 40, size: 15, w: 600 })}
+    ${lbl(x(2.6), 52, f.standard + " 1.5–3.7", { max: 40, size: 16, w: 600 })}
     <rect x="${x(2)}" y="80" width="${x(4) - x(2)}" height="18" rx="9" fill="none" stroke="#fff" stroke-width="3"/>
     <path d="M${x(3)} 104 V140" stroke="var(--ink)" stroke-width="2"/>
-    ${lbl(x(3), 158, f.typical + " 2–4", { max: 40, size: 15 })}
-    ${lbl(x(7) - 4, 158, f.neutral, { a: "end", max: 40, size: 15, w: 500, fill: "var(--muted)" })}
-    ${lbl(x(0), 22, "← " + f.acid, { a: "start", max: 40, size: 15, w: 500, fill: "var(--muted)" })}
+    ${lbl(x(3), 158, f.typical + " 2–4", { max: 40, size: 16 })}
+    ${lbl(x(7) - 4, 158, f.neutral, { a: "end", max: 40, size: 16, w: 500, fill: "var(--muted)" })}
+    ${lbl(x(0), 22, "← " + f.acid, { a: "start", max: 40, size: 16, w: 500, fill: "var(--muted)" })}
   </svg>`;
 }
 
@@ -435,14 +435,14 @@ function drawKiln() {
     ${puffs}
     <path d="M132 86 L360 150" stroke="#C9A36B" stroke-width="14" stroke-linecap="round"/>
     <path d="M132 86 L360 150" stroke="#2F6B2A" stroke-width="3" stroke-dasharray="6 10" opacity=".8"/>
-    <text x="246" y="100" font-size="17" text-anchor="middle" fill="var(--ink)" transform="rotate(15 246 100)">${esc(f.condenser)}</text>
+    <text x="246" y="100" font-size="21" font-weight="600" text-anchor="middle" fill="var(--ink)" transform="rotate(15 246 100)">${esc(f.condenser)}</text>
     <circle cx="360" cy="160" r="4" fill="#C98A2B" class="${on ? "drip" : ""}" opacity="${on ? 1 : 0}"/>
     <rect x="330" y="166" width="60" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
     <rect x="333" y="${219 - fillH}" width="54" height="${fillH}" rx="5" fill="#B86A1E" opacity=".85"/>
-    <text x="360" y="244" font-size="17" text-anchor="middle" fill="var(--ink)">${esc(f.jar)}</text>
-    <text x="120" y="238" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">${esc(f.kiln)}</text>
+    <text x="360" y="244" font-size="21" font-weight="600" text-anchor="middle" fill="var(--ink)">${esc(f.jar)}</text>
+    <text x="150" y="224" font-size="21" text-anchor="middle" fill="#fff" font-weight="700">${esc(f.kiln)}</text>
     <g transform="translate(392 26)"><rect width="80" height="38" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="40" y="26" font-size="19" font-weight="800" text-anchor="middle" fill="var(--accent)">${t} °C</text></g>
+    <text x="40" y="26" font-size="23" font-weight="800" text-anchor="middle" fill="var(--accent)">${t} °C</text></g>
     <path d="M400 47 L140 60" stroke="var(--muted)" stroke-dasharray="3 4"/>
   </svg>`;
   $("#kilnRead").textContent = t + " °C";
@@ -457,7 +457,7 @@ function drawJar() {
   const top = 40, bot = 220, H = bot - top;
   const oilH = 14 * k, tarH = 30 * k, midTop = top + oilH, midH = H - oilH - tarH;
   const murk = 0.85 - 0.6 * k;
-  const lab = (y, txt, show) => show ? `<path d="M232 ${y} H262" stroke="var(--muted)"/><text x="268" y="${y + 5}" font-size="18" fill="var(--ink)">${esc(txt)}</text>` : "";
+  const lab = (y, txt, show) => show ? `<path d="M232 ${y} H246" stroke="var(--muted)"/>${lbl(252, y + 7 - (wrap2(txt, 15).length - 1) * 11, txt, { a: "start", size: 19, w: 600, max: 15 })}` : "";
   el.innerHTML = `<svg viewBox="0 0 440 250" role="img" aria-label="${esc(f.title)}">
     <rect x="120" y="18" width="80" height="20" rx="4" fill="#5A3210"/>
     <rect x="100" y="${top}" width="120" height="${H}" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>
@@ -488,13 +488,13 @@ function drawMix() {
   const ww = W * water.pct / 100;
   let x = 0;
   const zoom = f.zoom.map((p, i) => { const w = W * p.pct / 100, r = `<rect x="${x}" y="120" width="${w}" height="54" fill="${cols[i]}"/>` + ""; x += w; return r; }).join("");
-  el.innerHTML = `<svg viewBox="0 0 400 206" role="img" aria-label="${esc(f.title)}">
+  el.innerHTML = `<svg viewBox="0 0 400 ${wrap2(f.zoomLabel, 36).length > 1 ? 228 : 206}" role="img" aria-label="${esc(f.title)}">
     <rect x="0" y="10" width="${ww}" height="56" fill="#7FB2D9"/><rect x="${ww}" y="10" width="${W - ww}" height="56" fill="#B86A1E"/>
-    <text x="${ww / 2}" y="45" font-size="17" text-anchor="middle" font-weight="800" fill="#10283A">${esc(water.name)} ~${water.pct}%</text>
-    <text x="${ww + (W - ww) / 2}" y="45" font-size="16" text-anchor="middle" font-weight="800" fill="#fff">~${rest.pct}%</text>
+    <text x="${ww / 2}" y="45" font-size="18" text-anchor="middle" font-weight="800" fill="#10283A">${esc(water.name)} ~${water.pct}%</text>
+    <text x="${ww + (W - ww) / 2}" y="45" font-size="18" text-anchor="middle" font-weight="800" fill="#fff">~${rest.pct}%</text>
     <path d="M${ww} 66 L400 66 L400 120 L0 120 Z" fill="#B86A1E" fill-opacity=".16"/>
     <path d="M${ww} 66 L1.5 120 M398.5 66 L398.5 120" stroke="#B86A1E" stroke-width="3" fill="none"/>
-    <text x="200" y="198" font-size="16" font-weight="600" text-anchor="middle" fill="var(--ink)">${esc(f.zoomLabel)}</text>
+    ${lbl(200, 198, f.zoomLabel, { size: 18, max: 36 })}
     ${zoom}</svg>`;
   $("#mixLegend").innerHTML = f.zoom.map((p, i) => `<span><i style="background:${cols[i]}"></i>${esc(p.name)} ${num(p.pct)}%</span>`).join("");
 }
@@ -518,10 +518,10 @@ function drawDose() {
     ${burn ? `<text x="160" y="${150 - h}" font-size="26" text-anchor="middle">🔥</text>` : ""}
     ${z === 2 ? `<text x="200" y="${150 - h}" font-size="22">✨</text>` : ""}
     <g transform="translate(270 40)">
-      <rect width="190" height="120" rx="12" fill="var(--surface2)" stroke="var(--line)"/>
-      <text x="95" y="34" text-anchor="middle" font-size="17" fill="var(--muted)">${esc(f.mix)}</text>
-      <text x="95" y="74" text-anchor="middle" font-size="30" font-weight="800" fill="var(--accent)">1 : ${r}</text>
-      <text x="95" y="104" text-anchor="middle" font-size="17" fill="var(--muted)">${esc(fill(f.per16, { ml: num(16000 / r) }))}</text>
+      <rect width="196" height="160" rx="12" fill="var(--surface2)" stroke="var(--line)"/>
+      ${lbl(98, 34, f.mix, { size: 21, w: 500, max: 30, fill: "var(--muted)" })}
+      <text x="98" y="80" text-anchor="middle" font-size="34" font-weight="800" fill="var(--accent)">1 : ${r}</text>
+      ${lbl(98, 116, fill(f.per16, { ml: num(16000 / r) }), { size: 21, w: 500, max: 15, fill: "var(--muted)" })}
     </g></svg>`;
   $("#doseRead").textContent = "1 : " + r;
   const st = $("#doseStatus"); st.className = "status " + ["bad", "bad", "ok", "mid"][z];
