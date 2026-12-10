@@ -109,7 +109,9 @@ head = f"""<!doctype html>
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>/* iPhone home-screen app: a light status bar in light mode, a see-through one (white clock over the dark header) in dark mode */
+try{{var t=localStorage.getItem("wv-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark")document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').content="black-translucent";}}catch(e){{}}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Wood Vinegar">
 </head>
