@@ -209,6 +209,13 @@
       "holes": "Small holes before a joint",
       "collector": "Collector",
       "caption": "Teaching sketch of step 5: the smoke cools along the pole and the liquid drips out of the holes. {2,12}"
+    },
+    "yieldFig": {
+      "input": "Bamboo in",
+      "charcoal": "Charcoal",
+      "vinegar": "Wood vinegar",
+      "theory": "Liquid in theory",
+      "caption": "One small-kiln bamboo burn, by weight. {1,2}"
     }
   },
   "refine": {
@@ -305,7 +312,24 @@
       "A pH strip reads between 2 and 4.",
       "It smells smoky, not of burnt plastic or rubber.",
       "You know how long it settled. If you buy it, ask whether it was distilled and tested for PAHs and methanol."
-    ]
+    ],
+    "flowFig": {
+      "steps": [
+        "Settle",
+        "Siphon",
+        "Filter",
+        "Distil",
+        "Safe disposal"
+      ],
+      "caption": "The five refining steps at a glance."
+    },
+    "phFig": {
+      "standard": "Japanese standard",
+      "typical": "Typical",
+      "neutral": "Neutral",
+      "acid": "More acidic",
+      "caption": "Where wood vinegar sits on the pH scale. {1,2,38}"
+    }
   },
   "compounds": {
     "title": "What is in it",
@@ -482,6 +506,21 @@
         }
       ],
       "caption": "Teaching sketch based on the cited studies. Crops differ, so test a few plants first."
+    },
+    "originFig": {
+      "title": "Where the compounds come from",
+      "wood": "Wood or bamboo",
+      "parts": [
+        "Cellulose",
+        "Hemicellulose",
+        "Lignin"
+      ],
+      "products": [
+        "Sugar-like compounds",
+        "Furans",
+        "Phenols"
+      ],
+      "caption": "Each part of the wood breaks down into its own group of compounds. {2,6,9,12}"
     }
   },
   "uses": {
@@ -764,6 +803,17 @@
         "Dilute 1:1000 and mist"
       ],
       "caption": "The method in four pictures. Teaching sketch. {1,2,33}"
+    },
+    "mapFig": {
+      "labels": [
+        "Leaf spray",
+        "Pests, diseases",
+        "Seed soak",
+        "Soil life",
+        "Compost",
+        "Livestock"
+      ],
+      "caption": "Where wood vinegar is used on a farm. Tap a label to jump to its card."
     }
   },
   "calc": {

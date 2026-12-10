@@ -209,6 +209,13 @@
       "holes": "Lubang kecil sebelum ruas",
       "collector": "Bekas takungan",
       "caption": "Lakaran langkah 5: asap menyejuk di sepanjang batang dan cecair menitis keluar dari lubang. {2,12}"
+    },
+    "yieldFig": {
+      "input": "Buluh dimasukkan",
+      "charcoal": "Arang",
+      "vinegar": "Cuka kayu",
+      "theory": "Cecair secara teori",
+      "caption": "Satu pembakaran buluh dalam tanur kecil, mengikut berat. {1,2}"
     }
   },
   "refine": {
@@ -305,7 +312,24 @@
       "Jalur pH menunjukkan antara 2 dan 4.",
       "Ia berbau asap, bukan bau plastik atau getah terbakar.",
       "Anda tahu berapa lama ia dimendapkan. Jika membeli, tanya sama ada ia disuling dan diuji untuk PAH dan metanol."
-    ]
+    ],
+    "flowFig": {
+      "steps": [
+        "Endap",
+        "Sedut",
+        "Tapis",
+        "Suling",
+        "Buang selamat"
+      ],
+      "caption": "Lima langkah penapisan sepintas lalu."
+    },
+    "phFig": {
+      "standard": "Piawai Jepun",
+      "typical": "Biasa",
+      "neutral": "Neutral",
+      "acid": "Lebih berasid",
+      "caption": "Kedudukan cuka kayu pada skala pH. {1,2,38}"
+    }
   },
   "compounds": {
     "title": "Kandungannya",
@@ -482,6 +506,21 @@
         }
       ],
       "caption": "Lakaran pengajaran berdasarkan kajian yang dipetik. Tanaman berbeza, jadi uji pada beberapa pokok dahulu."
+    },
+    "originFig": {
+      "title": "Dari mana sebatian datang",
+      "wood": "Kayu atau buluh",
+      "parts": [
+        "Selulosa",
+        "Hemiselulosa",
+        "Lignin"
+      ],
+      "products": [
+        "Sebatian seperti gula",
+        "Furan",
+        "Fenol"
+      ],
+      "caption": "Setiap bahagian kayu terurai menjadi kumpulan sebatiannya sendiri. {2,6,9,12}"
     }
   },
   "uses": {
@@ -764,6 +803,17 @@
         "Cairkan 1:1000 dan sembur"
       ],
       "caption": "Cara membuatnya dalam empat gambar. Lakaran. {1,2,33}"
+    },
+    "mapFig": {
+      "labels": [
+        "Semburan daun",
+        "Perosak, penyakit",
+        "Rendam benih",
+        "Hidupan tanah",
+        "Kompos",
+        "Ternakan"
+      ],
+      "caption": "Di mana cuka kayu digunakan di ladang. Ketik label untuk pergi ke kadnya."
     }
   },
   "calc": {

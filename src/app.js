@@ -53,10 +53,10 @@ R.make = m => `
     <figcaption>${fmt(m.kilnFig.caption)}</figcaption>
   </figure>
   <h3>${fmt(m.stepsTitle)}</h3>
-  <ol class="steps">${m.steps.map(s => `<li><h3>${fmt(s.t)}</h3>${paras(s.d)}</li>`).join("")}</ol>
+  <ol class="steps">${m.steps.map((s, i) => `<li><h3>${fmt(s.t)}</h3>${paras(s.d)}${i === m.steps.length - 1 ? `<figure class="fig inset">${yieldSVG(m.yieldFig)}<figcaption>${fmt(m.yieldFig.caption)}</figcaption></figure>` : ""}</li>`).join("")}</ol>
   <figure class="fig"><h3>${fmt(m.condFig.title)}</h3>${condSVG(m.condFig)}<figcaption>${fmt(m.condFig.caption)}</figcaption></figure>
   <h3>${fmt(m.kilnsTitle)}</h3>
-  <div class="grid">${m.kilns.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>
+  <div class="grid">${m.kilns.map((k, i) => `<div class="card"><div class="hd"><span class="pic">${kilnPic(i)}</span><h3>${fmt(k.t)}</h3></div>${paras(k.d)}</div>`).join("")}</div>
   <h3 style="margin-top:16px">${fmt(m.feedTitle)}</h3>
   <p>${fmt(m.feedLead)}</p>
   <div class="tbl kv"><table><thead><tr>${m.feedHead.map(x => `<th>${fmt(x)}</th>`).join("")}</tr></thead>
@@ -76,9 +76,11 @@ R.refine = r => `
     <figcaption>${fmt(r.jarFig.caption)}</figcaption>
   </figure>
   <h3>${fmt(r.stepsTitle)}</h3>
+  <figure class="fig">${flowSVG(r.flowFig)}</figure>
   <ol class="steps">${r.steps.map(s => `<li><h3>${fmt(s.t)}</h3>${paras(s.d)}</li>`).join("")}</ol>
   <h3>${fmt(r.qualityTitle)}</h3>
   <p>${fmt(r.qualityLead)}</p>
+  <figure class="fig">${phSVG(r.phFig)}<figcaption>${fmt(r.phFig.caption)}</figcaption></figure>
   <div class="tbl"><table><thead><tr>${r.qualityHead.map(x => `<th>${fmt(x)}</th>`).join("")}</tr></thead>
   <tbody>${r.quality.map(q => `<tr>${q.map((c, i) => `<td>${i ? fmt(c) : "<b>" + fmt(c) + "</b>"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
   <div class="card"><h3>${fmt(r.checksTitle)}</h3><ul>${r.checks.map(c => `<li>${fmt(c)}</li>`).join("")}</ul></div>`;
@@ -87,6 +89,7 @@ R.compounds = c => `
   <h2>${fmt(c.title)}</h2>
   <p class="lead">${fmt(c.lead)}</p>
   <figure class="fig"><h3>${fmt(c.mixFig.title)}</h3><div id="mixSvg"></div><div class="legend" id="mixLegend"></div><figcaption>${fmt(c.mixFig.caption)}</figcaption></figure>
+  <figure class="fig"><h3>${fmt(c.originFig.title)}</h3>${originSVG(c.originFig)}<figcaption>${fmt(c.originFig.caption)}</figcaption></figure>
   <h3>${fmt(c.classesTitle)}</h3>
   <div class="chips" id="cmpChips" role="group" aria-label="${esc(c.classesTitle)}">
     <button type="button" class="chip" data-f="all" aria-pressed="true">${esc(c.filterAll)}</button>
@@ -112,6 +115,7 @@ R.uses = u => `
   <h2>${fmt(u.title)}</h2>
   <p class="lead">${fmt(u.lead)}</p>
   <div class="note">${fmt(u.ratioNote)}</div>
+  <figure class="fig" id="useMap">${useMapSVG(u.mapFig)}<figcaption>${fmt(u.mapFig.caption)}</figcaption></figure>
   <div class="chips" id="useChips" role="group" aria-label="${esc(u.filterLabel)}">
     <button type="button" class="chip" data-f="all" aria-pressed="true">${esc(u.cats.all)}</button>
     ${Object.keys(u.cats).filter(k => k !== "all").map(k => `<button type="button" class="chip" data-f="${k}" aria-pressed="false">${esc(u.cats[k])}</button>`).join("")}
@@ -302,6 +306,97 @@ function safetySVG(f) {
     <path d="M96 104 v-40 l8 -8 h22 l8 8 v40z" fill="#D8D2C6" stroke="#8C857A" stroke-width="1.5"/>
     <circle cx="85" cy="74" r="50" fill="none" stroke="#C0392B" stroke-width="7"/><path d="M50 109 L120 39" stroke="#C0392B" stroke-width="7"/>`;
   return `<svg viewBox="0 0 360 370" role="img" aria-label="${esc(f.caption)}">${panels4([glove, goggles, bottle, nomix], f.items, false)}</svg>`;
+}
+
+/* How it is made: a small drawing for each kiln type (drum, brick, earth, industrial) */
+const KILN_PICS = [
+  `<rect x="30" y="18" width="34" height="40" rx="3" fill="#5D6B73"/><path d="M30 28h34M30 48h34" stroke="#43505A" stroke-width="2"/><rect x="58" y="8" width="7" height="14" fill="#3B4348"/><path d="M64 12 L90 20" stroke="#6FA04A" stroke-width="5" stroke-linecap="round"/><rect x="18" y="56" width="60" height="4" fill="#8A6A44"/>`,
+  `<path d="M14 58 Q14 18 48 18 Q82 18 82 58 Z" fill="#B5523A"/>${[30, 40, 50].map(y => `<path d="M${22 - (50 - y) * .4} ${y}h${52 + (50 - y) * .8}" stroke="#8E3B28" stroke-width="1.5"/>`).join("")}<rect x="70" y="6" width="9" height="24" fill="#7A3324"/><rect x="40" y="44" width="16" height="14" rx="7" fill="#4A2118"/><rect x="8" y="56" width="80" height="4" fill="#8A6A44"/>`,
+  `<path d="M8 58 Q20 20 48 20 Q76 20 88 58 Z" fill="#8A6A44"/>${[[34, 30], [56, 26], [70, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#3E2E1E"/><circle class="anim-smoke" cx="${x}" cy="${y - 6}" r="4" fill="#DDD8CC"/>`).join("")}<rect x="4" y="56" width="88" height="4" fill="#6B5034"/>`,
+  `<rect x="10" y="24" width="44" height="34" fill="#9B8F80"/><path d="M10 24 l22 -12 l22 12z" fill="#7D7266"/><rect x="58" y="4" width="8" height="54" fill="#6D645A"/><rect x="72" y="30" width="18" height="28" rx="4" fill="#5D7F9E"/><path d="M66 14 H81 V30" stroke="#5D7F9E" stroke-width="4" fill="none"/><rect x="4" y="56" width="90" height="4" fill="#8A6A44"/>`];
+const kilnPic = i => `<svg viewBox="0 0 96 64" aria-hidden="true" width="72" height="48">${KILN_PICS[i] || ""}</svg>`;
+
+/* How it is made, step 6: what one small-kiln burn gave, by weight */
+function yieldSVG(f) {
+  const W = 300, x0 = 50, bar = (y, frac, col) => `<rect x="${x0}" y="${y}" width="${Math.max(3, W * frac)}" height="26" rx="4" fill="${col}" stroke="var(--muted)" stroke-opacity=".5"/>`;
+  return `<svg viewBox="0 0 360 214" role="img" aria-label="${esc(f.caption)}">
+    <text x="22" y="34" font-size="24" text-anchor="middle">🎋</text>${bar(14, 1, "#7FAE54")}${lbl(x0 + 8, 33, f.input + " · 90 kg", { a: "start", max: 40, fill: "#10283A" })}
+    <text x="22" y="86" font-size="24" text-anchor="middle">⬛</text>${bar(66, 22.3 / 90, "#3A332D")}${lbl(x0 + W * 22.3 / 90 + 8, 85, f.charcoal + " · 22.3 kg", { a: "start", max: 40 })}
+    <text x="22" y="138" font-size="24" text-anchor="middle">🧪</text>${bar(118, 2.24 / 90, "#C98A3A")}${lbl(x0 + 14, 137, f.vinegar + " · 2.24 L", { a: "start", max: 40 })}
+    <path d="M${x0 + W * .3} 150 V160" stroke="var(--accent)" stroke-width="2.5"/><path d="M${x0 + W * .3} 186 V194" stroke="var(--accent)" stroke-width="3"/>
+    ${lbl(x0 + W * .3, 176, f.theory + " · 30%", { max: 40, w: 500, size: 15, fill: "var(--muted)" })}
+    <path d="M${x0} 190 H${x0 + W}" stroke="var(--line)" stroke-width="2"/>${[0, .25, .5, .75, 1].map(p => `<path d="M${x0 + W * p} 186 v8" stroke="var(--line)" stroke-width="2"/><text x="${x0 + W * p}" y="210" font-size="15" text-anchor="${p === 1 ? "end" : "middle"}" fill="var(--muted)">${p * 100}%</text>`).join("")}
+  </svg>`;
+}
+
+/* Refining: the five steps at a glance */
+function flowSVG(f) {
+  const icons = [
+    `<rect x="-14" y="-22" width="28" height="40" rx="4" fill="#D9A55B" stroke="#6B4A2A" stroke-width="1.5"/><rect x="-13" y="-21" width="26" height="4" fill="#5E4426"/><rect x="-13" y="8" width="26" height="9" rx="3" fill="#1F1A16"/>`,
+    `<rect x="-20" y="-16" width="22" height="32" rx="3" fill="#D9A55B" stroke="#6B4A2A" stroke-width="1.5"/><path d="M-9 0 C-8 -26 18 -26 18 -4 V18" stroke="#4A6A8A" stroke-width="3" fill="none"/><rect x="10" y="10" width="14" height="10" rx="2" fill="#E7B86A"/>`,
+    `<path d="M-18 -18 H18 L4 2 V14 H-4 V2 Z" fill="#E8E3D6" stroke="#8C857A" stroke-width="1.5"/><path class="drip" d="M0 18 q-3 5 0 7 q3 -2 0 -7z" fill="#C98A3A"/>`,
+    `<path d="M-20 18 V-2 a12 12 0 0 1 24 0 V18z" fill="#B87333"/><path d="M4 -6 L20 -16 V16" stroke="#8C857A" stroke-width="3" fill="none"/><path d="M-14 22 h20" stroke="#E07B39" stroke-width="4"/>`,
+    `<rect x="-16" y="-14" width="32" height="32" rx="4" fill="#4A4A4A"/><rect x="-18" y="-20" width="36" height="8" rx="2" fill="#333"/><path d="M-6 -2 l5 5 l9 -10" stroke="#9BD47A" stroke-width="3.5" fill="none" stroke-linecap="round"/>`];
+  return `<svg viewBox="0 0 360 132" role="img" aria-label="${esc(f.caption)}">
+    ${[0, 1, 2, 3].map(i => `<path d="M${36 + i * 72 + 26} 40 h18" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#ahf)"/>`).join("")}
+    <defs><marker id="ahf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+    ${icons.map((ic, i) => `<g transform="translate(${36 + i * 72} 40)"><circle r="30" fill="var(--surface2)" stroke="var(--line)"/>${ic}</g>
+      <circle cx="${36 + i * 72 - 22}" cy="16" r="10" fill="var(--accent)"/><text x="${36 + i * 72 - 22}" y="21" font-size="13" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${i + 1}</text>
+      ${lbl(36 + i * 72, 96, f.steps[i], { max: 8, size: 15 })}`).join("")}
+  </svg>`;
+}
+
+/* Refining: where wood vinegar sits on the pH scale */
+function phSVG(f) {
+  const x = p => 20 + p * 320 / 7, cols = ["#C0392B", "#D35400", "#E67E22", "#F1C40F", "#C9D44A", "#8CC152", "#5BB55B"];
+  return `<svg viewBox="0 0 360 178" role="img" aria-label="${esc(f.caption)}">
+    ${cols.map((c, i) => `<rect x="${x(i)}" y="74" width="${320 / 7 + .5}" height="30" fill="${c}"/>`).join("")}
+    ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<text x="${x(i)}" y="124" font-size="15" text-anchor="middle" fill="var(--muted)">${i}</text>`).join("")}
+    <path d="M${x(1.5)} 60 V68 H${x(3.7)} V60" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+    ${lbl(x(2.6), 52, f.standard + " 1.5–3.7", { max: 40, size: 15, w: 600 })}
+    <rect x="${x(2)}" y="80" width="${x(4) - x(2)}" height="18" rx="9" fill="none" stroke="#fff" stroke-width="3"/>
+    <path d="M${x(3)} 104 V140" stroke="var(--ink)" stroke-width="2"/>
+    ${lbl(x(3), 158, f.typical + " 2–4", { max: 40, size: 15 })}
+    ${lbl(x(7) - 4, 158, f.neutral, { a: "end", max: 40, size: 15, w: 500, fill: "var(--muted)" })}
+    ${lbl(x(0), 22, "← " + f.acid, { a: "start", max: 40, size: 15, w: 500, fill: "var(--muted)" })}
+  </svg>`;
+}
+
+/* What is in it: which part of the wood each group comes from */
+function originSVG(f) {
+  const cols = ["#E9D8A6", "#C9A66B", "#7A4E2D"], ink = ["#3A2A10", "#2A1C08", "#FFF3DC"];
+  return `<svg viewBox="0 0 360 236" role="img" aria-label="${esc(f.caption)}">
+    <defs><marker id="aho" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+    <circle cx="40" cy="38" r="26" fill="#C9A66B"/><circle cx="40" cy="38" r="18" fill="none" stroke="#8B6B3E" stroke-width="2"/><circle cx="40" cy="38" r="9" fill="none" stroke="#8B6B3E" stroke-width="2"/>
+    ${lbl(78, 44, f.wood, { a: "start", max: 30 })}
+    ${f.parts.map((p, i) => { const y = 82 + i * 52; return `<rect x="6" y="${y}" width="150" height="42" rx="10" fill="${cols[i]}"/>${lbl(81, y + 27, p, { max: 16, fill: ink[i] })}
+      <path d="M160 ${y + 21} H196" stroke="var(--accent)" stroke-width="3" marker-end="url(#aho)"/>
+      <rect x="204" y="${y}" width="150" height="42" rx="10" fill="var(--surface2)" stroke="var(--line)"/>${lbl(279, y + (wrap2(f.products[i], 16).length > 1 ? 18 : 27), f.products[i], { max: 16 })}`; }).join("")}
+  </svg>`;
+}
+
+/* Farm uses: where on the farm each use goes; tap a label to jump to its card */
+const MAP_TARGETS = [1, 6, 2, 0, 9, 11];
+function useMapSVG(f) {
+  const pill = (i, x, y, tx, ty) => {
+    const t = f.labels[i], w = [...t].reduce((n, ch) => n + (/[　-鿿]/.test(ch) ? 16 : 8.6), 0) + 22;
+    return `<g class="maplink" data-jump="${MAP_TARGETS[i]}" role="button" tabindex="0" aria-label="${esc(t)}">
+      <path d="M${x} ${y} L${tx} ${ty}" stroke="var(--accent)" stroke-width="2"/><circle cx="${tx}" cy="${ty}" r="4" fill="var(--accent)"/>
+      <rect x="${x - w / 2}" y="${y - 22}" width="${w}" height="44" rx="22" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="${x}" y="${y + 6}" font-size="16" font-weight="700" text-anchor="middle" fill="var(--accent)">${esc(t)}</text></g>`;
+  };
+  const leaf = (x, y, r) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0 q22 -18 46 -4 q-22 18 -46 4z" fill="#5E9E4A"/>`;
+  return `<svg viewBox="0 0 360 300" role="img" aria-label="${esc(f.caption)}">
+    <rect x="0" y="206" width="360" height="94" fill="#8A6A44" opacity=".35"/>
+    <path d="M180 206 V82" stroke="#3E7A2A" stroke-width="6"/>
+    ${leaf(180, 180, -20)}${leaf(180, 150, 200)}${leaf(180, 122, -35)}${leaf(180, 100, 215)}
+    <path d="M180 206 q-10 26 -26 40 M180 206 q4 30 -2 52 M180 206 q14 22 30 34" stroke="#C9A66B" stroke-width="3" fill="none"/>
+    <ellipse cx="96" cy="250" rx="11" ry="7" fill="#D9B36B" stroke="#8B6B3E"/>
+    <text x="116" y="142" font-size="18">🐛</text>
+    <path d="M276 206 Q296 164 318 162 Q340 164 352 206 Z" fill="#6B4A2A"/>
+    <text x="40" y="200" font-size="34" text-anchor="middle">🐔</text>
+    ${pill(0, 280, 66, 220, 112)}${pill(1, 92, 50, 124, 128)}${pill(2, 80, 282, 94, 258)}${pill(3, 262, 272, 200, 236)}${pill(4, 300, 136, 312, 176)}${pill(5, 66, 152, 46, 178)}
+  </svg>`;
 }
 
 function cycleSVG(c) {
@@ -528,6 +623,16 @@ function wire() {
   else setUse(2);
   $$("[data-calc]").forEach(b => b.onclick = () => {
     const it = P.uses.items[+b.dataset.calc]; go("calc", { top: true }); setUse(it.calc);
+  });
+  // the farm map: a label jumps to its card (showing all cards first)
+  $$("#useMap [data-jump]").forEach(g => {
+    const jump = () => {
+      const all = $('#useChips [data-f="all"]'); if (all && all.getAttribute("aria-pressed") !== "true") all.click();
+      const card = $$("#useList .card")[+g.dataset.jump]; if (!card) return;
+      scrollTo(0, card.getBoundingClientRect().top + scrollY - 76);
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+    };
+    g.onclick = jump; g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(); } };
   });
   drawQuiz(); // a language change keeps the quiz where it was
 }

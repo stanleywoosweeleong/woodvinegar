@@ -101,6 +101,11 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   ok(await sec() === 'calc', 'calculator button opens the calculator');
   await back(); ok(await sec() === 'uses', 'Back → Farm uses');
 
+  // the farm map: a label shows all cards and jumps to its card
+  await p.$eval('#useChips [data-f="animal"]', e => e.click());
+  await p.$eval('#useMap [data-jump="9"]', e => e.dispatchEvent(new MouseEvent('click', { bubbles: true }))); await p.waitForTimeout(150);
+  ok(await p.evaluate(() => { const c = document.querySelectorAll('#useList .card')[9], r = c.getBoundingClientRect(); return getComputedStyle(c).display !== 'none' && r.top > 0 && r.top < 200; }), 'a farm-map label jumps to its card, even when filtered');
+
   // reload keeps the section
   await p.$eval('#tabs [data-sec="quiz"]', e => e.click()); await p.reload(); await p.waitForTimeout(150);
   ok(await sec() === 'quiz', 'reload stays on the same section');
