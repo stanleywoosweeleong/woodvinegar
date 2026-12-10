@@ -601,8 +601,8 @@
         "icon": "♻️",
         "calc": 0,
         "t": "Kompos dan baja kandang",
-        "rate": "0.5–2% daripada berat longgokan (5–20 kg setiap tan baja kandang), dengan biochar",
-        "how": "Campurkan biochar ke dalam baja kandang, kemudian renjiskan cuka kayu semasa membina atau membalikkan longgokan.",
+        "rate": "5–20 L setiap tan baja kandang (0.5–2%): 0.5–2 L untuk longgokan 100 kg, dengan biochar",
+        "how": "Campurkan biochar ke dalam baja kandang. Kacau cuka kayu ke dalam air yang digunakan untuk membasahkan longgokan, dan renjiskan semasa membina atau membalikkannya. Kajian tidak menyatakan nisbah pencairan. {26,27}",
         "why": "Dengan 5% biochar, kehilangan ammonia menurun 19–36%. Dengan biochar dan zeolit, ia menurun 64–74%, dan kompos matang lebih cepat. {26,27}",
         "caution": "Kedua-dua kajian juga menggunakan biochar, jadi kesan cuka kayu sahaja tidak diketahui."
       },
@@ -611,8 +611,8 @@
         "icon": "🧂",
         "calc": 0,
         "t": "Tanah masin, dengan kompos biochar",
-        "rate": "Kompos biochar-baja kandang 12 t/ha + cuka kayu 0.15 t/ha (150 kg sehektar), dicairkan",
-        "how": "Digunakan bersama dalam ujian ladang dua tahun di tanah bergaram.",
+        "rate": "150 L sehektar: 15 ml setiap m², atau 1.5 L setiap 100 m², dengan kompos biochar-baja kandang 12 t/ha",
+        "how": "Dalam ujian, kedua-duanya diletakkan ke tanah seminggu sebelum menanam. Cuka kayu itu dicairkan, tetapi nisbahnya tidak dinyatakan, jadi campurkan ke dalam air secukupnya untuk membasahkan tanah dengan sekata. {21,22}",
         "why": "Kemasinan tanah menurun, dan jagung tumbuh lebih baik dan memberi hasil lebih tinggi, lebih-lebih lagi pada tahun kedua. Ujian gandum di tanah terjejas garam memberi gambaran yang serupa. {21,22}",
         "caution": ""
       },
@@ -621,7 +621,7 @@
         "icon": "🐔",
         "calc": 0,
         "t": "Ayam itik dan ternakan",
-        "rate": "0.5–1% dalam air minuman (5–10 ml seliter) telah diuji",
+        "rate": "0.5–1% dalam air minuman: 5–10 ml seliter, 100–200 ml untuk bekas minuman 20 L (telah diuji)",
         "how": "Dikaji sebagai arang yang mengandungi cuka kayu dalam makanan, dan sebagai 0.5–1% dalam air minuman.",
         "why": "Ayam yang diberi arang kulit kayu dengan cuka kayu mengeluarkan kurang *Salmonella*. Ayam pedaging yang diberi 0.5–1% dalam air minuman tidak tumbesar lebih baik. {32,33}",
         "caution": "Semburan bau untuk kandang ternakan popular, tetapi kami tidak menemui kajian terkawal. Tanya doktor haiwan sebelum menambah apa-apa ke dalam makanan atau air."

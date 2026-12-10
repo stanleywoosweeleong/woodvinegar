@@ -601,8 +601,8 @@
         "icon": "♻️",
         "calc": 0,
         "t": "Compost and manure",
-        "rate": "0.5–2% of the pile weight (5–20 kg per tonne of manure), with biochar",
-        "how": "Mix biochar into the manure, then sprinkle the wood vinegar as you build or turn the pile.",
+        "rate": "5–20 L per tonne of manure (0.5–2%): 0.5–2 L for a 100 kg heap, with biochar",
+        "how": "Mix biochar into the manure. Stir the wood vinegar into the water you use to moisten the pile and sprinkle it on as you build or turn it. The studies did not report a dilution. {26,27}",
         "why": "With 5% biochar, ammonia loss fell by 19–36%. With biochar and zeolite, it fell by 64–74%, and the compost matured faster. {26,27}",
         "caution": "Both studies used biochar too, so the effect of wood vinegar alone is not known."
       },
@@ -611,8 +611,8 @@
         "icon": "🧂",
         "calc": 0,
         "t": "Salty soil, with biochar compost",
-        "rate": "Biochar-manure compost 12 t/ha + wood vinegar 0.15 t/ha (150 kg per hectare), diluted",
-        "how": "Applied together in a two-year field trial on saline soil.",
+        "rate": "150 L per hectare: 15 ml per m², or 1.5 L per 100 m², with biochar-manure compost 12 t/ha",
+        "how": "In the trial both went onto the soil one week before sowing. The wood vinegar was diluted, but the dilution is not given, so mix it into enough water to wet the soil evenly. {21,22}",
         "why": "Soil salinity fell, and maize grew better and yielded more, more so in the second year. A wheat trial on salt-affected land gave a similar picture. {21,22}",
         "caution": ""
       },
@@ -621,7 +621,7 @@
         "icon": "🐔",
         "calc": 0,
         "t": "Poultry and livestock",
-        "rate": "0.5–1% in drinking water (5–10 ml per litre) was tested",
+        "rate": "0.5–1% in drinking water: 5–10 ml per litre, 100–200 ml per 20 L drinker (tested)",
         "how": "Studied as charcoal containing wood vinegar in feed, and as 0.5–1% in drinking water.",
         "why": "Chickens fed bark charcoal with wood vinegar shed less *Salmonella*. Broilers given 0.5–1% in drinking water did not grow any better. {32,33}",
         "caution": "Odour sprays for animal houses are popular, but we found no controlled study. Ask a vet before adding anything to feed or water."
