@@ -88,10 +88,10 @@ R.compounds = c => `
     ${c.classes.map(k => `<button type="button" class="chip" data-f="${k.id}" aria-pressed="false">${esc(k.name)}</button>`).join("")}
   </div>
   <div id="cmpList">${c.classes.map(k => `<div class="card" data-cls="${k.id}">
-    <div class="row"><span class="ico" aria-hidden="true" style="background:${CLS_COL[k.id] || "var(--surface2)"}33">${k.icon}</span>
-    <div><h3>${fmt(k.name)}</h3><p class="muted">${fmt(k.share)}</p></div></div>
+    <div class="hd"><span class="ico" aria-hidden="true" style="background:${CLS_COL[k.id] || "var(--surface2)"}33">${k.icon}</span><h3>${fmt(k.name)}</h3></div>
+    <p class="muted">${fmt(k.share)}</p>
     ${paras(k.does)}
-    <div class="tbl"><table><thead><tr><th>${esc(c.cmpHead[0])}</th><th>${esc(c.cmpHead[1])}</th></tr></thead><tbody>
+    <div class="tbl kv"><table><thead><tr><th>${esc(c.cmpHead[0])}</th><th>${esc(c.cmpHead[1])}</th></tr></thead><tbody>
     ${k.examples.map(e => `<tr><td><b>${fmt(e.n)}</b></td><td>${fmt(e.role)}</td></tr>`).join("")}</tbody></table></div></div>`).join("")}
   </div>
   <figure class="fig">

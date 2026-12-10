@@ -99,6 +99,8 @@ table{border-collapse:collapse;width:100%;font-size:1rem}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--surface2);font-weight:700}
 .tbl{overflow-x:auto;margin:0 0 14px}
+.card>.tbl:last-child tr:last-child td{border-bottom:0}
+.kv table{table-layout:fixed}.kv th:first-child,.kv td:first-child{width:36%}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;font-weight:600}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
@@ -180,7 +182,9 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .drip{animation:drip 1.6s ease-in infinite}
 @keyframes drip{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
 /* phones: less frame, more text */
-@media (max-width:600px){main{padding-left:10px;padding-right:10px}.card{padding:14px}.fig{padding:8px}}
+@media (max-width:600px){main{padding-left:10px;padding-right:10px}.card{padding:14px}.fig{padding:8px}
+  .kv thead{display:none}.kv tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.kv tr:first-child{border-top:1px solid var(--line)}.kv tr:last-child{border-bottom:0;padding-bottom:0}
+  .kv td,.kv td:first-child{display:block;width:auto;padding:0;border:0}.kv td:first-child{margin:0 0 2px}}
 </style>
 
 <header class="top">
