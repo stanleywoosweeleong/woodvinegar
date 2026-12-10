@@ -16,7 +16,7 @@ Follow these on every change. They come from the owner's requests.
 - Every move to a section is a browser-history step: the phone's Back button goes back one section, to the same place on the page, and closes an open dialog first.
 - The language picker always fills the whole screen (app icon, name, the four languages); the app must not show behind it. On first launch it has no ×; from the language button it has a × in the top corner.
 - On phones (600 px wide or less) the tab strip at the top is hidden; the bottom bar is the navigation. Wider screens keep the tabs.
-- Each section remembers where the reader left it: Previous, Next and the section list return to that spot (for example, back to the Farm uses card after "Work out the amount"). The app logo and a use card's calculator button open their page at the top.
+- Each section remembers where the reader left it: Previous, Next and the section list return to that spot (for example, back to the Farm uses card after "Work out the amount"). The app logo, a use card's calculator button and picking the section you are already on open the page at the top. Remembered spots are forgotten when the language changes.
 - Bottom bar: the current section on the left (tap for the list), previous and next round buttons on the right, next filled. A quick double tap moves one section.
 
 ## Content

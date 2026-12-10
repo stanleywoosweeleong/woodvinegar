@@ -4,6 +4,10 @@ const APP_URL = "https://stanleywoosweeleong.github.io/woodvinegar/";
 const SECTIONS = ["home", "make", "refine", "compounds", "uses", "calc", "safety", "quiz", "glossary", "sources"];
 const LANGS = ["en", "zh-Hans", "zh-Hant", "ms"];
 const LS = { lang: "wv-lang", theme: "wv-theme", sec: "wv-sec" };
+/* Each section remembers where the reader left it, so Previous, Next or the section list
+   return to the same spot (for example, back to the Farm uses card after the calculator).
+   Cleared when the language changes: the same pixel offset would be a different card. */
+const lastY = {};
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let L = "en", P = PACKS.en, cur = "home";
@@ -386,6 +390,7 @@ function render() {
   const wb = $(".wb-more"); if (wb && wb.nextSibling && wb.nextSibling.nodeType === 3) wb.nextSibling.textContent = L.startsWith("zh") ? "" : " ";
   $("#tabs").innerHTML = SECTIONS.map(s => `<li><button type="button" data-sec="${s}">${esc(P.ui.tabs[s])}</button></li>`).join("");
   $("#menuList").innerHTML = SECTIONS.map(s => (s === REF[0] ? `<li role="separator"><hr></li>` : "") + `<li><button type="button" data-sec="${s}"><span class="n">${NUMBERED.includes(s) ? NUMBERED.indexOf(s) + 1 : ""}</span>${esc(P.ui.tabs[s])}</button></li>`).join("");
+  for (const k in lastY) delete lastY[k];
   $("#main").innerHTML = SECTIONS.map(s => `<section class="sec" id="sec-${s}" data-s="${s}" hidden>${R[s](P[s])}</section>`).join("");
   // phones show tables as stacked lists: each cell carries its column name, shown when a table has 3+ columns
   $$(".tbl table").forEach(t => {
@@ -418,7 +423,6 @@ function wire() {
   $$("[data-calc]").forEach(b => b.onclick = () => {
     const it = P.uses.items[+b.dataset.calc]; go("calc", { top: true }); setUse(it.calc);
   });
-  $$("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   drawQuiz(); // a language change keeps the quiz where it was
 }
 /* Sections 1–8 are numbered; the glossary and sources are reference pages after a divider (as in Soil Recovery). */
@@ -443,14 +447,11 @@ function show(s) {
    remembers its section and scroll position; an open dialog is an entry too, so Back closes it first. */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 const here = () => ({ sec: cur, y: Math.round(scrollY) });
-/* Each section remembers where the reader left it, so Previous, Next or the section list
-   return to the same spot (for example, back to the Farm uses card after the calculator). */
-const lastY = {};
 function go(s, opt = {}) {
   if (!SECTIONS.includes(s)) s = "home";
   if (s === cur && !opt.src && !opt.replace) { scrollTo({ top: 0, behavior: "smooth" }); return; }
   lastY[cur] = Math.round(scrollY);
-  const y = opt.src || opt.top ? 0 : lastY[s] || 0;
+  const y = opt.src || opt.top || s === cur ? 0 : lastY[s] || 0; // picking the section you are on goes to its top
   const st = { sec: s, y, src: opt.src || null }, url = "#" + (opt.src ? "src-" + opt.src : s);
   if (opt.replace) history.replaceState(st, "", url);
   else { history.replaceState(Object.assign({}, history.state, here(), { dlg: null }), ""); history.pushState(st, "", url); }

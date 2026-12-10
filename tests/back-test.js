@@ -46,6 +46,27 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   await back();
   ok(await sec() === 'uses' && Math.abs(await p.evaluate(() => scrollY) - y) < 5, 'Back returns to the same place on the page');
 
+  // each section remembers its spot for Previous / Next / the list; the calculator button and the logo open at the top
+  await p.$eval('#tabs [data-sec="uses"]', e => e.click());
+  const yu = await p.evaluate(() => { const b = document.querySelector('#sec-uses [data-calc="1"]'); b.scrollIntoView({ block: 'center' }); return scrollY; });
+  await p.$eval('#sec-uses [data-calc="1"]', e => e.click()); await p.waitForTimeout(150);
+  ok(await sec() === 'calc' && await p.evaluate(() => scrollY) === 0, 'the calculator button opens the calculator at the top');
+  await p.evaluate(() => scrollTo(0, 200)); await p.waitForTimeout(400);
+  await p.click('#prevBtn'); await p.waitForTimeout(150);
+  ok(await sec() === 'uses' && Math.abs(await p.evaluate(() => scrollY) - yu) < 5, 'Previous returns to the same card in Farm uses');
+  await p.waitForTimeout(400); await p.click('#nextBtn'); await p.waitForTimeout(150);
+  ok(await sec() === 'calc' && Math.abs(await p.evaluate(() => scrollY) - 200) < 5, 'Next returns to the same spot in the calculator');
+  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(400); await p.click('#prevBtn'); await p.waitForTimeout(150);
+  await p.click('#curBtn'); await p.waitForTimeout(80); await p.$eval('#menuList [data-sec="uses"]', e => e.click()); await p.waitForTimeout(150);
+  ok(await sec() === 'uses' && await p.evaluate(() => scrollY) === 0, 'picking the section you are on from the list goes to its top');
+  await p.evaluate(() => scrollTo(0, 900)); await p.$eval('#brand', e => e.click()); await p.waitForTimeout(150);
+  await p.evaluate(() => scrollTo(0, 300)); await p.$eval('#tabs [data-sec="uses"]', e => e.click()); await p.waitForTimeout(150);
+  ok(Math.abs(await p.evaluate(() => scrollY) - 900) < 5, 'the section list returns to the remembered spot');
+  await p.$eval('#brand', e => e.click()); await p.waitForTimeout(150);
+  ok(await sec() === 'home' && await p.evaluate(() => scrollY) === 0, 'the logo opens Overview at the top');
+  await p.$eval('#tabs [data-sec="refine"]', e => e.click()); await p.waitForTimeout(150); // the later checks expect Refining before Farm uses
+  await p.$eval('#tabs [data-sec="uses"]', e => e.click()); await p.waitForTimeout(150);
+
   // a citation jumps to Sources; Back comes back to the same place
   const y2 = await p.evaluate(() => { const a = [...document.querySelectorAll('#sec-uses sup.cite a')].find(a => a.getBoundingClientRect().top > 100); a.scrollIntoView({ block: 'center' }); return scrollY; });
   await p.evaluate(() => [...document.querySelectorAll('#sec-uses sup.cite a')].find(a => { const r = a.getBoundingClientRect(); return r.top > 100 && r.bottom < innerHeight - 80; }).click());
