@@ -559,10 +559,10 @@
       {
         "cat": "crop",
         "icon": "❄️",
-        "calc": 0,
+        "calc": 2,
         "t": "Bantu tanaman menghadapi sejuk dan kemarau",
-        "rate": "Seperti dalam ujian di atas",
-        "how": "Gunakan sebelum tekanan berlaku, sebagai semburan daun atau rendaman benih.",
+        "rate": "Semburan daun 1:400 sebelum cuaca sejuk; rendaman benih 1:900 untuk kemarau",
+        "how": "Sembur daun pada 1:400 sebelum cuaca sejuk, seperti dalam ujian kanola, atau rendam benih pada 1:900 sebelum menanam, seperti dalam kajian kemarau gandum. {14,16}",
         "why": "Anak benih kanola yang disembur sebelum cuaca sejuk mempunyai 22% lebih luas daun dan 31% lebih biojisim. Ulasan mendapati peningkatan hasil terbesar di bawah tekanan garam, kemarau atau penyakit. {13,15,16}",
         "caution": ""
       },
@@ -579,7 +579,7 @@
       {
         "cat": "protect",
         "icon": "🍂",
-        "calc": 0,
+        "calc": 2,
         "t": "Penyakit tanaman",
         "rate": "1:32 di makmal; 1:400 dalam ujian ladang",
         "how": "Digunakan sebagai semburan daun pencegahan dalam ujian ladang.",
@@ -601,7 +601,7 @@
         "icon": "♻️",
         "calc": 0,
         "t": "Kompos dan baja kandang",
-        "rate": "0.5–2% daripada berat longgokan, dengan biochar",
+        "rate": "0.5–2% daripada berat longgokan (5–20 kg setiap tan baja kandang), dengan biochar",
         "how": "Campurkan biochar ke dalam baja kandang, kemudian renjiskan cuka kayu semasa membina atau membalikkan longgokan.",
         "why": "Dengan 5% biochar, kehilangan ammonia menurun 19–36%. Dengan biochar dan zeolit, ia menurun 64–74%, dan kompos matang lebih cepat. {26,27}",
         "caution": "Kedua-dua kajian juga menggunakan biochar, jadi kesan cuka kayu sahaja tidak diketahui."
@@ -611,7 +611,7 @@
         "icon": "🧂",
         "calc": 0,
         "t": "Tanah masin, dengan kompos biochar",
-        "rate": "Kompos biochar-baja kandang 12 t/ha + cuka kayu dicairkan 0.15 t/ha",
+        "rate": "Kompos biochar-baja kandang 12 t/ha + cuka kayu 0.15 t/ha (150 kg sehektar), dicairkan",
         "how": "Digunakan bersama dalam ujian ladang dua tahun di tanah bergaram.",
         "why": "Kemasinan tanah menurun, dan jagung tumbuh lebih baik dan memberi hasil lebih tinggi, lebih-lebih lagi pada tahun kedua. Ujian gandum di tanah terjejas garam memberi gambaran yang serupa. {21,22}",
         "caution": ""
@@ -621,7 +621,7 @@
         "icon": "🐔",
         "calc": 0,
         "t": "Ayam itik dan ternakan",
-        "rate": "Keputusan bercampur",
+        "rate": "0.5–1% dalam air minuman (5–10 ml seliter) telah diuji",
         "how": "Dikaji sebagai arang yang mengandungi cuka kayu dalam makanan, dan sebagai 0.5–1% dalam air minuman.",
         "why": "Ayam yang diberi arang kulit kayu dengan cuka kayu mengeluarkan kurang *Salmonella*. Ayam pedaging yang diberi 0.5–1% dalam air minuman tidak tumbesar lebih baik. {32,33}",
         "caution": "Semburan bau untuk kandang ternakan popular, tetapi kami tidak menemui kajian terkawal. Tanya doktor haiwan sebelum menambah apa-apa ke dalam makanan atau air."

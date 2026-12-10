@@ -559,10 +559,10 @@
       {
         "cat": "crop",
         "icon": "❄️",
-        "calc": 0,
+        "calc": 2,
         "t": "Help crops through cold and drought",
-        "rate": "As in the trials above",
-        "how": "Apply before the stress, as a leaf spray or seed soak.",
+        "rate": "Leaf spray 1:400 before cold; seed soak 1:900 for drought",
+        "how": "Spray the leaves at 1:400 before a cold spell, as in the rapeseed trial, or soak seeds at 1:900 before sowing, as in the wheat drought study. {14,16}",
         "why": "Rapeseed seedlings sprayed before cold had 22% more leaf area and 31% more biomass. The review found the biggest yield gains under salt, drought or disease stress. {13,15,16}",
         "caution": ""
       },
@@ -579,7 +579,7 @@
       {
         "cat": "protect",
         "icon": "🍂",
-        "calc": 0,
+        "calc": 2,
         "t": "Plant diseases",
         "rate": "1:32 in the lab; 1:400 in a field trial",
         "how": "Used as a preventive leaf spray in the field trial.",
@@ -601,7 +601,7 @@
         "icon": "♻️",
         "calc": 0,
         "t": "Compost and manure",
-        "rate": "0.5–2% of the pile weight, with biochar",
+        "rate": "0.5–2% of the pile weight (5–20 kg per tonne of manure), with biochar",
         "how": "Mix biochar into the manure, then sprinkle the wood vinegar as you build or turn the pile.",
         "why": "With 5% biochar, ammonia loss fell by 19–36%. With biochar and zeolite, it fell by 64–74%, and the compost matured faster. {26,27}",
         "caution": "Both studies used biochar too, so the effect of wood vinegar alone is not known."
@@ -611,7 +611,7 @@
         "icon": "🧂",
         "calc": 0,
         "t": "Salty soil, with biochar compost",
-        "rate": "Biochar-manure compost 12 t/ha + diluted wood vinegar 0.15 t/ha",
+        "rate": "Biochar-manure compost 12 t/ha + wood vinegar 0.15 t/ha (150 kg per hectare), diluted",
         "how": "Applied together in a two-year field trial on saline soil.",
         "why": "Soil salinity fell, and maize grew better and yielded more, more so in the second year. A wheat trial on salt-affected land gave a similar picture. {21,22}",
         "caution": ""
@@ -621,7 +621,7 @@
         "icon": "🐔",
         "calc": 0,
         "t": "Poultry and livestock",
-        "rate": "Mixed results",
+        "rate": "0.5–1% in drinking water (5–10 ml per litre) was tested",
         "how": "Studied as charcoal containing wood vinegar in feed, and as 0.5–1% in drinking water.",
         "why": "Chickens fed bark charcoal with wood vinegar shed less *Salmonella*. Broilers given 0.5–1% in drinking water did not grow any better. {32,33}",
         "caution": "Odour sprays for animal houses are popular, but we found no controlled study. Ask a vet before adding anything to feed or water."
