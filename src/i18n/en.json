@@ -975,6 +975,36 @@
         ],
         "a": 1,
         "why": "Alkaline products react with the acid. Biochar is a good partner. {2,26}"
+      },
+      {
+        "q": "Is bamboo vinegar stronger or safer than wood vinegar?",
+        "opts": [
+          "Yes, much stronger",
+          "No, it is the same kind of liquid",
+          "Yes, it has no tar"
+        ],
+        "a": 1,
+        "why": "In one Thai kiln, bamboo vinegar had pH 2.97 and three woods 2.91–3.12, and Japanese tests found similar formaldehyde. Collect, settle and dilute it the same way. {5,38,39}"
+      },
+      {
+        "q": "How long does Japan's standard say wood or bamboo vinegar must settle?",
+        "opts": [
+          "At least 90 days",
+          "1 week",
+          "It needs no settling"
+        ],
+        "a": 0,
+        "why": "Settle 90 days or more, then keep the clear middle layer. The oil on top and the tar at the bottom are removed. {38}"
+      },
+      {
+        "q": "Can you mix bamboo ash with bamboo vinegar to make a stronger fertiliser?",
+        "opts": [
+          "Yes, it doubles the benefit",
+          "Only in compost",
+          "No: the acid and the alkali cancel out"
+        ],
+        "a": 2,
+        "why": "Bamboo ash is strongly alkaline (pH 10–11). Mixed with vinegar, the two neutralise each other and both are wasted. Use them separately. {2,48}"
       }
     ]
   },

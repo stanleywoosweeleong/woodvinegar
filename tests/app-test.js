@@ -58,7 +58,7 @@ const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } };
         ok(await p.$eval('#cRatio', e => e.value) === '900', `${lang}: seed soak opens calculator at 1:900`);
         // quiz
         await p.click('#tabs [data-sec="quiz"]');
-        for (let i = 0; i < 8; i++) { await p.click('.qopt >> nth=0'); await p.click('#qNext'); }
+        for (let i = 0; i < 11; i++) { await p.click('.qopt >> nth=0'); await p.click('#qNext'); }
         ok(await p.isVisible('#qAgain'), `${lang}: quiz reaches the score`);
         // citation link
         await p.click('#tabs [data-sec="home"]');

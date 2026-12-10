@@ -975,6 +975,36 @@
         ],
         "a": 1,
         "why": "Produk beralkali bertindak balas dengan asid. Biochar ialah pasangan yang baik. {2,26}"
+      },
+      {
+        "q": "Adakah cuka buluh lebih kuat atau lebih selamat daripada cuka kayu?",
+        "opts": [
+          "Ya, jauh lebih kuat",
+          "Tidak, ia cecair yang sama jenis",
+          "Ya, ia tiada tar"
+        ],
+        "a": 1,
+        "why": "Dalam satu tanur di Thailand, cuka buluh mempunyai pH 2.97 dan tiga jenis kayu 2.91–3.12, dan ujian Jepun mendapati formaldehid yang hampir sama. Kumpul, mendapkan dan cairkan dengan cara yang sama. {5,38,39}"
+      },
+      {
+        "q": "Berapa lama piawaian Jepun menetapkan cuka kayu atau cuka buluh mesti dimendapkan?",
+        "opts": [
+          "Sekurang-kurangnya 90 hari",
+          "1 minggu",
+          "Tidak perlu dimendapkan"
+        ],
+        "a": 0,
+        "why": "Mendapkan 90 hari atau lebih, kemudian ambil lapisan tengah yang jernih. Minyak di atas dan tar di dasar dibuang. {38}"
+      },
+      {
+        "q": "Bolehkah abu buluh dicampur dengan cuka buluh untuk membuat baja yang lebih kuat?",
+        "opts": [
+          "Boleh, manfaatnya berganda",
+          "Hanya dalam kompos",
+          "Tidak: asid dan alkali saling meneutralkan"
+        ],
+        "a": 2,
+        "why": "Abu buluh sangat beralkali (pH 10–11). Apabila dicampur dengan cuka, kedua-duanya saling meneutralkan dan terbazir. Gunakan secara berasingan. {2,48}"
       }
     ]
   },
