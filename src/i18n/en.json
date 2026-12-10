@@ -37,7 +37,7 @@
   },
   "home": {
     "title": "Wood vinegar: smoke turned into a farm input",
-    "lead": "When wood or bamboo is turned into charcoal, the smoke carries water and hundreds of organic compounds. Cool that smoke and it drips out as a brown, sour, smoky liquid: **wood vinegar**. {1,2,6}",
+    "lead": "When wood or bamboo is turned into charcoal, the smoke carries water and hundreds of organic compounds. Cool that smoke and it drips out as a brown, sour, smoky liquid: **wood vinegar**. It is about 80–90% water and acidic (pH about 2–4), and it must settle for months before use. {1,2,6,10}",
     "names": [
       "Wood vinegar",
       "Pyroligneous acid",
@@ -53,14 +53,8 @@
       "charcoal": "Charcoal",
       "vinegar": "Wood vinegar",
       "farm": "Farm use",
-      "caption": "One burn gives two products: charcoal stays in the kiln, and wood vinegar condenses from the smoke. {2,8}"
+      "caption": "One burn gives two products: charcoal and wood vinegar. {2,8}"
     },
-    "whatTitle": "What is it?",
-    "what": [
-      "Wood vinegar is the watery liquid that condenses from the smoke of **slow pyrolysis**: heating wood with little air, the way charcoal is made. It is a by-product of charcoal making. {2,6,8}",
-      "It is about **80–90% water**. The rest is a mix of **more than 200 compounds**: mainly acetic acid, methanol, phenols, ketones and furans. That is why it is acidic (pH about 2–4) and smells of smoke. {1,2}",
-      "Fresh liquid is not ready to use. It must settle for months so the tar can separate, because the tar holds most of the harmful compounds. {1,2,10}"
-    ],
     "benefitsTitle": "Why farmers use it",
     "benefits": [
       {
@@ -94,26 +88,7 @@
         "d": "Prunings, bamboo and husks give charcoal and wood vinegar in the same burn. {1,2}"
       }
     ],
-    "honest": "**Keep expectations honest.** Results vary between crops, years and batches. Most trials ran only one or two seasons, and reviewers note that strong safety and efficacy data are still scarce. More is not better: strong solutions damage crops and soil life. {8,13,18,23}",
-    "startTitle": "Start here",
-    "start": [
-      {
-        "sec": "make",
-        "t": "🔥 Make it: kiln, smoke and collection"
-      },
-      {
-        "sec": "compounds",
-        "t": "🧪 What is in it, and why it works"
-      },
-      {
-        "sec": "uses",
-        "t": "🌱 Farm uses and rates from trials"
-      },
-      {
-        "sec": "calc",
-        "t": "🧮 How much to put in my sprayer?"
-      }
-    ]
+    "honest": "**Keep expectations honest.** Results vary between crops, years and batches. Most trials ran only one or two seasons, and reviewers note that strong safety and efficacy data are still scarce. More is not better: strong solutions damage crops and soil life. {8,13,18,23}"
   },
   "make": {
     "title": "How wood vinegar is made",
@@ -358,7 +333,7 @@
           "pct": 23.3
         }
       ],
-      "caption": "Water is about 80–90% of the liquid. The lower bar shows one lab analysis of the organic part only. **It does not mean the liquid is 23% acetic acid**: in the whole liquid, acetic acid is about 3–7%. {1,2,3,14}"
+      "caption": "The lower bar shows one lab analysis of the organic part only. **It does not mean the liquid is 23% acetic acid**: in the whole liquid, acetic acid is about 3–7%. {1,2,3,14}"
     },
     "classesTitle": "The main groups of compounds",
     "filterAll": "All",

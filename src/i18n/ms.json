@@ -37,7 +37,7 @@
   },
   "home": {
     "title": "Cuka kayu: asap yang dijadikan input ladang",
-    "lead": "Apabila kayu atau buluh dijadikan arang, asapnya membawa air dan ratusan sebatian organik. Sejukkan asap itu dan ia menitis keluar sebagai cecair perang, masam dan berbau asap: **cuka kayu**. {1,2,6}",
+    "lead": "Apabila kayu atau buluh dijadikan arang, asapnya membawa air dan ratusan sebatian organik. Sejukkan asap itu dan ia menitis keluar sebagai cecair perang, masam dan berbau asap: **cuka kayu**. Ia kira-kira 80–90% air dan berasid (pH kira-kira 2–4), dan mesti dimendapkan berbulan-bulan sebelum digunakan. {1,2,6,10}",
     "names": [
       "Cuka kayu",
       "Asid pirolignus",
@@ -53,14 +53,8 @@
       "charcoal": "Arang",
       "vinegar": "Cuka kayu",
       "farm": "Guna di ladang",
-      "caption": "Satu pembakaran memberi dua hasil: arang tinggal di dalam tanur, dan cuka kayu terpeluwap daripada asap. {2,8}"
+      "caption": "Satu pembakaran memberi dua hasil: arang dan cuka kayu. {2,8}"
     },
-    "whatTitle": "Apakah ia?",
-    "what": [
-      "Cuka kayu ialah cecair berair yang terpeluwap daripada asap **pirolisis perlahan**: memanaskan kayu dengan sedikit udara, seperti cara arang dibuat. Ia ialah hasil sampingan pembuatan arang. {2,6,8}",
-      "Ia mengandungi kira-kira **80–90% air**. Selebihnya ialah campuran **lebih daripada 200 sebatian**: terutamanya asid asetik, metanol, fenol, keton dan furan. Sebab itu ia berasid (pH kira-kira 2–4) dan berbau asap. {1,2}",
-      "Cecair segar belum sedia digunakan. Ia mesti dibiarkan mendap berbulan-bulan supaya tar dapat berpisah, kerana tar menyimpan kebanyakan sebatian berbahaya. {1,2,10}"
-    ],
     "benefitsTitle": "Mengapa petani menggunakannya",
     "benefits": [
       {
@@ -94,26 +88,7 @@
         "d": "Cantasan, buluh dan sekam memberi arang dan cuka kayu dalam pembakaran yang sama. {1,2}"
       }
     ],
-    "honest": "**Jangan berharap terlalu tinggi.** Keputusan berbeza mengikut tanaman, tahun dan kelompok. Kebanyakan ujian hanya berjalan satu atau dua musim, dan pengulas menyatakan data kukuh tentang keselamatan dan keberkesanan masih kurang. Lebih banyak bukan lebih baik: larutan pekat merosakkan tanaman dan hidupan tanah. {8,13,18,23}",
-    "startTitle": "Mula di sini",
-    "start": [
-      {
-        "sec": "make",
-        "t": "🔥 Buat sendiri: tanur, asap dan pengumpulan"
-      },
-      {
-        "sec": "compounds",
-        "t": "🧪 Kandungannya, dan mengapa ia berkesan"
-      },
-      {
-        "sec": "uses",
-        "t": "🌱 Kegunaan di ladang dan kadar daripada ujian"
-      },
-      {
-        "sec": "calc",
-        "t": "🧮 Berapa banyak perlu dimasukkan ke dalam penyembur saya?"
-      }
-    ]
+    "honest": "**Jangan berharap terlalu tinggi.** Keputusan berbeza mengikut tanaman, tahun dan kelompok. Kebanyakan ujian hanya berjalan satu atau dua musim, dan pengulas menyatakan data kukuh tentang keselamatan dan keberkesanan masih kurang. Lebih banyak bukan lebih baik: larutan pekat merosakkan tanaman dan hidupan tanah. {8,13,18,23}"
   },
   "make": {
     "title": "Cara cuka kayu dibuat",
@@ -358,7 +333,7 @@
           "pct": 23.3
         }
       ],
-      "caption": "Air kira-kira 80–90% daripada cecair. Bar bawah menunjukkan satu analisis makmal bagi bahagian organik sahaja. **Ini tidak bermakna cecair itu mengandungi 23% asid asetik**: dalam keseluruhan cecair, asid asetik kira-kira 3–7%. {1,2,3,14}"
+      "caption": "Bar bawah menunjukkan satu analisis makmal bagi bahagian organik sahaja. **Ini tidak bermakna cecair itu mengandungi 23% asid asetik**: dalam keseluruhan cecair, asid asetik kira-kira 3–7%. {1,2,3,14}"
     },
     "classesTitle": "Kumpulan utama sebatian",
     "filterAll": "Semua",

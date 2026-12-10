@@ -32,12 +32,10 @@ R.home = h => `
   <p class="lead">${fmt(h.lead)}</p>
   <div class="names">${h.names.map(n => `<span class="pill">${esc(n)}</span>`).join("")}</div>
   <figure class="fig" id="cycleFig">${cycleSVG(h.cycle)}<figcaption>${fmt(h.cycle.caption)}</figcaption></figure>
-  <div class="card"><h3>${fmt(h.whatTitle)}</h3>${paras(h.what)}</div>
   <h3>${fmt(h.benefitsTitle)}</h3>
   <div class="grid">${h.benefits.map(b => `<div class="card"><div class="row"><span class="ico" aria-hidden="true">${b.icon}</span><div><h3>${fmt(b.t)}</h3><p>${fmt(b.d)}</p></div></div></div>`).join("")}</div>
   <div class="note warn" style="margin-top:14px">${fmt(h.honest)}</div>
-  <h3>${fmt(h.startTitle)}</h3>
-  <div class="grid">${h.start.map(s => `<button type="button" class="card btn alt" style="justify-content:flex-start;text-align:left;min-height:64px" data-go="${s.sec}">${fmt(s.t)}</button>`).join("")}</div>`;
+`;
 
 R.make = m => `
   <h2>${fmt(m.title)}</h2>
@@ -275,16 +273,15 @@ function drawMix() {
   const cols = ["#8A4B12", "#D9902B", "#2B5B84", "#9A8F80"];
   const ww = W * water.pct / 100;
   let x = 0;
-  const zoom = f.zoom.map((p, i) => { const w = W * p.pct / 100, r = `<rect x="${x}" y="120" width="${w}" height="54" fill="${cols[i]}"/>` + (w > 50 ? `<text x="${x + w / 2}" y="153" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">${num(p.pct)}%</text>` : ""); x += w; return r; }).join("");
+  const zoom = f.zoom.map((p, i) => { const w = W * p.pct / 100, r = `<rect x="${x}" y="120" width="${w}" height="54" fill="${cols[i]}"/>` + ""; x += w; return r; }).join("");
   el.innerHTML = `<svg viewBox="0 0 400 180" role="img" aria-label="${esc(f.title)}">
     <rect x="0" y="10" width="${ww}" height="56" fill="#7FB2D9"/><rect x="${ww}" y="10" width="${W - ww}" height="56" fill="#B86A1E"/>
     <text x="${ww / 2}" y="45" font-size="17" text-anchor="middle" font-weight="800" fill="#10283A">${esc(water.name)} ~${water.pct}%</text>
     <text x="${ww + (W - ww) / 2}" y="45" font-size="16" text-anchor="middle" font-weight="800" fill="#fff">~${rest.pct}%</text>
     <path d="M${ww} 68 L0 114 M400 68 L400 116" stroke="var(--muted)" stroke-dasharray="4 4"/>
-    <text x="200" y="100" font-size="16" text-anchor="middle" fill="var(--muted)">${esc(f.zoomLabel)}</text>
+    <text x="200" y="100" font-size="16" text-anchor="middle" fill="var(--muted)" stroke="var(--surface)" stroke-width="8" stroke-linejoin="round" paint-order="stroke">${esc(f.zoomLabel)}</text>
     ${zoom}</svg>`;
-  $("#mixLegend").innerHTML = `<span><i style="background:#7FB2D9"></i>${esc(water.name)} ~${water.pct}%</span><span><i style="background:#B86A1E"></i>${esc(rest.name)} ~${rest.pct}%</span>`
-    + f.zoom.map((p, i) => `<span><i style="background:${cols[i]}"></i>${esc(p.name)} ${num(p.pct)}%</span>`).join("");
+  $("#mixLegend").innerHTML = f.zoom.map((p, i) => `<span><i style="background:${cols[i]}"></i>${esc(p.name)} ${num(p.pct)}%</span>`).join("");
 }
 
 /* Dose and response: the same liquid helps when weak and burns when strong */
