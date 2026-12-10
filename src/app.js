@@ -54,6 +54,7 @@ R.make = m => `
   </figure>
   <h3>${fmt(m.stepsTitle)}</h3>
   <ol class="steps">${m.steps.map(s => `<li><h3>${fmt(s.t)}</h3>${paras(s.d)}</li>`).join("")}</ol>
+  <figure class="fig"><h3>${fmt(m.condFig.title)}</h3>${condSVG(m.condFig)}<figcaption>${fmt(m.condFig.caption)}</figcaption></figure>
   <h3>${fmt(m.kilnsTitle)}</h3>
   <div class="grid">${m.kilns.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>
   <h3 style="margin-top:16px">${fmt(m.feedTitle)}</h3>
@@ -118,6 +119,7 @@ R.uses = u => `
   <div id="useList">${u.items.map((it, i) => `<div class="card" data-cat="${it.cat}">
     <div class="hd"><span class="ico" aria-hidden="true">${it.icon}</span><h3>${fmt(it.t)}</h3></div>
     <p><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(it.rate)}</span></p>
+    ${it.fig === "calcium" ? `<figure class="fig inset">${calSVG(u.calFig)}<figcaption>${fmt(u.calFig.caption)}</figcaption></figure>` : ""}
     ${Array.isArray(it.how) ? `<p><b>${esc(u.howLabel)}:</b></p><ol class="steps-ol">${it.how.map(x => `<li>${fmt(x)}</li>`).join("")}</ol>` : `<p><b>${esc(u.howLabel)}:</b> ${fmt(it.how)}</p>`}
     <p><b>${esc(u.whyLabel)}:</b> ${fmt(it.why)}</p>
     ${it.caution ? `<p class="muted"><b>${esc(u.cautionLabel)}:</b> ${fmt(it.caution)}</p>` : ""}
@@ -131,6 +133,7 @@ R.uses = u => `
   <div class="grid">${u.combos.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>
   <h3 id="charAsh">${fmt(u.charAsh.title)}</h3>
   <p>${fmt(u.charAsh.lead)}</p>
+  <figure class="fig">${charAshSVG(u.charAsh.fig)}<figcaption>${fmt(u.charAsh.fig.caption)}</figcaption></figure>
   <div class="grid g2">${u.charAsh.items.map(k => `<div class="card"><div class="hd"><span class="ico" aria-hidden="true">${k.icon}</span><h3>${fmt(k.t)}</h3></div>
     <p class="dose"><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(k.rate)}</span></p>
     <ul class="pts">${k.points.map(x => `<li>${fmt(x)}</li>`).join("")}</ul></div>`).join("")}</div>
@@ -161,6 +164,7 @@ R.calc = c => `
 R.safety = s => `
   <h2>${fmt(s.title)}</h2>
   <p class="lead">${fmt(s.lead)}</p>
+  <figure class="fig">${safetySVG(s.fig)}<figcaption>${fmt(s.fig.caption)}</figcaption></figure>
   <div class="grid">
     <div class="card"><h3>✅ ${fmt(s.doTitle)}</h3><ul>${s.dos.map(x => `<li>${fmt(x)}</li>`).join("")}</ul></div>
     <div class="card"><h3>⛔ ${fmt(s.dontTitle)}</h3><ul>${s.donts.map(x => `<li>${fmt(x)}</li>`).join("")}</ul></div>
@@ -189,19 +193,121 @@ R.sources = s => `
 const CLS_COL = { acids: "#D9902B", phenols: "#8A4B12", ketones: "#2B5B84", furans: "#6B8E23", alcohols: "#7A5AA6", sugars: "#B0526B", tar: "#333333" };
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
+/* ---- Small teaching pictures (drawn here so they work offline and follow the theme) ---- */
+// a label too wide for its box goes on two lines, split at the space (or 、) nearest the middle
+function wrap2(t, max = 14) {
+  const wide = [...t].reduce((n, ch) => n + (/[　-鿿]/.test(ch) ? 2 : 1), 0);
+  if (wide <= max) return [t];
+  const cuts = [...t.matchAll(/[ 、，]/g)].map(m => m.index);
+  if (!cuts.length) { const h = Math.ceil(t.length / 2); return /[\u3000-\u9fff]/.test(t) ? [t.slice(0, h), t.slice(h)] : [t]; } // Chinese can break anywhere
+  const at = cuts.reduce((a, b) => Math.abs(b - t.length / 2) < Math.abs(a - t.length / 2) ? b : a);
+  return [t.slice(0, at + (t[at] === " " ? 0 : 1)).trim(), t.slice(at + 1).trim()];
+}
+// a centred label of one or two lines; y is the first baseline
+const lbl = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 16}" font-weight="${o.w || 600}" text-anchor="${o.a || "middle"}" fill="${o.fill || "var(--ink)"}">${wrap2(t, o.max || 14).map((s, i) => `<tspan x="${x}" dy="${i ? 19 : 0}">${esc(s)}</tspan>`).join("")}</text>`;
+// four numbered panels in a 2 × 2 grid (calcium steps, safety)
+function panels4(draw, labels, numbered) {
+  return [0, 1, 2, 3].map(i => {
+    const x = 5 + (i % 2) * 180, y = 5 + Math.floor(i / 2) * 184;
+    return `<g transform="translate(${x} ${y})"><rect width="170" height="176" rx="14" fill="var(--surface2)" stroke="var(--line)"/>
+      ${numbered ? `<circle cx="20" cy="20" r="13" fill="var(--accent)"/><text x="20" y="25.5" font-size="15" font-weight="800" text-anchor="middle" fill="var(--accent-ink)">${i + 1}</text>` : ""}
+      ${draw[i]}${lbl(85, wrap2(labels[i], 17).length > 1 ? 140 : 150, labels[i], { max: 17 })}</g>`;
+  }).join("");
+}
+
+/* How it is made, step 5: a green bamboo pole on the flue as a condenser */
+function condSVG(f) {
+  const c = 0.970, s = 0.242, P = d => [104 + d * c, 74 + d * s];   // points along the pole (rotated 14°)
+  const holes = [118, 134].map(d => P(d));
+  const drips = holes.map(([x, y], i) => `<path class="drip" style="animation-delay:${i * .8}s" d="M${x} ${y + 12} q-4 7 0 10 q4 -3 0 -10z" fill="#C98A3A"/>`).join("");
+  const [jx, jy] = P(155);
+  return `<svg viewBox="0 0 360 242" role="img" aria-label="${esc(f.caption)}">
+    <path d="M8 212 Q8 128 66 128 Q124 128 124 212 Z" fill="#9A5428"/>
+    ${lbl(66, 196, f.kiln, { fill: "#FFF3DC" })}
+    <rect x="94" y="66" width="20" height="74" fill="#5A3A22"/>
+    <circle class="anim-smoke" cx="104" cy="58" r="10" fill="#E8E3D6" opacity=".8"/>
+    <g transform="translate(104 74) rotate(14)">
+      <rect x="0" y="-10" width="240" height="20" rx="10" fill="#6FA04A"/>
+      <rect x="0" y="-10" width="240" height="6" rx="3" fill="#8DBE63"/>
+      ${[75, 155].map(d => `<rect x="${d - 3}" y="-11" width="6" height="22" rx="2" fill="#4E7F33"/>`).join("")}
+      ${[118, 134].map(d => `<circle cx="${d}" cy="4" r="4" fill="#2E3B1F"/>`).join("")}
+    </g>
+    ${drips}
+    <path d="M208 168 h56 v40 a6 6 0 0 1 -6 6 h-44 a6 6 0 0 1 -6 -6z" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>
+    <rect x="211" y="196" width="50" height="15" rx="3" fill="#C98A3A"/>
+    ${lbl(236, 232, f.collector, { w: 500, size: 15 })}
+    ${lbl(214, 46, f.pole, { max: 22 })}
+    <path d="M${jx} ${jy - 13} L${jx + 14} ${jy - 30}" stroke="var(--muted)" stroke-width="1.5"/>
+    ${lbl(jx + 18, jy - 34, f.joint, { a: "start", w: 500, size: 15 })}
+    <path d="M${holes[0][0] - 5} ${holes[0][1] + 8} L160 136" stroke="var(--muted)" stroke-width="1.5"/>
+    ${lbl(152, 154, f.holes, { w: 500, size: 15, max: 12 })}
+  </svg>`;
+}
+
+/* Farm uses, charcoal and ash: the same bamboo, burnt two ways */
+function charAshSVG(f) {
+  const arrow = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah2)"/>`;
+  const chunk = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-20 -12 L14 -16 L24 4 L6 16 L-22 10z" fill="#2B2622"/>${[[-8, -3], [4, 4], [12, -6], [-12, 5]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2.4" fill="#5C534B"/>`).join("")}</g>`;
+  return `<svg viewBox="0 0 360 262" role="img" aria-label="${esc(f.caption)}">
+    <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+    <rect x="112" y="10" width="136" height="24" rx="10" fill="#7FAE54"/>
+    ${[150, 210].map(x => `<rect x="${x - 3}" y="9" width="6" height="26" rx="2" fill="#4E7F33"/>`).join("")}
+    ${lbl(180, 58, f.bamboo)}
+    ${arrow(150, 66, 104, 118)}${arrow(210, 66, 256, 118)}
+    ${lbl(52, 84, f.kiln, { w: 500, size: 15, max: 11 })}
+    ${lbl(308, 84, f.open, { w: 500, size: 15, max: 11 })}
+    ${chunk(70, 150, -8)}${chunk(110, 158, 12)}${chunk(88, 176, -20)}
+    <path d="M222 190 Q232 146 270 140 Q308 146 318 190 Z" fill="#B9B3AA"/>
+    ${[[248, 168], [266, 156], [286, 172], [300, 182], [258, 182], [276, 178]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="2" fill="#E8E4DD"/>`).join("")}
+    ${lbl(90, 214, f.charcoal, { w: 800, size: 17, max: 18 })}${lbl(270, 214, f.ash, { w: 800, size: 17, max: 18 })}
+    ${lbl(90, 236, f.charcoalNote, { w: 500, size: 15, max: 16, fill: "var(--muted)" })}
+    ${lbl(270, 236, f.ashNote, { w: 500, size: 15, max: 16, fill: "var(--muted)" })}
+  </svg>`;
+}
+
+/* Farm uses, liquid calcium: the method in four pictures */
+function calSVG(f) {
+  const tank = `<rect x="40" y="34" width="54" height="72" rx="6" fill="#D9A55B" stroke="#6B4A2A" stroke-width="2"/>
+    <rect x="41" y="35" width="52" height="7" fill="#5E4426"/><rect x="41" y="88" width="52" height="17" rx="4" fill="#1F1A16"/>
+    <path d="M70 66 C72 50 102 40 118 58 L118 92" stroke="#4A6A8A" stroke-width="3.5" fill="none"/>
+    <rect x="106" y="88" width="26" height="20" rx="4" fill="#E7B86A" stroke="#6B4A2A" stroke-width="1.5"/>`;
+  const shells = `<path d="M38 104 Q85 132 132 104 Z" fill="#B88A5E"/>
+    ${[[56, 80, 0], [78, 72, 30], [100, 82, -20], [70, 94, 60], [92, 96, 10], [114, 94, -40], [84, 86, 80]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M-9 -5 L8 -7 L10 4 L-6 7z" fill="#F3EBDD" stroke="#C9B99E" stroke-width="1"/>`).join("")}`;
+  const jar = `<path d="M50 40 h70 v64 a8 8 0 0 1 -8 8 h-54 a8 8 0 0 1 -8 -8z" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>
+    <path d="M51 66 h68 v38 a7 7 0 0 1 -7 7 h-54 a7 7 0 0 1 -7 -7z" fill="#D9A55B" opacity=".85"/>
+    <path d="M46 40 Q85 30 124 40" stroke="#C9B99E" stroke-width="6" fill="none"/>
+    ${[[62, 104], [76, 106], [92, 104], [106, 106]].map(([x, y]) => `<path transform="translate(${x} ${y})" d="M-6 -3 L6 -4 L7 3 L-5 4z" fill="#F3EBDD"/>`).join("")}
+    ${[[70, 92, 3], [88, 84, 4], [100, 74, 3], [80, 76, 2.5]].map(([x, y, r], i) => `<circle class="anim-smoke" style="animation-delay:${i * .6}s" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#FFF3DC" stroke-width="1.5"/>`).join("")}`;
+  const spray = `<rect x="54" y="52" width="40" height="56" rx="10" fill="#4A7FB0"/><rect x="62" y="40" width="24" height="14" rx="3" fill="#2F5878"/>
+    <path d="M86 46 h22 l6 -4" stroke="#2F5878" stroke-width="5" fill="none" stroke-linecap="round"/>
+    ${[[124, 34], [132, 42], [126, 50], [138, 32], [140, 48], [132, 58]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#7FB2D9"/>`).join("")}
+    <path d="M104 96 q6 -12 14 -6 q-2 -10 8 -12 q4 8 -2 14 q8 2 4 10z" fill="#6FA04A"/>`;
+  return `<svg viewBox="0 0 360 370" role="img" aria-label="${esc(f.caption)}">${panels4([tank, shells, jar, spray], f.steps, true)}</svg>`;
+}
+
+/* Safety: gloves, eye protection, storage and the one mix to avoid */
+function safetySVG(f) {
+  const glove = `<g transform="translate(85 72)" fill="#E07B39">${[-21, -8, 5, 18].map((x, i) => `<rect x="${x - 5}" y="${-44 + (i === 0 || i === 3 ? 8 : 0)}" width="11" height="40" rx="5.5"/>`).join("")}
+    <rect x="-27" y="-14" width="56" height="46" rx="14"/><rect x="-39" y="-12" width="12" height="34" rx="6" transform="rotate(-28 -33 20)"/>
+    <rect x="-24" y="28" width="50" height="14" rx="3" fill="#B85E27"/></g>`;
+  const goggles = `<g transform="translate(85 74)"><path d="M-64 -4 Q-85 -2 -80 10 M64 -4 Q85 -2 80 10" stroke="#555" stroke-width="5" fill="none"/>
+    <rect x="-64" y="-22" width="58" height="40" rx="16" fill="#9FD0E8" stroke="#2F3B45" stroke-width="5"/>
+    <rect x="6" y="-22" width="58" height="40" rx="16" fill="#9FD0E8" stroke="#2F3B45" stroke-width="5"/>
+    <path d="M-6 -6 Q0 -12 6 -6" stroke="#2F3B45" stroke-width="5" fill="none"/><path d="M-52 -12 l12 0 M18 -12 l12 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`;
+  const bottle = `<rect x="22" y="94" width="126" height="8" rx="2" fill="#8B5A2B"/>
+    <rect x="62" y="26" width="16" height="12" rx="2" fill="#3A3A3A"/><path d="M58 38 h24 v8 l10 10 v38 h-44 v-38 l10 -10z" fill="#C98A3A" stroke="#6B4A2A" stroke-width="1.5"/>
+    <rect x="52" y="62" width="36" height="20" rx="3" fill="#FFF8EA"/><path d="M58 70 h24 M58 76 h16" stroke="#8B5A2B" stroke-width="2.5"/>
+    <path d="M118 94 v-46 M108 60 l10 -12 l10 12" stroke="var(--muted)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const nomix = `<path d="M40 44 h18 v8 l6 8 v44 h-30 v-44 l6 -8z" fill="#C98A3A"/><text x="76" y="88" font-size="26" font-weight="800" fill="var(--ink)">+</text>
+    <path d="M96 104 v-40 l8 -8 h22 l8 8 v40z" fill="#D8D2C6" stroke="#8C857A" stroke-width="1.5"/>
+    <circle cx="85" cy="74" r="50" fill="none" stroke="#C0392B" stroke-width="7"/><path d="M50 109 L120 39" stroke="#C0392B" stroke-width="7"/>`;
+  return `<svg viewBox="0 0 360 370" role="img" aria-label="${esc(f.caption)}">${panels4([glove, goggles, bottle, nomix], f.items, false)}</svg>`;
+}
+
 function cycleSVG(c) {
   const box = (x, y, emoji, label) => `<g><rect x="${x}" y="${y}" width="150" height="84" rx="14" fill="var(--surface2)" stroke="var(--line)"/>
     <text x="${x + 75}" y="${y + 34}" font-size="28" text-anchor="middle">${emoji}</text>
     <text x="${x + 75}" y="${y + (wrap2(label).length > 1 ? 58 : 66)}" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ink)">${wrap2(label).map((t, i) => `<tspan x="${x + 75}" dy="${i ? 18 : 0}">${esc(t)}</tspan>`).join("")}</text></g>`;
-  // a label too wide for its 150-wide box goes on two lines, split at the space (or 、) nearest the middle
-  const wrap2 = t => {
-    const wide = [...t].reduce((n, ch) => n + (/[\u3000-\u9fff]/.test(ch) ? 2 : 1), 0);
-    if (wide <= 14) return [t];
-    const cuts = [...t.matchAll(/[ 、，]/g)].map(m => m.index);
-    if (!cuts.length) return [t];
-    const at = cuts.reduce((a, b) => Math.abs(b - t.length / 2) < Math.abs(a - t.length / 2) ? b : a);
-    return [t.slice(0, at + (t[at] === " " ? 0 : 1)).trim(), t.slice(at + 1).trim()];
-  };
   const arr = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah)"/>`;
   return `<svg viewBox="0 0 360 330" role="img" aria-label="${esc(c.caption)}" style="max-width:460px;margin:0 auto">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>

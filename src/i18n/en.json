@@ -200,7 +200,16 @@
     "bambooNote": [
       "**Bamboo vinegar is wood vinegar made from bamboo.** In one Thai kiln it had pH 2.97, against 2.91–3.12 for three woods. Moso bamboo vinegar had 3.6–8.75% acidity. In Japanese tests of 61 products, bamboo vinegar averaged 260 ppm formaldehyde and wood vinegar 275 ppm. Japan's standard covers both under one set of rules. {5,38,39,40}",
       "So it is not stronger, purer or safer: collect, settle and dilute it the same way. A Malaysian test of *Gigantochloa scortechinii* bamboo vinegar stopped fungi and bacteria only at 10% or stronger, far above spray strength. {43}"
-    ]
+    ],
+    "condFig": {
+      "title": "A bamboo-pole condenser",
+      "kiln": "Kiln",
+      "pole": "Long green bamboo pole",
+      "joint": "Joint",
+      "holes": "Small holes before a joint",
+      "collector": "Collector",
+      "caption": "Teaching sketch of step 5: the smoke cools along the pole and the liquid drips out of the holes. {2,12}"
+    }
   },
   "refine": {
     "title": "Refining and quality",
@@ -559,7 +568,8 @@
           "Strain, label and store cool and dark. Dilute 1:1000 and mist flowers, young fruit and new leaves in early morning or evening, without run-off. {33}"
         ],
         "why": "The acid dissolves shell into calcium acetate. 1 L at 5% acidity can dissolve about 42 g of shell, holding about 17 g of calcium; extra shell just stays behind. GML gives about half the calcium, plus magnesium. In a tomato trial, calcium acetate sprays cut blossom-end rot from about 4.6 to 2.4 fruits per plant, but at about 54–300 mg of calcium per litre, more than this spray at 1:1000 (about 17 mg). {34}",
-        "caution": "No published crop trial of the wood-vinegar version exists; the method follows the University of Hawaii recipe made with brown rice vinegar. {33} Calcium hardly moves inside the plant, so a spray helps only the parts it wets, and even watering and soil calcium matter more. {35} Don't tank-mix with phosphate or sulphate fertilisers: they form a solid that settles out. {36} Use only shells, GML or agricultural lime, never quicklime, slaked lime or wood ash. Try it on a few plants first."
+        "caution": "No published crop trial of the wood-vinegar version exists; the method follows the University of Hawaii recipe made with brown rice vinegar. {33} Calcium hardly moves inside the plant, so a spray helps only the parts it wets, and even watering and soil calcium matter more. {35} Don't tank-mix with phosphate or sulphate fertilisers: they form a solid that settles out. {36} Use only shells, GML or agricultural lime, never quicklime, slaked lime or wood ash. Try it on a few plants first.",
+        "fig": "calcium"
       },
       {
         "cat": "protect",
@@ -734,7 +744,26 @@
           ]
         }
       ],
-      "rule": "**Never mix ash with wood or bamboo vinegar:** the acid and the alkali cancel each other out and both are wasted. **Never mix ash with urea or ammonium fertilisers:** ammonia gas is lost. {2,50}"
+      "rule": "**Never mix ash with wood or bamboo vinegar:** the acid and the alkali cancel each other out and both are wasted. **Never mix ash with urea or ammonium fertilisers:** ammonia gas is lost. {2,50}",
+      "fig": {
+        "bamboo": "Bamboo",
+        "kiln": "Little air, in a kiln",
+        "open": "Open air, full burn",
+        "charcoal": "Charcoal",
+        "ash": "Ash",
+        "charcoalNote": "Porous carbon, mildly alkaline",
+        "ashNote": "Minerals only, caustic",
+        "caption": "The same bamboo gives two different products, depending on the air. {45,46,47,48}"
+      }
+    },
+    "calFig": {
+      "steps": [
+        "Take the clear middle layer",
+        "Crush and roast the shells",
+        "Steep until the fizzing stops",
+        "Dilute 1:1000 and mist"
+      ],
+      "caption": "The method in four pictures. Teaching sketch. {1,2,33}"
     }
   },
   "calc": {
@@ -858,7 +887,16 @@
       "Look for a clear, amber liquid with no sediment and a pH of about 2–4. {1,2}",
       "Check how it may be sold and used where you farm: wood vinegar is not registered as a pesticide or herbicide in many countries. {30}"
     ],
-    "limits": "**About the evidence.** Wood vinegar is a natural mix whose make-up changes from batch to batch. A 2025 review of 65 studies found real average gains, but most trials were short, and an earlier review found little toxicology data. This app reports what studies found; it is not a guarantee for your farm. {8,13} It is not product or pesticide advice: check your local rules before using wood vinegar on crops or animals."
+    "limits": "**About the evidence.** Wood vinegar is a natural mix whose make-up changes from batch to batch. A 2025 review of 65 studies found real average gains, but most trials were short, and an earlier review found little toxicology data. This app reports what studies found; it is not a guarantee for your farm. {8,13} It is not product or pesticide advice: check your local rules before using wood vinegar on crops or animals.",
+    "fig": {
+      "items": [
+        "Gloves",
+        "Eye protection",
+        "Label it, store it high",
+        "Never mix with lime or ash"
+      ],
+      "caption": "Handle it like any farm acid. {1,2,4}"
+    }
   },
   "quiz": {
     "title": "Quiz",

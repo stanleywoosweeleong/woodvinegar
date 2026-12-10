@@ -200,7 +200,16 @@
     "bambooNote": [
       "**Cuka buluh ialah cuka kayu yang dibuat daripada buluh.** Dalam satu tanur di Thailand ia mempunyai pH 2.97, berbanding 2.91–3.12 bagi tiga jenis kayu. Cuka buluh moso mempunyai keasidan 3.6–8.75%. Dalam ujian Jepun ke atas 61 produk, purata formaldehid cuka buluh 260 ppm dan cuka kayu 275 ppm. Piawaian Jepun meliputi kedua-duanya di bawah satu set peraturan. {5,38,39,40}",
       "Jadi ia tidak lebih kuat, lebih tulen atau lebih selamat: kumpul, mendapkan dan cairkan dengan cara yang sama. Satu ujian di Malaysia ke atas cuka buluh *Gigantochloa scortechinii* hanya menghalang kulat dan bakteria pada 10% atau lebih pekat, jauh melebihi kekuatan semburan. {43}"
-    ]
+    ],
+    "condFig": {
+      "title": "Pemeluwap batang buluh",
+      "kiln": "Tanur",
+      "pole": "Batang buluh hijau yang panjang",
+      "joint": "Ruas",
+      "holes": "Lubang kecil sebelum ruas",
+      "collector": "Bekas takungan",
+      "caption": "Lakaran langkah 5: asap menyejuk di sepanjang batang dan cecair menitis keluar dari lubang. {2,12}"
+    }
   },
   "refine": {
     "title": "Penapisan dan kualiti",
@@ -559,7 +568,8 @@
           "Tapis, labelkan dan simpan di tempat sejuk dan gelap. Cairkan 1:1000 dan sembur halus pada bunga, buah muda dan daun baharu pada awal pagi atau petang, tanpa meleleh. {33}"
         ],
         "why": "Asid melarutkan kulit kerang menjadi kalsium asetat. 1 L pada keasidan 5% boleh melarutkan kira-kira 42 g kulit, mengandungi kira-kira 17 g kalsium; lebihan kulit hanya tinggal di dasar. GML memberi kira-kira separuh kalsium, serta magnesium. Dalam satu ujian tomato, semburan kalsium asetat mengurangkan reput hujung bunga daripada kira-kira 4.6 kepada 2.4 buah sepokok, tetapi pada kira-kira 54–300 mg kalsium seliter, lebih tinggi daripada semburan 1:1000 ini (kira-kira 17 mg). {34}",
-        "caution": "Tiada ujian tanaman yang diterbitkan untuk versi cuka kayu; kaedah ini mengikut resipi Universiti Hawaii yang menggunakan cuka beras perang. {33} Kalsium hampir tidak bergerak dalam pokok, jadi semburan hanya membantu bahagian yang terkena, dan penyiraman sekata serta kalsium tanah lebih penting. {35} Jangan campur dalam tangki dengan baja fosfat atau sulfat: ia membentuk mendakan. {36} Guna hanya kulit kerang, GML atau batu kapur pertanian, jangan sekali-kali kapur tohor, kapur mati atau abu kayu. Cuba pada beberapa pokok dahulu."
+        "caution": "Tiada ujian tanaman yang diterbitkan untuk versi cuka kayu; kaedah ini mengikut resipi Universiti Hawaii yang menggunakan cuka beras perang. {33} Kalsium hampir tidak bergerak dalam pokok, jadi semburan hanya membantu bahagian yang terkena, dan penyiraman sekata serta kalsium tanah lebih penting. {35} Jangan campur dalam tangki dengan baja fosfat atau sulfat: ia membentuk mendakan. {36} Guna hanya kulit kerang, GML atau batu kapur pertanian, jangan sekali-kali kapur tohor, kapur mati atau abu kayu. Cuba pada beberapa pokok dahulu.",
+        "fig": "calcium"
       },
       {
         "cat": "protect",
@@ -734,7 +744,26 @@
           ]
         }
       ],
-      "rule": "**Jangan sekali-kali campur abu dengan cuka kayu atau cuka buluh:** asid dan alkali saling meneutralkan dan kedua-duanya terbazir. **Jangan campur abu dengan urea atau baja ammonium:** gas ammonia hilang. {2,50}"
+      "rule": "**Jangan sekali-kali campur abu dengan cuka kayu atau cuka buluh:** asid dan alkali saling meneutralkan dan kedua-duanya terbazir. **Jangan campur abu dengan urea atau baja ammonium:** gas ammonia hilang. {2,50}",
+      "fig": {
+        "bamboo": "Buluh",
+        "kiln": "Sedikit udara, dalam tanur",
+        "open": "Udara terbuka, terbakar habis",
+        "charcoal": "Arang",
+        "ash": "Abu",
+        "charcoalNote": "Karbon berliang, sedikit beralkali",
+        "ashNote": "Mineral sahaja, mengakis",
+        "caption": "Buluh yang sama memberi dua hasil berbeza, bergantung pada udara. {45,46,47,48}"
+      }
+    },
+    "calFig": {
+      "steps": [
+        "Ambil lapisan tengah yang jernih",
+        "Hancur dan panggang kulit",
+        "Rendam hingga tiada buih",
+        "Cairkan 1:1000 dan sembur"
+      ],
+      "caption": "Cara membuatnya dalam empat gambar. Lakaran. {1,2,33}"
     }
   },
   "calc": {
@@ -858,7 +887,16 @@
       "Cari cecair ambar yang jernih tanpa mendapan dan pH kira-kira 2–4. {1,2}",
       "Semak cara ia boleh dijual dan digunakan di tempat anda bertani: cuka kayu tidak berdaftar sebagai racun perosak atau racun rumpai di banyak negara. {30}"
     ],
-    "limits": "**Tentang bukti.** Cuka kayu ialah campuran semula jadi yang komposisinya berubah dari kelompok ke kelompok. Ulasan 2025 terhadap 65 kajian mendapati peningkatan purata yang nyata, tetapi kebanyakan ujian adalah singkat, dan ulasan terdahulu mendapati data toksikologi yang sedikit. Aplikasi ini melaporkan apa yang ditemui oleh kajian; ia bukan jaminan untuk ladang anda. {8,13} Ia bukan nasihat produk atau racun perosak: semak peraturan tempatan anda sebelum menggunakan cuka kayu pada tanaman atau haiwan."
+    "limits": "**Tentang bukti.** Cuka kayu ialah campuran semula jadi yang komposisinya berubah dari kelompok ke kelompok. Ulasan 2025 terhadap 65 kajian mendapati peningkatan purata yang nyata, tetapi kebanyakan ujian adalah singkat, dan ulasan terdahulu mendapati data toksikologi yang sedikit. Aplikasi ini melaporkan apa yang ditemui oleh kajian; ia bukan jaminan untuk ladang anda. {8,13} Ia bukan nasihat produk atau racun perosak: semak peraturan tempatan anda sebelum menggunakan cuka kayu pada tanaman atau haiwan.",
+    "fig": {
+      "items": [
+        "Sarung tangan",
+        "Pelindung mata",
+        "Labelkan, simpan tinggi",
+        "Jangan campur kapur atau abu"
+      ],
+      "caption": "Kendalikan seperti asid ladang lain. {1,2,4}"
+    }
   },
   "quiz": {
     "title": "Kuiz",

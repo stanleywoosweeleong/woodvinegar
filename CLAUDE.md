@@ -9,6 +9,7 @@ Follow these on every change. They come from the owner's requests.
 - **Words inside pictures (SVG):** pictures shrink to about 70% on a phone, so set SVG labels at 16–19 px in the viewBox.
 - **Light mode is paper white:** cards `#FBFAF5` on a soft paper page `#F1EDE3`, as in Soil Recovery. Never pure white, except behind the QR code (it must stay `#fff` to scan).
 - **No wasted width on phones:** a card's icon sits beside its title, and the text below runs the full card width (never an icon column beside the text). On phones every table becomes a stacked list: the first cell in bold, the other cells below it (labelled with their column name when the table has 3 or more columns; a source-only cell sits beside the first cell). Numbered steps put the number beside the step title, with the text at full width. On wider screens tables stay tables. Words in a picture's box must fit inside it; long labels go on two lines.
+- **Pictures** are drawn in the app as SVG (no image files, so they work offline and follow light/dark). They show only facts the text already cites, carry a cited caption, and are called teaching sketches when they are not to scale. Current set: Overview cycle, kiln slider, bamboo-pole condenser, settling jar, compound bars, use-dose plant, liquid calcium steps, charcoal vs ash, calculator tank, safety gear.
 - Tap targets at least 44 px. No double-tap zoom (`touch-action:manipulation`); pinch zoom stays.
 - Slider handles are drawn by the app (brown, ringed): iPhones ignore `accent-color` and show a white handle on a white card.
 
