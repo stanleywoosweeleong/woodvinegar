@@ -416,7 +416,7 @@ function wire() {
   if (calcState) { $("#cUse").value = calcState.use; $("#cRatio").value = calcState.ratio; $("#cTank").value = calcState.tank; $("#cLitres").value = calcState.litres; calc(); }
   else setUse(2);
   $$("[data-calc]").forEach(b => b.onclick = () => {
-    const it = P.uses.items[+b.dataset.calc]; go("calc"); setUse(it.calc);
+    const it = P.uses.items[+b.dataset.calc]; go("calc", { top: true }); setUse(it.calc);
   });
   $$("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   drawQuiz(); // a language change keeps the quiz where it was
@@ -443,14 +443,19 @@ function show(s) {
    remembers its section and scroll position; an open dialog is an entry too, so Back closes it first. */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 const here = () => ({ sec: cur, y: Math.round(scrollY) });
+/* Each section remembers where the reader left it, so Previous, Next or the section list
+   return to the same spot (for example, back to the Farm uses card after the calculator). */
+const lastY = {};
 function go(s, opt = {}) {
   if (!SECTIONS.includes(s)) s = "home";
   if (s === cur && !opt.src && !opt.replace) { scrollTo({ top: 0, behavior: "smooth" }); return; }
-  const st = { sec: s, y: 0, src: opt.src || null }, url = "#" + (opt.src ? "src-" + opt.src : s);
+  lastY[cur] = Math.round(scrollY);
+  const y = opt.src || opt.top ? 0 : lastY[s] || 0;
+  const st = { sec: s, y, src: opt.src || null }, url = "#" + (opt.src ? "src-" + opt.src : s);
   if (opt.replace) history.replaceState(st, "", url);
   else { history.replaceState(Object.assign({}, history.state, here(), { dlg: null }), ""); history.pushState(st, "", url); }
   show(s);
-  if (opt.src) toSource(opt.src); else scrollTo(0, 0);
+  if (opt.src) toSource(opt.src); else scrollTo(0, y);
 }
 function toSource(n) { const li = $("#src-" + n); if (li) li.scrollIntoView({ block: "center" }); }
 addEventListener("popstate", e => {
@@ -461,6 +466,7 @@ addEventListener("popstate", e => {
     hideDlg(); if (st.sec === cur) return;
   }
   if (st.dlg) return;                             // Forward into a closed dialog's entry: ignore
+  if (st.sec !== cur) lastY[cur] = Math.round(scrollY);
   show(st.sec);
   if (st.src && !st.y) toSource(st.src); else scrollTo(0, st.y || 0);
 });
@@ -478,7 +484,7 @@ document.addEventListener("click", e => {
 let tapAt = 0; const tapOk = () => { const t = Date.now(); if (t - tapAt < 500) return false; tapAt = t; return true; };
 $("#prevBtn").onclick = () => { const i = SECTIONS.indexOf(cur); if (i > 0 && tapOk()) go(SECTIONS[i - 1]); };
 $("#nextBtn").onclick = () => { const i = SECTIONS.indexOf(cur); if (i < SECTIONS.length - 1 && tapOk()) go(SECTIONS[i + 1]); };
-$("#brand").onclick = e => { e.preventDefault(); go("home"); };
+$("#brand").onclick = e => { e.preventDefault(); go("home", { top: true }); };
 
 /* ---------- dialogs ---------- */
 let openDlg = null, back = null;
