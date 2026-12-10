@@ -477,7 +477,8 @@ function openD(d, focus) {
   else { history.replaceState(Object.assign({}, history.state, here()), ""); history.pushState(Object.assign({}, here(), { dlg: d.id }), ""); }
   history.replaceState(Object.assign({}, history.state, { dlg: d.id }), "");
   back = document.activeElement; openDlg = d; pageParts().forEach(e => e.inert = true); d.hidden = false;
-  $(".sheet-x", d).hidden = mustPickLang(); // the first-launch language choice cannot be skipped
+  const first = mustPickLang(); // the first-launch language choice cannot be skipped, and fills the screen
+  $(".sheet-x", d).hidden = first; d.classList.toggle("full", first);
   setTimeout(() => (focus || $(".sheet-x", d)).focus(), 30);
 }
 function hideDlg() { if (!openDlg) return; openDlg.hidden = true; openDlg = null; pageParts().forEach(e => e.inert = false); if (back && back.focus) back.focus({ preventScroll: true }); }

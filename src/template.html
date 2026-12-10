@@ -127,6 +127,14 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .sheet[hidden]{display:none}
 .sheet-card{position:relative;width:min(460px,100%);max-height:92vh;overflow:auto;background:var(--surface);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:10px;text-align:center}
 @media (min-width:600px){.sheet{align-items:center}.sheet-card{border-radius:20px}}
+/* first launch: the language choice fills the screen, so the app behind it does not show through */
+.sheet.full{background:var(--bg);align-items:center;overflow:auto}
+.sheet.full::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#5A3210}
+.sheet.full .sheet-card{background:transparent;border-radius:0;max-height:none;gap:14px;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.lang-hero{display:none}
+.sheet.full .lang-hero{display:grid;justify-items:center;gap:10px;margin-bottom:6px}
+.lang-hero img{border-radius:20px;box-shadow:var(--shadow)}
+.lang-hero b{font-size:1.1rem;font-weight:800}
 .sheet-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.4rem;cursor:pointer}
 .sheet-card h2{margin:4px 0 0;font-size:1.2rem;padding:0 46px;overflow-wrap:anywhere}
 .langs-t{line-height:1.35}.langs-t span{display:block}.langs-t span+span{font-size:.95rem;font-weight:600;color:var(--muted)}
@@ -201,6 +209,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <div id="langDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="langTitle" hidden>
   <div class="sheet-card">
     <button type="button" class="sheet-x" id="langClose" aria-label="Close">×</button>
+    <div class="lang-hero" aria-hidden="true"><img src="icons/icon-192.png" alt="" width="88" height="88"><b>Wood Vinegar · 木醋液 · Cuka Kayu</b></div>
     <h2 id="langTitle" class="langs-t"><span lang="en">Choose your language</span><span lang="zh-Hans">选择语言</span><span lang="zh-Hant">選擇語言</span><span lang="ms">Pilih bahasa</span></h2>
     <div class="langs" id="langPick">
       <button type="button" data-pick="en" lang="en">English</button>
