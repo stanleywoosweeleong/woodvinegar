@@ -182,7 +182,7 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 function cycleSVG(c) {
   const box = (x, y, emoji, label) => `<g><rect x="${x}" y="${y}" width="150" height="84" rx="14" fill="var(--surface2)" stroke="var(--line)"/>
     <text x="${x + 75}" y="${y + 38}" font-size="30" text-anchor="middle">${emoji}</text>
-    <text x="${x + 75}" y="${y + 68}" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc(label)}</text></g>`;
+    <text x="${x + 75}" y="${y + 68}" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc(label)}</text></g>`;
   const arr = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah)"/>`;
   return `<svg viewBox="0 0 360 330" role="img" aria-label="${esc(c.caption)}" style="max-width:460px;margin:0 auto">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
@@ -215,14 +215,14 @@ function drawKiln() {
     ${puffs}
     <path d="M132 86 L360 150" stroke="#C9A36B" stroke-width="14" stroke-linecap="round"/>
     <path d="M132 86 L360 150" stroke="#2F6B2A" stroke-width="3" stroke-dasharray="6 10" opacity=".8"/>
-    <text x="246" y="100" font-size="13" text-anchor="middle" fill="var(--ink)" transform="rotate(15 246 100)">${esc(f.condenser)}</text>
+    <text x="246" y="100" font-size="17" text-anchor="middle" fill="var(--ink)" transform="rotate(15 246 100)">${esc(f.condenser)}</text>
     <circle cx="360" cy="160" r="4" fill="#C98A2B" class="${on ? "drip" : ""}" opacity="${on ? 1 : 0}"/>
     <rect x="330" y="166" width="60" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
     <rect x="333" y="${219 - fillH}" width="54" height="${fillH}" rx="5" fill="#B86A1E" opacity=".85"/>
-    <text x="360" y="244" font-size="13" text-anchor="middle" fill="var(--ink)">${esc(f.jar)}</text>
-    <text x="120" y="238" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${esc(f.kiln)}</text>
-    <g transform="translate(400 30)"><rect width="66" height="34" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="33" y="23" font-size="16" font-weight="800" text-anchor="middle" fill="var(--accent)">${t} °C</text></g>
+    <text x="360" y="244" font-size="17" text-anchor="middle" fill="var(--ink)">${esc(f.jar)}</text>
+    <text x="120" y="238" font-size="17" text-anchor="middle" fill="#fff" font-weight="700">${esc(f.kiln)}</text>
+    <g transform="translate(392 26)"><rect width="80" height="38" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="40" y="26" font-size="19" font-weight="800" text-anchor="middle" fill="var(--accent)">${t} °C</text></g>
     <path d="M400 47 L140 60" stroke="var(--muted)" stroke-dasharray="3 4"/>
   </svg>`;
   $("#kilnRead").textContent = t + " °C";
@@ -237,7 +237,7 @@ function drawJar() {
   const top = 40, bot = 220, H = bot - top;
   const oilH = 14 * k, tarH = 30 * k, midTop = top + oilH, midH = H - oilH - tarH;
   const murk = 0.85 - 0.6 * k;
-  const lab = (y, txt, show) => show ? `<path d="M232 ${y} H262" stroke="var(--muted)"/><text x="268" y="${y + 5}" font-size="14" fill="var(--ink)">${esc(txt)}</text>` : "";
+  const lab = (y, txt, show) => show ? `<path d="M232 ${y} H262" stroke="var(--muted)"/><text x="268" y="${y + 5}" font-size="18" fill="var(--ink)">${esc(txt)}</text>` : "";
   el.innerHTML = `<svg viewBox="0 0 440 250" role="img" aria-label="${esc(f.title)}">
     <rect x="120" y="18" width="80" height="20" rx="4" fill="#5A3210"/>
     <rect x="100" y="${top}" width="120" height="${H}" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>
@@ -273,7 +273,7 @@ function drawMix() {
     <text x="${ww / 2}" y="45" font-size="17" text-anchor="middle" font-weight="800" fill="#10283A">${esc(water.name)} ~${water.pct}%</text>
     <text x="${ww + (W - ww) / 2}" y="45" font-size="15" text-anchor="middle" font-weight="800" fill="#fff">~${rest.pct}%</text>
     <path d="M${ww} 68 L0 114 M400 68 L400 116" stroke="var(--muted)" stroke-dasharray="4 4"/>
-    <text x="200" y="100" font-size="12" text-anchor="middle" fill="var(--muted)">${esc(f.zoomLabel)}</text>
+    <text x="200" y="100" font-size="14" text-anchor="middle" fill="var(--muted)">${esc(f.zoomLabel)}</text>
     ${zoom}</svg>`;
   $("#mixLegend").innerHTML = `<span><i style="background:#7FB2D9"></i>${esc(water.name)} ~${water.pct}%</span><span><i style="background:#B86A1E"></i>${esc(rest.name)} ~${rest.pct}%</span>`
     + f.zoom.map((p, i) => `<span><i style="background:${cols[i]}"></i>${esc(p.name)} ${num(p.pct)}%</span>`).join("");
@@ -299,9 +299,9 @@ function drawDose() {
     ${z === 2 ? `<text x="200" y="${150 - h}" font-size="22">✨</text>` : ""}
     <g transform="translate(270 40)">
       <rect width="190" height="120" rx="12" fill="var(--surface2)" stroke="var(--line)"/>
-      <text x="95" y="34" text-anchor="middle" font-size="15" fill="var(--muted)">${esc(f.mix)}</text>
+      <text x="95" y="34" text-anchor="middle" font-size="17" fill="var(--muted)">${esc(f.mix)}</text>
       <text x="95" y="74" text-anchor="middle" font-size="30" font-weight="800" fill="var(--accent)">1 : ${r}</text>
-      <text x="95" y="104" text-anchor="middle" font-size="13" fill="var(--muted)">${esc(fill(f.per16, { ml: num(16000 / r) }))}</text>
+      <text x="95" y="104" text-anchor="middle" font-size="17" fill="var(--muted)">${esc(fill(f.per16, { ml: num(16000 / r) }))}</text>
     </g></svg>`;
   $("#doseRead").textContent = "1 : " + r;
   const st = $("#doseStatus"); st.className = "status " + ["bad", "bad", "ok", "mid"][z];

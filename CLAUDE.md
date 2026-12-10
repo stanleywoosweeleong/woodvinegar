@@ -1,0 +1,25 @@
+# Wood Vinegar app: standing rules
+
+Follow these on every change. They come from the owner's requests.
+
+## Mobile first
+- Most readers use a phone. Check every change at 360–390 px wide, light and dark.
+- **Font size:** body text 17 px (17.5 px under 600 px wide). Secondary text (captions, legends, hints, tables, tabs, pills) no smaller than about 15 px (.95rem). No sideways scrolling.
+- **Font weight:** body 450, Chinese 500 (`--w-body`); headings 800, card titles 700, buttons, tabs and chips 600–700. No thin text.
+- **Words inside pictures (SVG):** pictures shrink to about 70% on a phone, so set SVG labels at 16–19 px in the viewBox.
+- **Light mode is paper white:** cards `#FBFAF5` on a soft paper page `#F1EDE3`, as in Soil Recovery. Never pure white, except behind the QR code (it must stay `#fff` to scan).
+- Tap targets at least 44 px.
+
+## Navigation (as in Soil Recovery)
+- Every move to a section is a browser-history step: the phone's Back button goes back one section, to the same place on the page, and closes an open dialog first.
+- Bottom bar: the current section on the left (tap for the list), previous and next round buttons on the right, next filled. A quick double tap moves one section.
+
+## Content
+- Units: **acres**, not hectares (farmers here speak in acres). Keep the original unit (for example rai) beside it when quoting a paper.
+- Every use gives a **dose a farmer can measure** (ratio, ml per litre, litres per tonne, ml per m²). If a study did not report a dilution, say so; do not invent one.
+- Every fact is cited `{n}` to `src/sources.json`; check DOIs against Crossref. Label unverified or seller-only claims as such.
+- Languages: English, Simplified Chinese (Traditional is generated), Malay. Change all three packs together; `python3 build.py` checks structure, citations and placeholders.
+- Keep the Woo Brothers share box (QR, WhatsApp, Copy, "More apps: Woo Brothers · woobrothers.my").
+
+## Before pushing
+Run `python3 build.py`, then `node tests/app-test.js index.html`, `node tests/back-test.js index.html` and `node tests/offline-test.js`. Publish by pushing to `main` (GitHub Pages).
