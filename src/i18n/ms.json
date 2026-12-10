@@ -1,0 +1,537 @@
+{
+  "ui": {
+    "appName": "Cuka Kayu",
+    "tagline": "Cara ia dibuat, kandungannya, dan cara menggunakannya di ladang",
+    "langShort": "BM",
+    "language": "Bahasa",
+    "theme": "Cerah atau gelap",
+    "share": "Kongsi",
+    "shareTitle": "Kongsi aplikasi ini",
+    "shareHint": "Imbas kod ini dengan kamera telefon untuk membuka aplikasi.",
+    "moreApps": "Lagi aplikasi:",
+    "wa": "Kongsi di WhatsApp",
+    "copy": "Salin pautan",
+    "more": "Lagi…",
+    "copied": "Pautan disalin",
+    "nocopy": "Tidak dapat menyalin secara automatik. Pautan sudah dipilih; salin dari situ.",
+    "shareMsg": "Cuka Kayu: cara membuatnya, kandungannya dan cara menggunakannya dengan selamat pada tanah, tanaman, kompos dan ternakan, dengan kalkulator pencairan. Percuma, boleh digunakan tanpa internet.",
+    "prev": "Bahagian sebelum",
+    "next": "Bahagian seterusnya",
+    "sections": "Bahagian",
+    "newVersion": "Versi baharu sudah sedia.",
+    "update": "Kemas kini",
+    "source": "Sumber",
+    "footer": "Cuka Kayu. Fakta dipautkan kepada sumbernya. Aplikasi ini untuk pembelajaran; ia bukan nasihat produk atau racun perosak. Semak peraturan tempatan sebelum menggunakannya.",
+    "tabs": {
+      "home": "Gambaran umum",
+      "make": "Cara pembuatan",
+      "refine": "Penapisan & kualiti",
+      "compounds": "Kandungannya",
+      "uses": "Kegunaan di ladang",
+      "calc": "Kalkulator pencairan",
+      "safety": "Keselamatan",
+      "quiz": "Kuiz",
+      "glossary": "Glosari",
+      "sources": "Sumber"
+    }
+  },
+  "home": {
+    "title": "Cuka kayu: asap yang dijadikan input ladang",
+    "lead": "Apabila kayu atau buluh dijadikan arang, asapnya membawa air dan ratusan sebatian organik. Sejukkan asap itu dan ia menitis keluar sebagai cecair perang, masam dan berbau asap: **cuka kayu**. {1,2,6}",
+    "names": ["Cuka kayu", "Asid pirolignus", "Wood vinegar", "木醋液", "Mokusaku-eki (Jepun)", "Cuka buluh"],
+    "cycle": {
+      "wood": "Kayu, buluh, sisa ladang",
+      "kiln": "Tanur arang",
+      "smoke": "Asap, disejukkan",
+      "charcoal": "Arang / biochar",
+      "vinegar": "Cuka kayu",
+      "farm": "Tanah, tanaman, kompos",
+      "caption": "Satu pembakaran memberi dua hasil: arang tinggal di dalam tanur, dan cuka kayu terpeluwap daripada asap. {2,8}"
+    },
+    "whatTitle": "Apakah ia?",
+    "what": [
+      "Cuka kayu ialah cecair berair yang terpeluwap daripada asap **pirolisis perlahan**: memanaskan kayu dengan sedikit udara, seperti cara arang dibuat. Ia ialah hasil sampingan pembuatan arang. {2,6,8}",
+      "Ia mengandungi kira-kira **80–90% air**. Selebihnya ialah campuran **lebih daripada 200 sebatian**: terutamanya asid asetik, metanol, fenol, keton dan furan. Sebab itu ia berasid (pH kira-kira 2–4) dan berbau asap. {1,2}",
+      "Cecair segar belum sedia digunakan. Ia mesti dibiarkan mendap berbulan-bulan supaya tar dapat berpisah, kerana tar menyimpan kebanyakan sebatian berbahaya. {1,2,10}"
+    ],
+    "benefitsTitle": "Mengapa petani menggunakannya",
+    "benefits": [
+      { "icon": "🌾", "t": "Pertumbuhan dan hasil", "d": "Dalam 65 kajian, hasil meningkat 21% dan biojisim tanaman 25% secara purata. Keputusan terbaik pada kira-kira 0.5–1% (1:100–1:200). {13}" },
+      { "icon": "🪱", "t": "Hidupan tanah", "d": "Dos rendah menambah mikrob tanah dan bakteria berguna. Dos sehingga 1% tidak merosakkan biologi tanah. {23,24}" },
+      { "icon": "❄️", "t": "Ketahanan terhadap tekanan", "d": "Dalam ujian, ia membantu kanola (rapeseed) menghadapi sejuk dan gandum menghadapi kemarau. Manfaat terbesar dilihat apabila tanaman dalam tekanan. {13,15,16}" },
+      { "icon": "🛡️", "t": "Perlindungan tanaman", "d": "Asid dan fenolnya bersifat antimikrob. Kajian melaporkan kesan terhadap sesetengah kulat, bakteria, serangga dan siput bogel. {2,14,28}" },
+      { "icon": "♻️", "t": "Kompos lebih baik", "d": "Bersama biochar, ia mengurangkan kehilangan ammonia daripada kompos tahi babi sebanyak 19–74% dan memendekkan fasa panas. {26,27}" },
+      { "icon": "🔥", "t": "Nilai daripada sisa", "d": "Cantasan, buluh dan sekam memberi arang dan cuka kayu dalam pembakaran yang sama. {1,2}" }
+    ],
+    "honest": "**Jangan berharap terlalu tinggi.** Keputusan berbeza mengikut tanaman, tahun dan kelompok. Kebanyakan ujian hanya berjalan satu atau dua musim, dan pengulas menyatakan data kukuh tentang keselamatan dan keberkesanan masih kurang. Lebih banyak bukan lebih baik: larutan pekat merosakkan tanaman dan hidupan tanah. {8,13,18,23}",
+    "startTitle": "Mula di sini",
+    "start": [
+      { "sec": "make", "t": "🔥 Buat sendiri: tanur, asap dan pengumpulan" },
+      { "sec": "compounds", "t": "🧪 Kandungannya, dan mengapa ia berkesan" },
+      { "sec": "uses", "t": "🌱 Kegunaan di ladang dan kadar daripada ujian" },
+      { "sec": "calc", "t": "🧮 Berapa banyak perlu dimasukkan ke dalam penyembur saya?" }
+    ]
+  },
+  "make": {
+    "title": "Cara cuka kayu dibuat",
+    "lead": "Cuka kayu dikumpul daripada asap semasa arang sedang dibuat. Kuncinya ialah **bila** anda mengumpul: terlalu awal kebanyakannya air, terlalu lewat kebanyakannya tar. {1,2}",
+    "kilnFig": {
+      "title": "Cuba: bila hendak mengumpul",
+      "label": "Suhu asap di saluran keluar cerobong",
+      "condenser": "paip pemeluwap",
+      "jar": "bekas pengumpul",
+      "kiln": "tanur",
+      "zones": [
+        { "name": "Terlalu awal: asap basah", "d": "Asap putih tebal kebanyakannya wap daripada air dalam kayu. Tunggu. (Satu tanur industri mula mengumpul pada 60–70 °C.) {1,3}" },
+        { "name": "Kumpul sekarang", "d": "Pada kira-kira 80–150 °C di saluran keluar cerobong, asap bertukar putih kekuningan-perang dengan bau tajam dan hangit. Inilah tempoh pengumpulan cuka kayu. {1,2}" },
+        { "name": "Berhenti mengumpul", "d": "Melebihi kira-kira 150 °C, cecair membawa lebih banyak tar. Tanur berhenti mengumpul di sini dan membiarkan arang selesai. {2,3}" }
+      ],
+      "caption": "Lakaran pengajaran. Gerakkan peluncur untuk memanaskan tanur. Suhu diukur dalam asap di saluran keluar cerobong, bukan di dalam tanur, yang jauh lebih panas (kira-kira 300–600 °C). {1,2}"
+    },
+    "stepsTitle": "Langkah demi langkah",
+    "steps": [
+      { "t": "Pilih bahan mentah yang bersih", "d": "Gunakan kayu yang tidak dirawat, buluh, cantasan atau sekam. Banyak jenis telah digunakan, daripada kayu getah dan eucalyptus hingga sekam padi dan buluh. Potong pada saiz yang sama rata dan biarkan kering. {1,2}" },
+      { "t": "Isi dan nyalakan tanur", "d": "Isi tanur, nyalakan, kemudian kurangkan udara supaya kayu mengalami pengkarbonan dan bukan terbakar. Kayu terurai pada kira-kira 300 °C; bahagian tengah boleh mencapai 400–600 °C. {1,2}" },
+      { "t": "Perhatikan asap", "d": "Mula-mula keluar asap putih tebal dan basah: air yang keluar daripada kayu. Kemudian asap bertukar putih kekuningan-perang dan pedih. Selepas itu ia menjadi putih semula dengan bau lebih manis. {1,2}" },
+      { "t": "Kumpul antara kira-kira 80 dan 150 °C", "d": "Letakkan termometer di saluran keluar cerobong. Kumpul cecair yang menitis semasa suhu asap dalam julat ini. {1,2}" },
+      { "t": "Sejukkan asap", "d": "Cerobong menyejukkan asap dengan sendirinya. Sebatang buluh hijau yang panjang dipasang pada serombong, dengan satu atau dua lubang 2 cm kira-kira 30 cm dari sambungan, berfungsi sebagai pemeluwap ringkas. Paip yang disejukkan dengan air memeluwap lebih banyak. {2,12}" },
+      { "t": "Ketahui hasilnya", "d": "Secara teori, pirolisis perlahan memberi kira-kira 30% cecair mengikut berat. Tanur ladang kecil mendapat jauh lebih sedikit: dalam satu pembakaran buluh, 90 kg memberi 22.3 kg arang dan 2.24 L cuka kayu (kira-kira 2.5%). {1,2}" }
+    ],
+    "kilnsTitle": "Tanur yang biasa",
+    "kilns": [
+      { "t": "Tanur dram", "d": "Dram keluli 200 L dengan cerobong. Sebatang buluh pada serombong memeluwap asap. Murah dan kecil. {2}" },
+      { "t": "Tanur bata atau Thai-Iwate", "d": "Tanur bata kekal. Ia menyimpan haba dengan baik, dan cuka kayu dikumpul di pangkal cerobong. Digunakan dalam penyelidikan Thailand tentang cuka kayu dan cuka buluh. {1,5}" },
+      { "t": "Tanur tanah", "d": "Kayu ditutup dengan tanah. Bahagian dalam boleh mencapai 600 °C. Lebih sukar dikawal dan dikumpul. {2}" },
+      { "t": "Tanur batu industri", "d": "Tanur besar dengan pemeluwap dan tangki pemendapan; pengumpulan bermula pada 60–70 °C dan berhenti pada 150 °C. {3}" }
+    ],
+    "feedTitle": "Bahan mentah yang pernah digunakan",
+    "feedLead": "Suhu pembakaran lebih mengubah komposisi cecair berbanding jenis kayu. Dalam kajian 20 bahan mentah, komposisinya tidak banyak berbeza. {12}",
+    "feedHead": ["Bahan mentah", "Catatan"],
+    "feeds": [
+      { "name": "Kayu getah (Hevea)", "note": "Digunakan dalam kajian tanur di Thailand; mudah didapati di Malaysia dan Thailand. {1}" },
+      { "name": "Buluh", "note": "Menghasilkan \"cuka buluh\"; dikaji di Thailand dan Jepun. {1,5,17}" },
+      { "name": "Eucalyptus", "note": "Tanur arang industri di Brazil; tanur tradisional di Asia. {3,12}" },
+      { "name": "Petai belalang, semambu", "note": "Pokok ladang cepat tumbuh yang digunakan dalam kajian Thailand. {1}" },
+      { "name": "Bakau, oak, beech, birch", "note": "Kayu arang klasik. {2,9}" },
+      { "name": "Cantasan pokok buah, kulit walnut", "note": "Dahan epal dan kulit walnut telah dikaji. {11,31}" },
+      { "name": "Sekam padi, jerami, sisa tebu dan nanas", "note": "Sisa ladang juga boleh digunakan. {1,2}" }
+    ],
+    "avoid": "**Jangan sekali-kali bakar** kayu yang dicat, divarnis, digam atau dirawat dengan bahan kimia, plastik atau getah dalam tanur cuka. Bahan kimianya akan masuk ke dalam asap dan cecair."
+  },
+  "refine": {
+    "title": "Penapisan dan kualiti",
+    "lead": "Cuka kayu segar keruh dan penuh tar. Penapisan membuang tar, dan bersamanya kebanyakan sebatian berbahaya. {2,3,10}",
+    "jarFig": {
+      "title": "Cuba: biarkan ia mendap",
+      "label": "Masa pemendapan",
+      "fresh": "Baru dikumpul",
+      "months": "{n} bulan",
+      "layers": { "oil": "Lapisan minyak nipis", "vinegar": "Cuka kayu (guna ini)", "crude": "Cecair mentah keruh", "tar": "Tar (jangan guna)" },
+      "states": [
+        "Cecair segar keruh dan penuh tar dan minyak. **Jangan gunakan lagi.**",
+        "Lapisan mula terbentuk, tetapi tar masih mendap. Tutup bekas dan tunggu.",
+        "Selepas sekurang-kurangnya 3 bulan: lapisan minyak nipis di atas (kadangkala), cuka kayu perang jernih di tengah dan tar hitam di bawah. Ambil lapisan tengah. {1,2}"
+      ],
+      "caption": "Lakaran pengajaran. Sesetengah kelompok hanya terpisah kepada dua lapisan: cuka di atas dan tar di bawah. {3}"
+    },
+    "stepsTitle": "Langkah penapisan",
+    "steps": [
+      { "t": "Mendapkan sekurang-kurangnya 3 bulan", "d": "Simpan cecair mentah dalam bekas tertutup, di tempat yang tidak diganggu. Sumber menyebut 2 hingga 4 bulan; sekurang-kurangnya 3 bulan ialah nasihat biasa. {1,2,3}" },
+      { "t": "Ambil lapisan tengah", "d": "Buang lapisan minyak, kemudian sifon atau tuang perlahan lapisan tengah yang jernih tanpa mengacau tar. {1,2}" },
+      { "t": "Tapis", "d": "Tapis melalui kertas turas atau kain halus. Sesetengah pembuat juga menapisnya melalui arang; kami tidak menemui kajian yang menguji langkah ini." },
+      { "t": "Suling untuk kualiti terbaik", "d": "Penyulingan membuang lebih banyak. Dalam satu kajian, satu penyulingan vakum menurunkan benzo[a]pirena daripada 31 µg/kg ke bawah had pengesanan dan juga membuang metanol. Mendapkan dahulu: mendidihkan cecair mentah menyebabkan tar berpolimer. {2,3}" },
+      { "t": "Uruskan tar dan sisa", "d": "Cecair mentah berasid dan sangat mencemarkan. Jangan tuang cecair itu atau tar ke dalam longkang, tanah atau sungai. {4,9}" }
+    ],
+    "qualityTitle": "Rupa cuka kayu yang baik",
+    "qualityLead": "Jepun mempunyai garis panduan kualiti, tetapi ia dipetik dalam dua versi berbeza, dan kami tidak dapat membaca yang asal. Julat di bawah diambil daripada ukuran yang diterbitkan. {1,2,5}",
+    "qualityHead": ["Ciri", "Nilai biasa", "Mengapa penting"],
+    "quality": [
+      ["pH", "Kira-kira 2–4 (selalunya hampir 3)", "Asid asetik, formik dan propionik menjadikannya berasid. {1,2}"],
+      ["Graviti tentu", "1.005–1.016 diukur; satu garis panduan Jepun menyebut 1.010–1.050", "Terlalu ringan bermakna kebanyakannya air; terlalu berat menunjukkan tar terlarut. {1,2}"],
+      ["Tar terlarut", "0.23–0.89% diukur; garis panduan di bawah 3%", "Tar membawa PAH. Lebih rendah lebih baik. {1,2,10}"],
+      ["Warna dan kejernihan", "Kuning pucat hingga perang kemerahan, jernih, tiada benda terapung", "Keruh atau ada benda terapung bermakna ia tidak dimendapkan atau ditapis. {2,5}"],
+      ["Bau", "Berbau asap", "Fenol seperti guaiakol dan siringol memberi bau asap. {6}"],
+      ["Air", "Kira-kira 80–90%", "Untuk kayu yang sangat basah, ia boleh melebihi 90%. {1,2}"],
+      ["Kandungan asid", "Asid asetik kira-kira 3–7% daripada cecair", "Inilah yang menjadikannya berkesan, dan juga yang membakar daun jika terlalu pekat. {1,3}"]
+    ],
+    "checksTitle": "Semakan pantas sebelum menggunakan satu kelompok",
+    "checks": [
+      "Ia jernih, tidak keruh, tiada lapisan minyak dan tiada mendapan hitam.",
+      "Jalur pH menunjukkan antara 2 dan 4.",
+      "Ia berbau asap, bukan bau plastik atau getah terbakar.",
+      "Anda tahu berapa lama ia dimendapkan. Jika membeli, tanya sama ada ia disuling dan diuji untuk PAH dan metanol."
+    ]
+  },
+  "compounds": {
+    "title": "Kandungannya",
+    "lead": "Cuka kayu kebanyakannya air yang membawa lebih daripada 200 sebatian. Sebatian ini terhasil daripada penguraian tiga bahagian kayu: selulosa, hemiselulosa dan lignin. {1,2,12}",
+    "mixFig": {
+      "title": "Cuka kayu biasa",
+      "parts": [
+        { "name": "Air", "pct": 85 },
+        { "name": "Sebatian organik", "pct": 15 }
+      ],
+      "zoomLabel": "Di dalam bahagian organik (satu sampel poplar, bahagian sebatian yang dikesan)",
+      "zoom": [
+        { "name": "Fenol", "pct": 43.2 },
+        { "name": "Asid asetik", "pct": 23 },
+        { "name": "Keton", "pct": 10.5 },
+        { "name": "Sebatian lain", "pct": 23.3 }
+      ],
+      "caption": "Air kira-kira 80–90% daripada cecair. Bar bawah menunjukkan satu analisis makmal bagi bahagian organik sahaja. **Ini tidak bermakna cecair itu mengandungi 23% asid asetik**: dalam keseluruhan cecair, asid asetik kira-kira 3–7%. {1,2,3,14}"
+    },
+    "classesTitle": "Kumpulan utama sebatian",
+    "filterAll": "Semua",
+    "cmpHead": ["Sebatian", "Catatan"],
+    "classes": [
+      {
+        "id": "acids", "icon": "🍋", "name": "Asid organik",
+        "share": "Asid asetik ialah sebatian utama: kira-kira 3–7% daripada cecair. {1,3}",
+        "does": "Ia menjadikan cuka kayu berasid (pH 2–4). Bersama fenol, ia menjelaskan kesan antimikrob dan kawalan perosaknya. Pada kepekatan tinggi ia membakar tumbuhan, sebab itu larutan pekat berfungsi sebagai racun rumpai. {2,28,31}",
+        "examples": [
+          { "n": "Asid asetik", "role": "Asid utama; 30–70 g seliter dalam sampel Thailand. {1}" },
+          { "n": "Asid formik dan propionik", "role": "Menambah keasidan. {2}" }
+        ]
+      },
+      {
+        "id": "phenols", "icon": "💨", "name": "Fenol",
+        "share": "Selalunya kumpulan terbesar: 43% daripada sebatian yang dikesan dalam sampel poplar. {14}",
+        "does": "Ia memberi bau asap dan bersifat antimikrob, antikulat dan antioksidan. Ia berasal daripada lignin. {2,6,7}",
+        "examples": [
+          { "n": "Guaiakol, siringol", "role": "Punca utama bau asap. {6}" },
+          { "n": "Katekol", "role": "9% daripada sebatian yang dikesan dalam sampel poplar. {14}" },
+          { "n": "Fenol, kresol, 4-metilguaiakol", "role": "Ditemui dalam cuka kayu poplar dan Thailand. {1,2}" }
+        ]
+      },
+      {
+        "id": "ketones", "icon": "⚗️", "name": "Keton dan aldehid",
+        "share": "Kira-kira 10% daripada sebatian yang dikesan dalam sampel poplar. {14}",
+        "does": "Sebahagian daripada campuran kompleks yang mungkin merangsang pertumbuhan. Formaldehid, sejenis aldehid, juga dilaporkan dan menjadi kebimbangan keselamatan. {2,9}",
+        "examples": [
+          { "n": "Hidroksiaseton (hidroksipropanon)", "role": "Salah satu sebatian utama dalam cuka kayu birch. {9}" },
+          { "n": "Aseton", "role": "Juga disenaraikan oleh FAO antara hasil sampingan pembuatan arang. {4,9}" }
+        ]
+      },
+      {
+        "id": "furans", "icon": "🌰", "name": "Furan",
+        "share": "Furfural: 0.6–12% daripada sebatian yang dikesan dalam cuka kulit walnut. {11}",
+        "does": "Ia berasal daripada hemiselulosa. Bersama fenol, aldehid furan dipercayai sebagai sebatian antikulat utama. {2,12}",
+        "examples": [
+          { "n": "Furfural", "role": "Terbentuk daripada xilosa dalam hemiselulosa. {12}" }
+        ]
+      },
+      {
+        "id": "alcohols", "icon": "⚠️", "name": "Alkohol",
+        "share": "Metanol: kira-kira 0.4–0.8% daripada cuka kayu mentah. {1}",
+        "does": "Metanol beracun. Penyulingan membuangnya. {3,4}",
+        "examples": [
+          { "n": "Metanol", "role": "Kira-kira 16 kg bagi setiap tan kayu keras yang dikarbonkan. {4}" }
+        ]
+      },
+      {
+        "id": "sugars", "icon": "🍬", "name": "Sebatian seperti gula",
+        "share": "Dalam jumlah kecil. {9}",
+        "does": "Ia berasal daripada penguraian selulosa. {9,12}",
+        "examples": [
+          { "n": "Levoglukosan", "role": "Hasil penguraian selulosa. {12}" }
+        ]
+      },
+      {
+        "id": "tar", "icon": "⛔", "name": "Tar dan PAH (tidak diingini)",
+        "share": "Tar terlarut: 0.23–0.89% dalam sampel yang diukur. {1,2}",
+        "does": "Hidrokarbon aromatik polisiklik (PAH) kebanyakannya terkumpul dalam tar. Membuang lapisan tar ialah kawalan utama; penyulingan membuang selebihnya. {3,9,10}",
+        "examples": [
+          { "n": "Benzo[a]pirena", "role": "31 µg/kg dalam cuka eucalyptus mentah; di bawah had pengesanan selepas penyulingan. {3}" }
+        ]
+      }
+    ],
+    "doseFig": {
+      "title": "Cuba: cair membantu, pekat membakar",
+      "label": "Campuran (1 bahagian cuka kayu kepada N bahagian air)",
+      "mix": "cuka kayu : air",
+      "per16": "{ml} ml dalam penyembur 16 L",
+      "zones": [
+        { "name": "Membakar tumbuhan", "d": "Melebihi kira-kira 6% (lebih pekat daripada 1:16) tanaman rosak dan hasil menurun; melebihi kira-kira 10% ia berfungsi sebagai racun rumpai. {13,31}" },
+        { "name": "Terlalu pekat untuk tanaman dan tanah", "d": "Pada 2–5% (1:20 hingga 1:50) aktiviti enzim tanah menurun dan kualiti tanah merosot. Benih terjejas melebihi kira-kira 0.3%. {13,23}" },
+        { "name": "Julat yang digunakan dalam ujian", "d": "1:100–1:200 paling baik secara keseluruhan dalam ulasan 65 kajian; semburan daun menggunakan 1:300–1:400 dan rendaman benih 1:900. {13,14,16,19}" },
+        { "name": "Sangat cair", "d": "Kebanyakan ujian menggunakan campuran lebih pekat, jadi kesannya dijangka kecil. {13}" }
+      ],
+      "caption": "Lakaran pengajaran berdasarkan kajian yang dipetik. Tanaman berbeza, jadi uji pada beberapa pokok dahulu."
+    }
+  },
+  "uses": {
+    "title": "Kegunaan di ladang",
+    "lead": "Kadar di bawah diambil daripada ujian yang diterbitkan, bukan daripada label produk. Campuran ditulis sebagai 1 bahagian cuka kayu kepada N bahagian air, jadi 1:400 bermakna 40 ml dalam 16 L.",
+    "ratioNote": "**Uji dahulu.** Sembur atau siram beberapa pokok, tunggu beberapa hari dan perhatikan daun terbakar sebelum merawat seluruh ladang. Benih dan daun muda paling sensitif. {13,16,17}",
+    "filterLabel": "Tapis mengikut kegunaan",
+    "cats": { "all": "Semua", "soil": "Tanah", "crop": "Tanaman", "protect": "Perlindungan", "compost": "Kompos", "animal": "Ternakan" },
+    "rateLabel": "Kadar dalam kajian",
+    "howLabel": "Cara",
+    "whyLabel": "Bukti",
+    "cautionLabel": "Awas",
+    "toCalc": "Kira jumlahnya",
+    "items": [
+      {
+        "cat": "soil", "icon": "🪱", "calc": 1,
+        "t": "Menyuburkan hidupan tanah",
+        "rate": "1:100–1:200 atau lebih cair",
+        "how": "Siram campuran yang telah dicairkan ke atas tanah lembap di sekitar zon akar.",
+        "why": "Dos rendah meningkatkan kepelbagaian mikrob dan bakteria berguna seperti *Rhizobium* dan *Pseudomonas*. Sehingga 1% tidak merosakkan biologi tanah. {23,24,25}",
+        "caution": "Pada 2–5% (1:20–1:50) aktiviti enzim tanah menurun. {23}"
+      },
+      {
+        "cat": "crop", "icon": "🌿", "calc": 2,
+        "t": "Semburan daun untuk pertumbuhan dan hasil",
+        "rate": "1:300–1:400",
+        "how": "Sembur pada waktu pagi atau petang yang sejuk, basahkan kedua-dua belah daun. Ujian kanola menyembur dua kali: pada peringkat anak benih dan sebelum musim sejuk.",
+        "why": "Kanola yang disembur pada 1:400 memberi 9.6% lebih biji dan 24% lebih lenggai dalam dua musim, dengan kurang penyakit Sclerotinia dan cendawan berbulu (downy mildew). {14}",
+        "caution": "Daun muda lebih mudah terbakar. Uji dahulu."
+      },
+      {
+        "cat": "crop", "icon": "🌱", "calc": 3,
+        "t": "Rendaman benih",
+        "rate": "Kira-kira 1:900",
+        "how": "Rendam benih dalam campuran yang telah dicairkan, kemudian semai. Buat ujian percambahan dengan beberapa biji benih dahulu.",
+        "why": "Benih gandum yang direndam pada 1:900 menumbuhkan akar yang lebih tahan kemarau. Cuka buluh yang cair menggalakkan percambahan benih sayur. {16,17}",
+        "caution": "Campuran pekat menghalang percambahan: 1:300 merosakkan benih gandum, dan kesan negatif bermula melebihi kira-kira 0.3%. {13,16,17}"
+      },
+      {
+        "cat": "crop", "icon": "🌾", "calc": 6,
+        "t": "Padi",
+        "rate": "1:300 (dengan baja kandang) dalam ujian di Thailand",
+        "how": "Dalam ujian di Thailand, cuka kayu yang dicairkan digunakan bersama tahi ayam pada 300 kg setiap rai (kira-kira 1.9 t/ha).",
+        "why": "Gabungan itu memberi 821 kg/rai (5.1 t/ha) berbanding 415 kg/rai (2.6 t/ha) bagi kawalan. Baja kandang ialah sebahagian daripada rawatan, jadi kesan cuka sahaja tidak jelas. Di Jepun, produk arang-dan-cuka meningkatkan hasil bijirin sebanyak 17% pada satu tahun dan tiada beza pada tahun berikutnya. {18,19}",
+        "caution": "Penyediaan benih (seed priming) padi huma hanya membantu apabila ada air semasa berbunga. Keputusan bergantung pada musim. {20}"
+      },
+      {
+        "cat": "crop", "icon": "❄️", "calc": 0,
+        "t": "Bantu tanaman menghadapi sejuk dan kemarau",
+        "rate": "Seperti dalam ujian di atas",
+        "how": "Gunakan sebelum tekanan berlaku, sebagai semburan daun atau rendaman benih.",
+        "why": "Anak benih kanola yang disembur sebelum cuaca sejuk mempunyai 22% lebih luas daun dan 31% lebih biojisim. Ulasan mendapati peningkatan hasil terbesar di bawah tekanan garam, kemarau atau penyakit. {13,15,16}",
+        "caution": ""
+      },
+      {
+        "cat": "protect", "icon": "🐛", "calc": 4,
+        "t": "Serangga dan siput bogel",
+        "rate": "Kira-kira 1:100 dalam satu kajian afid",
+        "how": "Sembur pada perosak dan daun yang dimakannya. Uji untuk daun terbakar dahulu.",
+        "why": "Cecair pirolisis menghalau siput bogel dan membunuh afid dalam ujian; semburan 1% membunuh 95% afid pada terung. Cuka kayu juga beracun kepada anai-anai. {2,28,29,30}",
+        "caution": "Pengulas berkata bukti bagi banyak dakwaan tentang perosak masih sangat sedikit. Ia bukan racun perosak berdaftar di kebanyakan tempat. {8}"
+      },
+      {
+        "cat": "protect", "icon": "🍂", "calc": 0,
+        "t": "Penyakit tanaman",
+        "rate": "1:32 di makmal; 1:400 dalam ujian ladang",
+        "how": "Digunakan sebagai semburan daun pencegahan dalam ujian ladang.",
+        "why": "Di makmal, ia melambatkan kulat *Alternaria* dan bakteria *Xanthomonas*, *Erwinia* dan *Ralstonia*. Di ladang, kanola yang disembur pada 1:400 kurang penyakit Sclerotinia dan cendawan berbulu (downy mildew). {2,14,30}",
+        "caution": "Membunuh kulat di atas piring makmal tidak sama dengan mengubati ladang. Jangan bergantung padanya sahaja."
+      },
+      {
+        "cat": "protect", "icon": "🌵", "calc": 5,
+        "t": "Kawalan rumpai",
+        "rate": "10% atau lebih pekat (1:9 atau kurang air)",
+        "how": "Sembur rumpai muda sahaja, pada hari yang kering. Jauhkan daripada tanaman.",
+        "why": "Melebihi kira-kira 10% ia berfungsi sebagai racun rumpai. Dalam satu kajian ia mengawal gelang pasir sebanyak 87–95%; ia paling berkesan pada anak rumpai. {13,31}",
+        "caution": "Ia membakar apa-apa tumbuhan yang terkena, dan ia tidak berdaftar sebagai racun rumpai di China. {31}"
+      },
+      {
+        "cat": "compost", "icon": "♻️", "calc": 0,
+        "t": "Kompos dan baja kandang",
+        "rate": "0.5–2% daripada berat longgokan, dengan biochar",
+        "how": "Campurkan biochar ke dalam baja kandang, kemudian renjiskan cuka kayu semasa membina atau membalikkan longgokan.",
+        "why": "Dengan 5% biochar, kehilangan ammonia menurun 19–36%. Dengan biochar dan zeolit, ia menurun 64–74%, dan kompos matang lebih cepat. {26,27}",
+        "caution": "Kedua-dua kajian juga menggunakan biochar, jadi kesan cuka kayu sahaja tidak diketahui."
+      },
+      {
+        "cat": "soil", "icon": "🧂", "calc": 0,
+        "t": "Tanah masin, dengan kompos biochar",
+        "rate": "Kompos biochar-baja kandang 12 t/ha + cuka kayu dicairkan 0.15 t/ha",
+        "how": "Digunakan bersama dalam ujian ladang dua tahun di tanah bergaram.",
+        "why": "Kemasinan tanah menurun, dan jagung tumbuh lebih baik dan memberi hasil lebih tinggi, lebih-lebih lagi pada tahun kedua. Ujian gandum di tanah terjejas garam memberi gambaran yang serupa. {21,22}",
+        "caution": ""
+      },
+      {
+        "cat": "animal", "icon": "🐔", "calc": 0,
+        "t": "Ayam itik dan ternakan",
+        "rate": "Keputusan bercampur",
+        "how": "Dikaji sebagai arang yang mengandungi cuka kayu dalam makanan, dan sebagai 0.5–1% dalam air minuman.",
+        "why": "Ayam yang diberi arang kulit kayu dengan cuka kayu mengeluarkan kurang *Salmonella*. Ayam pedaging yang diberi 0.5–1% dalam air minuman tidak tumbesar lebih baik. {32,33}",
+        "caution": "Semburan bau untuk kandang ternakan popular, tetapi kami tidak menemui kajian terkawal. Tanya doktor haiwan sebelum menambah apa-apa ke dalam makanan atau air."
+      }
+    ],
+    "evidenceTitle": "Apa yang ditemui oleh ujian",
+    "evidenceLead": "Ringkasan kajian di sebalik nasihat di atas.",
+    "evidenceHead": ["Tanaman atau kajian", "Penggunaan cuka kayu", "Keputusan", "Sumber"],
+    "evidence": [
+      ["Ulasan 65 kajian", "Banyak tanaman dan kaedah", "Hasil +21%, biojisim +25% secara purata; terbaik pada 0.5–1%", "{13}"],
+      ["Kanola, 2 musim", "Semburan daun 1:400, dua kali", "Hasil biji +9.6%, lenggai +24%, kurang penyakit", "{14}"],
+      ["Anak benih kanola, sejuk", "Semburan daun", "Luas daun +22%, biojisim +31%", "{15}"],
+      ["Gandum, rumah hijau", "Rendaman benih 1:900", "Lebih tahan kemarau; 1:300 memudaratkan", "{16}"],
+      ["Padi KDML 105, Thailand", "1:300 serta tahi ayam", "5.1 t/ha berbanding 2.6 t/ha", "{19}"],
+      ["Padi, Jepun", "Arang dengan cuka kayu", "+17% satu tahun, tiada beza tahun berikutnya", "{18}"],
+      ["Jagung, tanah masin, 2 tahun", "Kompos biochar serta cuka kayu", "Kemasinan lebih rendah, hasil lebih tinggi", "{22}"],
+      ["Kompos tahi babi", "0.5–2% dengan biochar", "Kehilangan ammonia turun 19–74%", "{26,27}"],
+      ["Tanah, makmal", "0.5–5% dalam tanah", "Tiada mudarat sehingga 1%; mudarat pada 2–5%", "{23}"],
+      ["Ayam pedaging", "0.5–1% dalam air", "Tiada beza dalam tumbesaran", "{33}"]
+    ],
+    "comboTitle": "Pasangan yang baik dan pasangan yang buruk",
+    "combos": [
+      { "t": "Biochar", "d": "Arang dan cuka datang daripada pembakaran yang sama. Bersama-sama ia memperbaiki kompos dan tanah masin. {22,26,27}" },
+      { "t": "Baja kandang dan kompos", "d": "Peningkatan di ladang bagi padi dan jagung berlaku apabila cuka kayu digunakan bersama baja kandang atau kompos. {19,22}" },
+      { "t": "Bukan dengan produk beralkali", "d": "Jangan campur dengan kapur, abu kayu atau produk beralkali lain: asid dan alkali akan bertindak balas. {2}" }
+    ]
+  },
+  "calc": {
+    "title": "Kalkulator pencairan",
+    "lead": "Pilih kegunaan dan tangki. Kalkulator memberi jumlah cuka kayu untuk ditambah kepada jumlah air itu.",
+    "useLabel": "Kegunaan",
+    "uses": [
+      { "t": "Nisbah sendiri", "ratio": 500, "note": "Taip nisbah anda sendiri di atas." },
+      { "t": "Siraman tanah (1:200)", "ratio": 200, "note": "Dalam julat 1:100–1:200 yang paling berkesan dalam ulasan. {13}" },
+      { "t": "Semburan daun (1:400)", "ratio": 400, "note": "Seperti dalam ujian ladang kanola. {14}" },
+      { "t": "Rendaman benih (1:900)", "ratio": 900, "note": "Seperti dalam kajian gandum. Benih sensitif. {16}" },
+      { "t": "Semburan serangga (1:100)", "ratio": 100, "note": "1% yang digunakan dalam satu kajian afid. Uji untuk daun terbakar dahulu. {2}" },
+      { "t": "Semburan rumpai (1:9, kira-kira 10%)", "ratio": 9, "note": "Membakar apa-apa tumbuhan yang terkena. Jauhkan daripada tanaman. {13,31}" },
+      { "t": "Padi, dengan baja kandang (1:300)", "ratio": 300, "note": "Seperti dalam ujian padi di Thailand. {19}" }
+    ],
+    "ratioLabel": "1 bahagian cuka kayu kepada … bahagian air",
+    "tankLabel": "Air",
+    "tanks": ["Penyembur galas 16 L", "Penyembur galas 20 L", "Dram 200 L", "Tangki 1,000 L", "Jumlah lain"],
+    "litresLabel": "Liter air",
+    "addLabel": "Tambah cuka kayu sebanyak ini",
+    "resultLine": "{v} cuka kayu dalam {w} air (1:{r})",
+    "mlUnit": "ml",
+    "lUnit": "L",
+    "tip": "**Sukat, jangan agak.** Campuran 1:400 dalam penyembur 16 L hanya 40 ml, kira-kira 3 sudu besar.",
+    "warn": "Lebih pekat bukan lebih baik: melebihi kira-kira 6% (1:16) tanaman rosak, dan melebihi 10% ia membunuh tumbuhan. {13}"
+  },
+  "safety": {
+    "title": "Keselamatan",
+    "lead": "Cuka kayu adalah semula jadi, tetapi ia asid yang mengandungi beberapa sebatian beracun. Kendalikan dengan berhati-hati. {1,3,4}",
+    "doTitle": "Buat",
+    "dos": [
+      "Pakai sarung tangan dan pelindung mata semasa mengendalikannya tanpa dicairkan: ia berasid (pH 2–4). {1,2}",
+      "Gunakan hanya cuka kayu yang telah dimendapkan, dan sebaiknya disuling. {2,3}",
+      "Sentiasa cairkan, dan uji pada beberapa pokok sebelum merawat ladang.",
+      "Sembur pada waktu yang sejuk.",
+      "Simpan dalam bekas plastik, kaca atau keluli tahan karat. Cecair mentah menghakis. {4}",
+      "Labelkan bekas dan jauhkan daripada kanak-kanak dan makanan."
+    ],
+    "dontTitle": "Jangan",
+    "donts": [
+      "Jangan guna cecair mentah yang segar atau lapisan tar: tar menyimpan kebanyakan PAH. {3,10}",
+      "Jangan campur dengan kapur, abu kayu atau produk beralkali lain. {2}",
+      "Jangan guna lebih pekat daripada yang perlu: 2–5% merosakkan hidupan tanah, dan melebihi 6% merosakkan tanaman. {13,23}",
+      "Jangan tuang cecair mentah atau tar ke dalam longkang, tanah atau sungai. {4,9}",
+      "Jangan minum atau gunakan sebagai cuka makanan: cuka kayu mentah mengandungi metanol. {1}",
+      "Jangan percaya dakwaan ajaib. Bukti yang baik masih terhad. {8}"
+    ],
+    "riskTitle": "Apakah risikonya",
+    "risks": [
+      { "t": "Tar dan PAH", "d": "PAH seperti benzo[a]pirena boleh menyebabkan kanser. Ia kebanyakannya terkumpul dalam tar. Cuka eucalyptus mentah mengandungi 31 µg/kg benzo[a]pirena; selepas penyulingan ia di bawah had pengesanan. {3,10}" },
+      { "t": "Metanol", "d": "Cuka kayu mentah mengandungi kira-kira 0.4–0.8% metanol. Penyulingan membuangnya. {1,3}" },
+      { "t": "Formaldehid", "d": "Formaldehid telah dilaporkan sebagai salah satu sebatian utama cuka kayu. Kualiti berbeza antara pengeluar. {2}" },
+      { "t": "Tumbuhan dan tanah terbakar", "d": "Larutan pekat merosakkan tanaman (melebihi 6%), hidupan tanah (2–5%) dan benih (melebihi kira-kira 0.3%). {13,23}" },
+      { "t": "Kulit dan mata", "d": "Ia asid. Bilas dengan banyak air jika terpercik pada kulit atau ke dalam mata. {1,2}" }
+    ],
+    "buyTitle": "Membeli cuka kayu",
+    "buy": [
+      "Tanya berapa lama ia dimendapkan, dan sama ada ia disuling.",
+      "Minta keputusan ujian untuk PAH (benzo[a]pirena) dan metanol. Banyak produk tidak memberikannya. {3}",
+      "Cari cecair ambar yang jernih tanpa mendapan dan pH kira-kira 2–4. {1,2}",
+      "Semak cara ia boleh dijual dan digunakan di tempat anda bertani: cuka kayu tidak berdaftar sebagai racun perosak atau racun rumpai di banyak negara. {31}"
+    ],
+    "limits": "**Tentang bukti.** Cuka kayu ialah campuran semula jadi yang komposisinya berubah dari kelompok ke kelompok. Ulasan 2025 terhadap 65 kajian mendapati peningkatan purata yang nyata, tetapi kebanyakan ujian adalah singkat, dan ulasan terdahulu mendapati data toksikologi yang sedikit. Aplikasi ini melaporkan apa yang ditemui oleh kajian; ia bukan jaminan untuk ladang anda. {8,13}"
+  },
+  "quiz": {
+    "title": "Kuiz",
+    "lead": "Lapan soalan. Lihat berapa banyak yang anda ingat.",
+    "progress": "Soalan {i} daripada {n}",
+    "right": "Betul!",
+    "wrong": "Belum tepat.",
+    "next": "Seterusnya",
+    "again": "Cuba lagi",
+    "score": "Anda dapat {s} daripada {n}",
+    "items": [
+      {
+        "q": "Dari mana datangnya cuka kayu?",
+        "opts": ["Menapai serpihan kayu dengan yis", "Menyejukkan asap daripada pembuatan arang", "Merendam arang dalam cuka"],
+        "a": 1,
+        "why": "Ia terpeluwap daripada asap pirolisis perlahan, sebagai hasil sampingan arang. {2,8}"
+      },
+      {
+        "q": "Pada suhu asap kira-kira berapa, di saluran keluar cerobong, cuka kayu dikumpul?",
+        "opts": ["30–60 °C", "80–150 °C", "300–450 °C"],
+        "a": 1,
+        "why": "Kira-kira 80–150 °C. Asap yang lebih sejuk kebanyakannya wap; asap yang lebih panas membawa lebih banyak tar. {1,2}"
+      },
+      {
+        "q": "Berapa lama cuka kayu mentah perlu dimendapkan?",
+        "opts": ["Satu hari", "Satu minggu", "Sekurang-kurangnya 3 bulan"],
+        "a": 2,
+        "why": "Sekurang-kurangnya 3 bulan, supaya tar dapat mendap dan cuka yang jernih dapat diambil. {1,2}"
+      },
+      {
+        "q": "Lapisan mana yang anda gunakan?",
+        "opts": ["Lapisan hitam di bawah", "Lapisan perang jernih di tengah", "Kacau semuanya bersama"],
+        "a": 1,
+        "why": "Lapisan tengah. Tar di bawah menyimpan kebanyakan PAH. {2,10}"
+      },
+      {
+        "q": "Apakah kandungan terbanyak dalam cuka kayu?",
+        "opts": ["Air", "Asid asetik", "Tar"],
+        "a": 0,
+        "why": "Kira-kira 80–90% ialah air. Asid asetik hanya kira-kira 3–7% daripada cecair. {1,2,3}"
+      },
+      {
+        "q": "Semburan daun pada 1:400 dalam penyembur 16 L memerlukan berapa banyak cuka kayu?",
+        "opts": ["4 ml", "40 ml", "400 ml"],
+        "a": 1,
+        "why": "16,000 ml ÷ 400 = 40 ml."
+      },
+      {
+        "q": "Apa yang berlaku jika anda merendam benih dalam campuran pekat?",
+        "opts": ["Ia bercambah lebih cepat", "Percambahan terjejas", "Tiada apa-apa"],
+        "a": 1,
+        "why": "Campuran pekat menghalang percambahan; hanya campuran cair (kira-kira 1:900 dalam kajian gandum) yang membantu. {16,17}"
+      },
+      {
+        "q": "Yang manakah TIDAK patut dicampur dengan cuka kayu?",
+        "opts": ["Air", "Kapur atau abu kayu", "Biochar"],
+        "a": 1,
+        "why": "Produk beralkali bertindak balas dengan asid. Biochar ialah pasangan yang baik. {2,26}"
+      }
+    ]
+  },
+  "glossary": {
+    "title": "Glosari",
+    "lead": "Perkataan yang digunakan dalam aplikasi ini, diterangkan dengan mudah.",
+    "items": [
+      { "t": "Asid pirolignus", "d": "Nama saintifik bagi cuka kayu: \"asid daripada kayu yang dibakar\"." },
+      { "t": "Pirolisis perlahan", "d": "Memanaskan kayu secara perlahan dengan sedikit udara. Ia menghasilkan arang, cecair dan gas, dalam bahagian yang lebih kurang sama mengikut berat. {2}" },
+      { "t": "Pengkarbonan", "d": "Menukar kayu menjadi arang melalui pirolisis." },
+      { "t": "Tanur", "d": "Ketuhar atau lubang tempat kayu dikarbonkan." },
+      { "t": "Serombong, saluran keluar cerobong", "d": "Tempat asap keluar dari tanur. Suhu pengumpulan diukur di sini." },
+      { "t": "Pemeluwap", "d": "Paip (buluh, keluli atau disejukkan dengan air) yang menyejukkan asap supaya cecair menitis keluar." },
+      { "t": "Penyahenapan (decanting)", "d": "Menuang atau menyifon lapisan atas tanpa mengganggu mendapan." },
+      { "t": "Penyulingan", "d": "Mendidihkan cecair dan memeluwap wapnya untuk memisahkan bahagian-bahagiannya. Ia membuang PAH dan metanol daripada cuka kayu. {3}" },
+      { "t": "Tar", "d": "Lapisan hitam pekat yang mendap di bawah. Jangan gunakannya." },
+      { "t": "PAH", "d": "Hidrokarbon aromatik polisiklik: sebatian yang terbentuk dalam asap, sesetengahnya menyebabkan kanser. Ia terkumpul dalam tar. {10}" },
+      { "t": "Benzo[a]pirena", "d": "PAH yang paling dikenali, digunakan sebagai penanda pencemaran PAH. {3}" },
+      { "t": "Fenol", "d": "Sebatian daripada lignin yang memberi bau asap dan sebahagian besar kesan antimikrob. {2,6}" },
+      { "t": "pH", "d": "Skala keasidan. 7 ialah neutral; cuka kayu kira-kira 2–4, semasam cuka biasa." },
+      { "t": "Graviti tentu", "d": "Berapa berat sesuatu cecair berbanding air (air = 1.000)." },
+      { "t": "Nisbah pencairan", "d": "1:400 bermakna 1 bahagian cuka kayu kepada 400 bahagian air." },
+      { "t": "Semburan daun", "d": "Menyembur campuran ke atas daun." },
+      { "t": "Penyediaan benih (seed priming), rendaman benih", "d": "Merendam benih sebelum disemai." },
+      { "t": "Biochar (arang bio)", "d": "Arang yang dibuat untuk dimasukkan ke dalam tanah atau kompos." },
+      { "t": "Fitotoksisiti", "d": "Kerosakan pada tumbuhan akibat sesuatu bahan, seperti daun terbakar akibat campuran yang terlalu pekat." },
+      { "t": "Meta-analisis", "d": "Kajian yang menggabungkan keputusan banyak kajian untuk mencari kesan purata." }
+    ]
+  },
+  "sources": {
+    "title": "Sumber",
+    "lead": "Nombor dalam kurungan siku di seluruh aplikasi dipautkan ke sini. DOI telah disemak dengan Crossref. Rujukan disenaraikan dalam bahasa asal penerbitannya."
+  }
+}

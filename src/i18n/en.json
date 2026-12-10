@@ -1,0 +1,1009 @@
+{
+  "ui": {
+    "appName": "Wood Vinegar",
+    "tagline": "How it is made, what is in it, and how to use it on the farm",
+    "langShort": "EN",
+    "language": "Language",
+    "theme": "Light or dark",
+    "share": "Share",
+    "shareTitle": "Share this app",
+    "shareHint": "Scan this code with a phone camera to open the app.",
+    "moreApps": "More apps:",
+    "wa": "Share on WhatsApp",
+    "copy": "Copy link",
+    "more": "More…",
+    "copied": "Link copied",
+    "nocopy": "Couldn't copy automatically. The link is selected; copy it from there.",
+    "shareMsg": "Wood Vinegar: how to make it, what is in it and how to use it safely on soil, crops, compost and livestock, with a dilution calculator. Free, works offline.",
+    "prev": "Previous section",
+    "next": "Next section",
+    "sections": "Sections",
+    "newVersion": "A new version is ready.",
+    "update": "Update",
+    "source": "Source",
+    "footer": "Wood Vinegar. Facts are linked to their sources. This app is for learning; it is not product or pesticide advice. Check your local rules before using it.",
+    "tabs": {
+      "home": "Overview",
+      "make": "How it is made",
+      "refine": "Refining & quality",
+      "compounds": "What is in it",
+      "uses": "Farm uses",
+      "calc": "Dilution calculator",
+      "safety": "Safety",
+      "quiz": "Quiz",
+      "glossary": "Glossary",
+      "sources": "Sources"
+    }
+  },
+  "home": {
+    "title": "Wood vinegar: smoke turned into a farm input",
+    "lead": "When wood or bamboo is turned into charcoal, the smoke carries water and hundreds of organic compounds. Cool that smoke and it drips out as a brown, sour, smoky liquid: **wood vinegar**. {1,2,6}",
+    "names": [
+      "Wood vinegar",
+      "Pyroligneous acid",
+      "木醋液",
+      "Cuka kayu",
+      "Mokusaku-eki (Japan)",
+      "Bamboo vinegar (竹醋液)"
+    ],
+    "cycle": {
+      "wood": "Wood, bamboo, waste",
+      "kiln": "Charcoal kiln",
+      "smoke": "Smoke, cooled",
+      "charcoal": "Charcoal",
+      "vinegar": "Wood vinegar",
+      "farm": "Farm use",
+      "caption": "One burn gives two products: charcoal stays in the kiln, and wood vinegar condenses from the smoke. {2,8}"
+    },
+    "whatTitle": "What is it?",
+    "what": [
+      "Wood vinegar is the watery liquid that condenses from the smoke of **slow pyrolysis**: heating wood with little air, the way charcoal is made. It is a by-product of charcoal making. {2,6,8}",
+      "It is about **80–90% water**. The rest is a mix of **more than 200 compounds**: mainly acetic acid, methanol, phenols, ketones and furans. That is why it is acidic (pH about 2–4) and smells of smoke. {1,2}",
+      "Fresh liquid is not ready to use. It must settle for months so the tar can separate, because the tar holds most of the harmful compounds. {1,2,10}"
+    ],
+    "benefitsTitle": "Why farmers use it",
+    "benefits": [
+      {
+        "icon": "🌾",
+        "t": "Growth and yield",
+        "d": "Across 65 studies, yield rose by 21% and plant biomass by 25% on average. The best results came at about 0.5–1% (1:100–1:200). {13}"
+      },
+      {
+        "icon": "🪱",
+        "t": "Soil life",
+        "d": "Low doses increased soil microbes and helpful bacteria. Doses up to 1% did not harm soil biology. {23,24}"
+      },
+      {
+        "icon": "❄️",
+        "t": "Stress tolerance",
+        "d": "It helped rapeseed cope with cold and wheat with drought in trials. The biggest gains are seen when crops are under stress. {13,15,16}"
+      },
+      {
+        "icon": "🛡️",
+        "t": "Plant protection",
+        "d": "Its acids and phenols are antimicrobial. Studies report effects against some fungi, bacteria, insects and slugs. {2,14,28}"
+      },
+      {
+        "icon": "♻️",
+        "t": "Better compost",
+        "d": "With biochar, it cut ammonia loss from pig-manure compost by 19–74% and shortened the hot phase. {26,27}"
+      },
+      {
+        "icon": "🔥",
+        "t": "Value from waste",
+        "d": "Prunings, bamboo and husks give charcoal and wood vinegar in the same burn. {1,2}"
+      }
+    ],
+    "honest": "**Keep expectations honest.** Results vary between crops, years and batches. Most trials ran only one or two seasons, and reviewers note that strong safety and efficacy data are still scarce. More is not better: strong solutions damage crops and soil life. {8,13,18,23}",
+    "startTitle": "Start here",
+    "start": [
+      {
+        "sec": "make",
+        "t": "🔥 Make it: kiln, smoke and collection"
+      },
+      {
+        "sec": "compounds",
+        "t": "🧪 What is in it, and why it works"
+      },
+      {
+        "sec": "uses",
+        "t": "🌱 Farm uses and rates from trials"
+      },
+      {
+        "sec": "calc",
+        "t": "🧮 How much to put in my sprayer?"
+      }
+    ]
+  },
+  "make": {
+    "title": "How wood vinegar is made",
+    "lead": "Wood vinegar is collected from the smoke while charcoal is being made. The key is **when** you collect: too early gives mostly water, too late gives mostly tar. {1,2}",
+    "kilnFig": {
+      "title": "Try it: when to collect",
+      "label": "Smoke temperature at the chimney outlet",
+      "condenser": "condenser pipe",
+      "jar": "collector",
+      "kiln": "kiln",
+      "zones": [
+        {
+          "name": "Too early: wet smoke",
+          "d": "Thick white smoke is mostly steam from the water in the wood. Wait. (One industrial kiln starts collecting at 60–70 °C.) {1,3}"
+        },
+        {
+          "name": "Collect now",
+          "d": "At about 80–150 °C at the chimney outlet the smoke turns white-yellowish brown with a sharp, burning smell. This is the wood vinegar window. {1,2}"
+        },
+        {
+          "name": "Stop collecting",
+          "d": "Above about 150 °C the liquid carries much more tar. Kilns stop collecting here and let the charcoal finish. {2,3}"
+        }
+      ],
+      "caption": "Teaching sketch. Move the slider to heat the kiln. The temperature is measured in the smoke at the chimney outlet, not in the kiln, which runs much hotter (about 300–600 °C). {1,2}"
+    },
+    "stepsTitle": "Step by step",
+    "steps": [
+      {
+        "t": "Choose clean raw material",
+        "d": "Use untreated wood, bamboo, prunings or husks. Many kinds have been used, from rubberwood and eucalyptus to rice husk and bamboo. Cut it to even size and let it dry. {1,2}"
+      },
+      {
+        "t": "Load and light the kiln",
+        "d": "Fill the kiln, light it and then cut the air so the wood carbonizes instead of burning. The wood breaks down at about 300 °C; the core may reach 400–600 °C. {1,2}"
+      },
+      {
+        "t": "Watch the smoke",
+        "d": "First comes thick white, wet smoke: water leaving the wood. Then the smoke turns white-yellowish brown and acrid. Later it turns white again with a sweeter smell. {1,2}"
+      },
+      {
+        "t": "Collect between about 80 and 150 °C",
+        "d": "Put a thermometer in the chimney outlet. Collect the dripping liquid while the smoke is in this range. {1,2}"
+      },
+      {
+        "t": "Cool the smoke",
+        "d": "The chimney cools the smoke by itself. A long green bamboo pole fitted to the flue, with one or two 2 cm holes about 30 cm from the joint, works as a simple condenser. A water-cooled pipe condenses more. {2,12}"
+      },
+      {
+        "t": "Know the yield",
+        "d": "In theory slow pyrolysis gives about 30% liquid by weight. A small farm kiln recovers far less: in one bamboo burn, 90 kg gave 22.3 kg charcoal and 2.24 L of wood vinegar (about 2.5%). {1,2}"
+      }
+    ],
+    "kilnsTitle": "Common kilns",
+    "kilns": [
+      {
+        "t": "Drum kiln",
+        "d": "A 200 L steel drum with a chimney. A bamboo pole on the flue condenses the smoke. Cheap and small. {2}"
+      },
+      {
+        "t": "Brick or Thai-Iwate kiln",
+        "d": "A fixed brick kiln. It holds heat well, and wood vinegar is collected at the base of the chimney. Used in Thai research on wood and bamboo vinegar. {1,5}"
+      },
+      {
+        "t": "Earth kiln",
+        "d": "Wood covered with earth. The inside can reach 600 °C. Harder to control and collect from. {2}"
+      },
+      {
+        "t": "Industrial masonry kiln",
+        "d": "Large kilns with condensers and settling tanks; collection starts at 60–70 °C and stops at 150 °C. {3}"
+      }
+    ],
+    "feedTitle": "Raw materials that have been used",
+    "feedLead": "The temperature of the burn changes the make-up of the liquid more than the kind of wood does. In a study of 20 raw materials, their composition was not very different. {12}",
+    "feedHead": [
+      "Raw material",
+      "Notes"
+    ],
+    "feeds": [
+      {
+        "name": "Rubberwood (Hevea)",
+        "note": "Used in Thai kiln studies; widely available in Malaysia and Thailand. {1}"
+      },
+      {
+        "name": "Bamboo",
+        "note": "Gives \"bamboo vinegar\"; studied in Thailand and Japan. {1,5,17}"
+      },
+      {
+        "name": "Eucalyptus",
+        "note": "Industrial charcoal kilns in Brazil; traditional kilns in Asia. {3,12}"
+      },
+      {
+        "name": "Leucaena, neem",
+        "note": "Fast-growing farm trees used in Thai studies. {1}"
+      },
+      {
+        "name": "Mangrove, oak, beech, birch",
+        "note": "Classic charcoal woods. {2,9}"
+      },
+      {
+        "name": "Fruit-tree prunings, walnut shells",
+        "note": "Apple branches and walnut shells have been studied. {11,31}"
+      },
+      {
+        "name": "Rice husk, straw, sugarcane and pineapple waste",
+        "note": "Farm residues can be used too. {1,2}"
+      }
+    ],
+    "avoid": "**Never burn** painted, varnished, glued or chemically treated wood, plastic or rubber in a vinegar kiln. Their chemicals end up in the smoke and in the liquid."
+  },
+  "refine": {
+    "title": "Refining and quality",
+    "lead": "Fresh wood vinegar is murky and full of tar. Refining removes the tar, and with it most of the harmful compounds. {2,3,10}",
+    "jarFig": {
+      "title": "Try it: let it settle",
+      "label": "Settling time",
+      "fresh": "Freshly collected",
+      "months": "{n} months",
+      "layers": {
+        "oil": "Light oil film",
+        "vinegar": "Wood vinegar (use this)",
+        "crude": "Murky crude liquid",
+        "tar": "Tar (do not use)"
+      },
+      "states": [
+        "Fresh liquid is murky and full of tar and oil. **Do not use it yet.**",
+        "Layers are forming, but tar is still settling out. Keep it closed and wait.",
+        "After at least 3 months: a thin oil film on top (sometimes), clear brown wood vinegar in the middle and black tar at the bottom. Draw off the middle layer. {1,2}"
+      ],
+      "caption": "Teaching sketch. Some batches separate into only two layers: vinegar above and tar below. {3}"
+    },
+    "stepsTitle": "Refining steps",
+    "steps": [
+      {
+        "t": "Settle for at least 3 months",
+        "d": "Keep the crude liquid in a closed container, out of the way. Sources give 2 to 4 months; at least 3 is the usual advice. {1,2,3}"
+      },
+      {
+        "t": "Take off the middle layer",
+        "d": "Skim the oil film, then siphon or decant the clear middle layer without stirring up the tar. {1,2}"
+      },
+      {
+        "t": "Filter",
+        "d": "Pass it through filter paper or fine cloth. Some makers also pass it through charcoal; we found no study that tested this step."
+      },
+      {
+        "t": "Distil for the best quality",
+        "d": "Distillation removes more. In one study, a single vacuum distillation took benzo[a]pyrene from 31 µg/kg to below detection and also removed methanol. Settle first: boiling crude liquid makes tar polymerize. {2,3}"
+      },
+      {
+        "t": "Deal with the tar and leftovers",
+        "d": "Crude liquor is acidic and highly polluting. Do not pour it or the tar into drains, soil or streams. {4,9}"
+      }
+    ],
+    "qualityTitle": "What good wood vinegar looks like",
+    "qualityLead": "Japan has quality guidelines, but they are quoted in two different versions, and we could not read the original. The ranges below come from published measurements. {1,2,5}",
+    "qualityHead": [
+      "Property",
+      "Typical value",
+      "Why it matters"
+    ],
+    "quality": [
+      [
+        "pH",
+        "About 2–4 (often near 3)",
+        "Acetic, formic and propionic acids make it acidic. {1,2}"
+      ],
+      [
+        "Specific gravity",
+        "1.005–1.016 measured; one Japanese guideline says 1.010–1.050",
+        "Too light is mostly water; too heavy suggests dissolved tar. {1,2}"
+      ],
+      [
+        "Dissolved tar",
+        "0.23–0.89% measured; guideline under 3%",
+        "Tar carries PAHs. Lower is better. {1,2,10}"
+      ],
+      [
+        "Colour and clarity",
+        "Pale yellow to reddish brown, clear, nothing floating",
+        "Cloudiness or floating matter means it was not settled or filtered. {2,5}"
+      ],
+      [
+        "Smell",
+        "Smoky",
+        "Phenols such as guaiacol and syringol give the smoky smell. {6}"
+      ],
+      [
+        "Water",
+        "About 80–90%",
+        "For very wet wood it can be over 90%. {1,2}"
+      ],
+      [
+        "Acid content",
+        "Acetic acid about 3–7% of the liquid",
+        "This is what makes it work, and also what burns leaves when too strong. {1,3}"
+      ]
+    ],
+    "checksTitle": "Quick checks before you use a batch",
+    "checks": [
+      "It is clear, not cloudy, with no oil film and no black sediment.",
+      "A pH strip reads between 2 and 4.",
+      "It smells smoky, not of burnt plastic or rubber.",
+      "You know how long it settled. If you buy it, ask whether it was distilled and tested for PAHs and methanol."
+    ]
+  },
+  "compounds": {
+    "title": "What is in it",
+    "lead": "Wood vinegar is mostly water carrying more than 200 compounds. They come from the breakdown of the three parts of wood: cellulose, hemicellulose and lignin. {1,2,12}",
+    "mixFig": {
+      "title": "A typical wood vinegar",
+      "parts": [
+        {
+          "name": "Water",
+          "pct": 85
+        },
+        {
+          "name": "Organic compounds",
+          "pct": 15
+        }
+      ],
+      "zoomLabel": "Inside the organic part (one poplar sample)",
+      "zoom": [
+        {
+          "name": "Phenols",
+          "pct": 43.2
+        },
+        {
+          "name": "Acetic acid",
+          "pct": 23
+        },
+        {
+          "name": "Ketones",
+          "pct": 10.5
+        },
+        {
+          "name": "Other compounds",
+          "pct": 23.3
+        }
+      ],
+      "caption": "Water is about 80–90% of the liquid. The lower bar shows one lab analysis of the organic part only. **It does not mean the liquid is 23% acetic acid**: in the whole liquid, acetic acid is about 3–7%. {1,2,3,14}"
+    },
+    "classesTitle": "The main groups of compounds",
+    "filterAll": "All",
+    "cmpHead": [
+      "Compound",
+      "Notes"
+    ],
+    "classes": [
+      {
+        "id": "acids",
+        "icon": "🍋",
+        "name": "Organic acids",
+        "share": "Acetic acid is the main compound: about 3–7% of the liquid. {1,3}",
+        "does": "They make wood vinegar acidic (pH 2–4). With the phenols, they explain its antimicrobial and pest-control effects. At high strength they burn plants, which is why strong solutions work as weed killers. {2,28,31}",
+        "examples": [
+          {
+            "n": "Acetic acid",
+            "role": "The main acid; 30–70 g per litre in Thai samples. {1}"
+          },
+          {
+            "n": "Formic and propionic acid",
+            "role": "Add to the acidity. {2}"
+          }
+        ]
+      },
+      {
+        "id": "phenols",
+        "icon": "💨",
+        "name": "Phenols",
+        "share": "Often the biggest group: 43% of detected compounds in a poplar sample. {14}",
+        "does": "They give the smoky smell and are antimicrobial, antifungal and antioxidant. They come from lignin. {2,6,7}",
+        "examples": [
+          {
+            "n": "Guaiacol, syringol",
+            "role": "The main sources of the smoky smell. {6}"
+          },
+          {
+            "n": "Catechol",
+            "role": "9% of detected compounds in a poplar sample. {14}"
+          },
+          {
+            "n": "Phenol, cresols, 4-methylguaiacol",
+            "role": "Found in poplar and Thai wood vinegars. {1,2}"
+          }
+        ]
+      },
+      {
+        "id": "ketones",
+        "icon": "⚗️",
+        "name": "Ketones and aldehydes",
+        "share": "About 10% of detected compounds in a poplar sample. {14}",
+        "does": "Part of the complex mix that may stimulate growth. Formaldehyde, an aldehyde, is also reported and is a safety concern. {2,9}",
+        "examples": [
+          {
+            "n": "Hydroxyacetone (hydroxypropanone)",
+            "role": "One of the main compounds in birch wood vinegar. {9}"
+          },
+          {
+            "n": "Acetone",
+            "role": "Also listed by FAO among the by-products of charcoal making. {4,9}"
+          }
+        ]
+      },
+      {
+        "id": "furans",
+        "icon": "🌰",
+        "name": "Furans",
+        "share": "Furfural: 0.6–12% of detected compounds in walnut-shell vinegar. {11}",
+        "does": "They come from hemicellulose. With phenols, furan aldehydes are thought to be the main antifungal compounds. {2,12}",
+        "examples": [
+          {
+            "n": "Furfural",
+            "role": "Formed from xylose in hemicellulose. {12}"
+          }
+        ]
+      },
+      {
+        "id": "alcohols",
+        "icon": "⚠️",
+        "name": "Alcohols",
+        "share": "Methanol: about 0.4–0.8% of crude wood vinegar. {1}",
+        "does": "Methanol is toxic. Distillation removes it. {3,4}",
+        "examples": [
+          {
+            "n": "Methanol",
+            "role": "About 16 kg per tonne of hardwood carbonized. {4}"
+          }
+        ]
+      },
+      {
+        "id": "sugars",
+        "icon": "🍬",
+        "name": "Sugar-like compounds",
+        "share": "Small amounts. {9}",
+        "does": "They come from the breakdown of cellulose. {9,12}",
+        "examples": [
+          {
+            "n": "Levoglucosan",
+            "role": "A product of cellulose breakdown. {12}"
+          }
+        ]
+      },
+      {
+        "id": "tar",
+        "icon": "⛔",
+        "name": "Tar and PAHs (unwanted)",
+        "share": "Dissolved tar: 0.23–0.89% in measured samples. {1,2}",
+        "does": "Polycyclic aromatic hydrocarbons (PAHs) collect mostly in the tar. Removing the tar layer is the main control; distillation removes the rest. {3,9,10}",
+        "examples": [
+          {
+            "n": "Benzo[a]pyrene",
+            "role": "31 µg/kg in raw eucalyptus vinegar; below detection after distillation. {3}"
+          }
+        ]
+      }
+    ],
+    "doseFig": {
+      "title": "Try it: weak helps, strong burns",
+      "label": "Mix (1 part wood vinegar to N parts water)",
+      "mix": "wood vinegar : water",
+      "per16": "{ml} ml in a 16 L sprayer",
+      "zones": [
+        {
+          "name": "Burns plants",
+          "d": "Above about 6% (stronger than 1:16) crops are harmed and yields fall; above about 10% it works as a weed killer. {13,31}"
+        },
+        {
+          "name": "Too strong for crops and soil",
+          "d": "At 2–5% (1:20 to 1:50) soil enzyme activity fell and soil quality dropped. Seeds are hurt above about 0.3%. {13,23}"
+        },
+        {
+          "name": "Range used in trials",
+          "d": "1:100–1:200 was best overall in a review of 65 studies; leaf sprays used 1:300–1:400 and a seed soak 1:900. {13,14,16,19}"
+        },
+        {
+          "name": "Very weak",
+          "d": "Trials mostly used stronger mixes, so little effect is expected. {13}"
+        }
+      ],
+      "caption": "Teaching sketch based on the cited studies. Crops differ, so test a few plants first."
+    }
+  },
+  "uses": {
+    "title": "Farm uses",
+    "lead": "Rates below come from published trials, not from product labels. The mix is written as 1 part wood vinegar to N parts water, so 1:400 means 40 ml in 16 L.",
+    "ratioNote": "**Test first.** Spray or water a few plants, wait several days and look for leaf burn before treating the whole field. Seeds and young leaves are the most sensitive. {13,16,17}",
+    "filterLabel": "Filter by use",
+    "cats": {
+      "all": "All",
+      "soil": "Soil",
+      "crop": "Crops",
+      "protect": "Protection",
+      "compost": "Compost",
+      "animal": "Livestock"
+    },
+    "rateLabel": "Rate in studies",
+    "howLabel": "How",
+    "whyLabel": "Evidence",
+    "cautionLabel": "Caution",
+    "toCalc": "Work out the amount",
+    "items": [
+      {
+        "cat": "soil",
+        "icon": "🪱",
+        "calc": 1,
+        "t": "Feed soil life",
+        "rate": "1:100–1:200 or weaker",
+        "how": "Water the diluted mix onto moist soil around the root zone.",
+        "why": "Low doses raised microbial diversity and helpful bacteria such as *Rhizobium* and *Pseudomonas*. Up to 1% did no harm to soil biology. {23,24,25}",
+        "caution": "At 2–5% (1:20–1:50) soil enzyme activity fell. {23}"
+      },
+      {
+        "cat": "crop",
+        "icon": "🌿",
+        "calc": 2,
+        "t": "Leaf spray for growth and yield",
+        "rate": "1:300–1:400",
+        "how": "Spray in the cool morning or evening, wetting both sides of the leaves. The rapeseed trial sprayed twice: at seedling stage and before winter.",
+        "why": "Rapeseed sprayed at 1:400 gave 9.6% more seed and 24% more pods over two seasons, with less Sclerotinia and downy mildew. {14}",
+        "caution": "Young leaves burn more easily. Test first."
+      },
+      {
+        "cat": "crop",
+        "icon": "🌱",
+        "calc": 3,
+        "t": "Seed soak",
+        "rate": "About 1:900",
+        "how": "Soak seeds in the diluted mix, then sow. Do a germination test with a few seeds first.",
+        "why": "Wheat seeds soaked at 1:900 grew roots that coped better with drought. Weak bamboo vinegar promoted germination of vegetable seeds. {16,17}",
+        "caution": "Strong mixes stop germination: 1:300 harmed wheat seeds, and negative effects started above about 0.3%. {13,16,17}"
+      },
+      {
+        "cat": "crop",
+        "icon": "🌾",
+        "calc": 6,
+        "t": "Rice",
+        "rate": "1:300 (with manure) in a Thai trial",
+        "how": "In the Thai trial, diluted wood vinegar was used together with chicken manure at 300 kg per rai (about 1.9 t/ha).",
+        "why": "That combination gave 821 kg/rai (5.1 t/ha) against 415 kg/rai (2.6 t/ha) for the control. The manure was part of the treatment, so the effect of the vinegar alone is unclear. In Japan, a charcoal-and-vinegar product raised grain yield by 17% in one year and made no difference the next. {18,19}",
+        "caution": "Seed priming of dryland rice helped only when there was water at flowering. Results depend on the season. {20}"
+      },
+      {
+        "cat": "crop",
+        "icon": "❄️",
+        "calc": 0,
+        "t": "Help crops through cold and drought",
+        "rate": "As in the trials above",
+        "how": "Apply before the stress, as a leaf spray or seed soak.",
+        "why": "Rapeseed seedlings sprayed before cold had 22% more leaf area and 31% more biomass. The review found the biggest yield gains under salt, drought or disease stress. {13,15,16}",
+        "caution": ""
+      },
+      {
+        "cat": "protect",
+        "icon": "🐛",
+        "calc": 4,
+        "t": "Insects and slugs",
+        "rate": "About 1:100 in one aphid study",
+        "how": "Spray onto the pests and the leaves they feed on. Test for leaf burn first.",
+        "why": "Pyrolysis liquids repelled slugs and killed aphids in tests; a 1% spray killed 95% of aphids on aubergine. Wood vinegar is also toxic to termites. {2,28,29,30}",
+        "caution": "Reviewers say there is still very little evidence for many pest claims. It is not a registered pesticide in most places. {8}"
+      },
+      {
+        "cat": "protect",
+        "icon": "🍂",
+        "calc": 0,
+        "t": "Plant diseases",
+        "rate": "1:32 in the lab; 1:400 in a field trial",
+        "how": "Used as a preventive leaf spray in the field trial.",
+        "why": "In the lab, it slowed *Alternaria* fungus and *Xanthomonas*, *Erwinia* and *Ralstonia* bacteria. In the field, rapeseed sprayed at 1:400 had less Sclerotinia and downy mildew. {2,14,30}",
+        "caution": "Killing a fungus on a lab plate is not the same as curing a field. Do not count on it alone."
+      },
+      {
+        "cat": "protect",
+        "icon": "🌵",
+        "calc": 5,
+        "t": "Weed control",
+        "rate": "10% or stronger (1:9 or less water)",
+        "how": "Spray young weeds only, on a dry day. Keep it off crops.",
+        "why": "Above about 10% it works as a weed killer. In one study it controlled purslane by 87–95%; it is most effective on seedlings. {13,31}",
+        "caution": "It burns any plant it touches, and it is not registered as a herbicide in China. {31}"
+      },
+      {
+        "cat": "compost",
+        "icon": "♻️",
+        "calc": 0,
+        "t": "Compost and manure",
+        "rate": "0.5–2% of the pile weight, with biochar",
+        "how": "Mix biochar into the manure, then sprinkle the wood vinegar as you build or turn the pile.",
+        "why": "With 5% biochar, ammonia loss fell by 19–36%. With biochar and zeolite, it fell by 64–74%, and the compost matured faster. {26,27}",
+        "caution": "Both studies used biochar too, so the effect of wood vinegar alone is not known."
+      },
+      {
+        "cat": "soil",
+        "icon": "🧂",
+        "calc": 0,
+        "t": "Salty soil, with biochar compost",
+        "rate": "Biochar-manure compost 12 t/ha + diluted wood vinegar 0.15 t/ha",
+        "how": "Applied together in a two-year field trial on saline soil.",
+        "why": "Soil salinity fell, and maize grew better and yielded more, more so in the second year. A wheat trial on salt-affected land gave a similar picture. {21,22}",
+        "caution": ""
+      },
+      {
+        "cat": "animal",
+        "icon": "🐔",
+        "calc": 0,
+        "t": "Poultry and livestock",
+        "rate": "Mixed results",
+        "how": "Studied as charcoal containing wood vinegar in feed, and as 0.5–1% in drinking water.",
+        "why": "Chickens fed bark charcoal with wood vinegar shed less *Salmonella*. Broilers given 0.5–1% in drinking water did not grow any better. {32,33}",
+        "caution": "Odour sprays for animal houses are popular, but we found no controlled study. Ask a vet before adding anything to feed or water."
+      }
+    ],
+    "evidenceTitle": "What the trials found",
+    "evidenceLead": "A summary of the studies behind the advice above.",
+    "evidenceHead": [
+      "Crop or study",
+      "Wood vinegar use",
+      "Result",
+      "Source"
+    ],
+    "evidence": [
+      [
+        "Review of 65 studies",
+        "Many crops and methods",
+        "Yield +21%, biomass +25% on average; best at 0.5–1%",
+        "{13}"
+      ],
+      [
+        "Rapeseed, 2 seasons",
+        "1:400 leaf spray, twice",
+        "Seed yield +9.6%, pods +24%, less disease",
+        "{14}"
+      ],
+      [
+        "Rapeseed seedlings, cold",
+        "Leaf spray",
+        "Leaf area +22%, biomass +31%",
+        "{15}"
+      ],
+      [
+        "Wheat, greenhouse",
+        "Seed soak 1:900",
+        "Better drought tolerance; 1:300 was harmful",
+        "{16}"
+      ],
+      [
+        "Rice KDML 105, Thailand",
+        "1:300 plus chicken manure",
+        "5.1 t/ha against 2.6 t/ha",
+        "{19}"
+      ],
+      [
+        "Rice, Japan",
+        "Charcoal with wood vinegar",
+        "+17% one year, no difference the next",
+        "{18}"
+      ],
+      [
+        "Maize, salty soil, 2 years",
+        "Biochar compost plus wood vinegar",
+        "Lower salinity, higher yield",
+        "{22}"
+      ],
+      [
+        "Pig-manure compost",
+        "0.5–2% with biochar",
+        "Ammonia loss down 19–74%",
+        "{26,27}"
+      ],
+      [
+        "Soil, lab",
+        "0.5–5% in soil",
+        "No harm up to 1%; harm at 2–5%",
+        "{23}"
+      ],
+      [
+        "Broiler chickens",
+        "0.5–1% in water",
+        "No difference in growth",
+        "{33}"
+      ]
+    ],
+    "comboTitle": "Good partners and bad partners",
+    "combos": [
+      {
+        "t": "Biochar",
+        "d": "Charcoal and vinegar come from the same burn. Together they improved compost and salty soils. {22,26,27}"
+      },
+      {
+        "t": "Manure and compost",
+        "d": "Field gains in rice and maize came when wood vinegar was used with manure or compost. {19,22}"
+      },
+      {
+        "t": "Not with alkaline products",
+        "d": "Do not mix with lime, wood ash or other alkaline products: the acid and the alkali react. {2}"
+      }
+    ]
+  },
+  "calc": {
+    "title": "Dilution calculator",
+    "lead": "Pick a use and a tank. The calculator gives the amount of wood vinegar to add to that much water.",
+    "useLabel": "Use",
+    "uses": [
+      {
+        "t": "Own ratio",
+        "ratio": 500,
+        "note": "Type your own ratio above."
+      },
+      {
+        "t": "Soil drench (1:200)",
+        "ratio": 200,
+        "note": "Within the 1:100–1:200 range that worked best in the review. {13}"
+      },
+      {
+        "t": "Leaf spray (1:400)",
+        "ratio": 400,
+        "note": "As in the rapeseed field trial. {14}"
+      },
+      {
+        "t": "Seed soak (1:900)",
+        "ratio": 900,
+        "note": "As in the wheat study. Seeds are sensitive. {16}"
+      },
+      {
+        "t": "Insect spray (1:100)",
+        "ratio": 100,
+        "note": "The 1% used in an aphid study. Test for leaf burn first. {2}"
+      },
+      {
+        "t": "Weed spray (1:9, about 10%)",
+        "ratio": 9,
+        "note": "Burns any plant it touches. Keep it off crops. {13,31}"
+      },
+      {
+        "t": "Rice, with manure (1:300)",
+        "ratio": 300,
+        "note": "As in the Thai rice trial. {19}"
+      }
+    ],
+    "ratioLabel": "1 part wood vinegar to … parts water",
+    "tankLabel": "Water",
+    "tanks": [
+      "16 L knapsack sprayer",
+      "20 L knapsack sprayer",
+      "200 L drum",
+      "1,000 L tank",
+      "Other amount"
+    ],
+    "litresLabel": "Litres of water",
+    "addLabel": "Add this much wood vinegar",
+    "resultLine": "{v} of wood vinegar in {w} of water (1:{r})",
+    "mlUnit": "ml",
+    "lUnit": "L",
+    "tip": "**Measure, don't guess.** A 1:400 mix in a 16 L sprayer is only 40 ml, about 3 tablespoons.",
+    "warn": "Stronger is not better: above about 6% (1:16) crops are harmed, and above 10% it kills plants. {13}"
+  },
+  "safety": {
+    "title": "Safety",
+    "lead": "Wood vinegar is natural, but it is an acid with some toxic compounds in it. Handle it with care. {1,3,4}",
+    "doTitle": "Do",
+    "dos": [
+      "Wear gloves and eye protection when handling it neat: it is acidic (pH 2–4). {1,2}",
+      "Use only wood vinegar that has been settled, and ideally distilled. {2,3}",
+      "Always dilute it, and test on a few plants before treating a field.",
+      "Spray in the cool part of the day.",
+      "Keep it in plastic, glass or stainless-steel containers. Crude liquor is corrosive. {4}",
+      "Label the container and keep it away from children and food."
+    ],
+    "dontTitle": "Don't",
+    "donts": [
+      "Don't use fresh crude liquid or the tar layer: the tar holds most of the PAHs. {3,10}",
+      "Don't mix it with lime, wood ash or other alkaline products. {2}",
+      "Don't go stronger than needed: 2–5% harms soil life, and above 6% harms crops. {13,23}",
+      "Don't pour crude liquor or tar into drains, soil or streams. {4,9}",
+      "Don't drink it or use it as food vinegar: crude wood vinegar contains methanol. {1}",
+      "Don't believe miracle claims. Good evidence is still limited. {8}"
+    ],
+    "riskTitle": "What the risks are",
+    "risks": [
+      {
+        "t": "Tar and PAHs",
+        "d": "PAHs such as benzo[a]pyrene can cause cancer. They collect mostly in the tar. Raw eucalyptus vinegar had 31 µg/kg of benzo[a]pyrene; after distillation it was below detection. {3,10}"
+      },
+      {
+        "t": "Methanol",
+        "d": "Crude wood vinegar contained about 0.4–0.8% methanol. Distillation removes it. {1,3}"
+      },
+      {
+        "t": "Formaldehyde",
+        "d": "Formaldehyde has been reported as one of the main compounds of wood vinegar. Quality varies between producers. {2}"
+      },
+      {
+        "t": "Burned plants and soil",
+        "d": "Strong solutions hurt crops (above 6%), soil life (2–5%) and seeds (above about 0.3%). {13,23}"
+      },
+      {
+        "t": "Skin and eyes",
+        "d": "It is an acid. Rinse with plenty of water if it splashes on skin or in the eyes. {1,2}"
+      }
+    ],
+    "buyTitle": "Buying wood vinegar",
+    "buy": [
+      "Ask how long it was settled, and whether it was distilled.",
+      "Ask for test results for PAHs (benzo[a]pyrene) and methanol. Many products give none. {3}",
+      "Look for a clear, amber liquid with no sediment and a pH of about 2–4. {1,2}",
+      "Check how it may be sold and used where you farm: wood vinegar is not registered as a pesticide or herbicide in many countries. {31}"
+    ],
+    "limits": "**About the evidence.** Wood vinegar is a natural mix whose make-up changes from batch to batch. A 2025 review of 65 studies found real average gains, but most trials were short, and an earlier review found little toxicology data. This app reports what studies found; it is not a guarantee for your farm. {8,13}"
+  },
+  "quiz": {
+    "title": "Quiz",
+    "lead": "Eight questions. See how much you remember.",
+    "progress": "Question {i} of {n}",
+    "right": "Correct!",
+    "wrong": "Not quite.",
+    "next": "Next",
+    "again": "Try again",
+    "score": "You got {s} out of {n}",
+    "items": [
+      {
+        "q": "Where does wood vinegar come from?",
+        "opts": [
+          "Fermenting wood chips with yeast",
+          "Cooling the smoke from charcoal making",
+          "Soaking charcoal in vinegar"
+        ],
+        "a": 1,
+        "why": "It condenses from the smoke of slow pyrolysis, as a by-product of charcoal. {2,8}"
+      },
+      {
+        "q": "At about what smoke temperature, at the chimney outlet, is wood vinegar collected?",
+        "opts": [
+          "30–60 °C",
+          "80–150 °C",
+          "300–450 °C"
+        ],
+        "a": 1,
+        "why": "About 80–150 °C. Cooler smoke is mostly steam; hotter smoke carries more tar. {1,2}"
+      },
+      {
+        "q": "How long should crude wood vinegar settle?",
+        "opts": [
+          "One day",
+          "One week",
+          "At least 3 months"
+        ],
+        "a": 2,
+        "why": "At least 3 months, so the tar can sink and the clear vinegar can be drawn off. {1,2}"
+      },
+      {
+        "q": "Which layer do you use?",
+        "opts": [
+          "The black bottom layer",
+          "The clear brown middle layer",
+          "Stir them all together"
+        ],
+        "a": 1,
+        "why": "The middle layer. The tar at the bottom holds most of the PAHs. {2,10}"
+      },
+      {
+        "q": "What is most of wood vinegar?",
+        "opts": [
+          "Water",
+          "Acetic acid",
+          "Tar"
+        ],
+        "a": 0,
+        "why": "About 80–90% is water. Acetic acid is only about 3–7% of the liquid. {1,2,3}"
+      },
+      {
+        "q": "A leaf spray at 1:400 in a 16 L sprayer needs how much wood vinegar?",
+        "opts": [
+          "4 ml",
+          "40 ml",
+          "400 ml"
+        ],
+        "a": 1,
+        "why": "16,000 ml ÷ 400 = 40 ml."
+      },
+      {
+        "q": "What happens if you soak seeds in a strong mix?",
+        "opts": [
+          "They sprout faster",
+          "Germination is harmed",
+          "Nothing"
+        ],
+        "a": 1,
+        "why": "Strong mixes inhibit germination; only weak mixes (about 1:900 in a wheat study) helped. {16,17}"
+      },
+      {
+        "q": "Which should you NOT mix with wood vinegar?",
+        "opts": [
+          "Water",
+          "Lime or wood ash",
+          "Biochar"
+        ],
+        "a": 1,
+        "why": "Alkaline products react with the acid. Biochar is a good partner. {2,26}"
+      }
+    ]
+  },
+  "glossary": {
+    "title": "Glossary",
+    "lead": "Words used in this app, explained plainly.",
+    "items": [
+      {
+        "t": "Pyroligneous acid",
+        "d": "The scientific name for wood vinegar: \"acid from burned wood\"."
+      },
+      {
+        "t": "Slow pyrolysis",
+        "d": "Heating wood slowly with little air. It gives charcoal, a liquid and gas, in roughly equal shares by weight. {2}"
+      },
+      {
+        "t": "Carbonization",
+        "d": "Turning wood into charcoal by pyrolysis."
+      },
+      {
+        "t": "Kiln",
+        "d": "The oven or pit where wood is carbonized."
+      },
+      {
+        "t": "Flue, chimney outlet",
+        "d": "Where the smoke leaves the kiln. The collection temperature is measured here."
+      },
+      {
+        "t": "Condenser",
+        "d": "A pipe (bamboo, steel or water-cooled) that cools smoke so the liquid drips out."
+      },
+      {
+        "t": "Decanting",
+        "d": "Pouring or siphoning off the top layers without disturbing the sediment."
+      },
+      {
+        "t": "Distillation",
+        "d": "Boiling a liquid and condensing the vapour to separate its parts. It removes PAHs and methanol from wood vinegar. {3}"
+      },
+      {
+        "t": "Tar",
+        "d": "The thick black layer that settles at the bottom. Do not use it."
+      },
+      {
+        "t": "PAHs",
+        "d": "Polycyclic aromatic hydrocarbons: compounds formed in smoke, some of which cause cancer. They collect in tar. {10}"
+      },
+      {
+        "t": "Benzo[a]pyrene",
+        "d": "The best-known PAH, used as a marker for PAH contamination. {3}"
+      },
+      {
+        "t": "Phenols",
+        "d": "Compounds from lignin that give the smoky smell and much of the antimicrobial effect. {2,6}"
+      },
+      {
+        "t": "pH",
+        "d": "A scale of acidity. 7 is neutral; wood vinegar is about 2–4, as sour as ordinary vinegar."
+      },
+      {
+        "t": "Specific gravity",
+        "d": "How heavy a liquid is compared with water (water = 1.000)."
+      },
+      {
+        "t": "Dilution ratio",
+        "d": "1:400 means 1 part wood vinegar to 400 parts water."
+      },
+      {
+        "t": "Foliar spray",
+        "d": "Spraying a mix onto leaves."
+      },
+      {
+        "t": "Seed priming, seed soak",
+        "d": "Soaking seeds before sowing."
+      },
+      {
+        "t": "Biochar",
+        "d": "Charcoal made for putting into soil or compost."
+      },
+      {
+        "t": "Phytotoxicity",
+        "d": "Damage to plants from a substance, such as leaf burn from a mix that is too strong."
+      },
+      {
+        "t": "Meta-analysis",
+        "d": "A study that combines the results of many studies to find the average effect."
+      }
+    ]
+  },
+  "sources": {
+    "title": "Sources",
+    "lead": "The numbers in square brackets throughout the app link here. DOIs were checked against Crossref. References are listed in the language they were published in."
+  }
+}

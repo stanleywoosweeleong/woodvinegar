@@ -36,7 +36,7 @@ R.home = h => `
   <div class="grid">${h.benefits.map(b => `<div class="card"><div class="row"><span class="ico" aria-hidden="true">${b.icon}</span><div><h3>${fmt(b.t)}</h3><p>${fmt(b.d)}</p></div></div></div>`).join("")}</div>
   <div class="note warn" style="margin-top:14px">${fmt(h.honest)}</div>
   <h3>${fmt(h.startTitle)}</h3>
-  <div class="grid">${h.start.map(s => `<button type="button" class="card btn sec" style="justify-content:flex-start;text-align:left;min-height:64px" data-go="${s.sec}">${fmt(s.t)}</button>`).join("")}</div>`;
+  <div class="grid">${h.start.map(s => `<button type="button" class="card btn alt" style="justify-content:flex-start;text-align:left;min-height:64px" data-go="${s.sec}">${fmt(s.t)}</button>`).join("")}</div>`;
 
 R.make = m => `
   <h2>${fmt(m.title)}</h2>
@@ -45,7 +45,7 @@ R.make = m => `
     <h3>${fmt(m.kilnFig.title)}</h3>
     <div id="kilnSvg"></div>
     <div class="ctl"><label for="kilnT">${fmt(m.kilnFig.label)}: <span class="readout" id="kilnRead"></span></label>
-    <input type="range" id="kilnT" min="40" max="350" step="5" value="120"></div>
+    <input type="range" id="kilnT" min="40" max="250" step="5" value="60"></div>
     <div id="kilnStatus" class="status" aria-live="polite"></div>
     <figcaption>${fmt(m.kilnFig.caption)}</figcaption>
   </figure>
@@ -98,7 +98,7 @@ R.compounds = c => `
     <h3>${fmt(c.doseFig.title)}</h3>
     <div id="doseSvg"></div>
     <div class="ctl"><label for="doseR">${fmt(c.doseFig.label)}: <span class="readout" id="doseRead"></span></label>
-    <input type="range" id="doseR" min="0" max="100" step="1" value="70"></div>
+    <input type="range" id="doseR" min="0" max="100" step="1" value="62"></div>
     <div id="doseStatus" class="status" aria-live="polite"></div>
     <figcaption>${fmt(c.doseFig.caption)}</figcaption>
   </figure>`;
@@ -117,7 +117,7 @@ R.uses = u => `
     <p><b>${esc(u.howLabel)}:</b> ${fmt(it.how)}</p>
     <p><b>${esc(u.whyLabel)}:</b> ${fmt(it.why)}</p>
     ${it.caution ? `<p class="muted"><b>${esc(u.cautionLabel)}:</b> ${fmt(it.caution)}</p>` : ""}
-    ${it.calc ? `<button type="button" class="btn sec" data-calc="${i}">${esc(u.toCalc)}</button>` : ""}
+    ${it.calc ? `<button type="button" class="btn alt" data-calc="${i}">${esc(u.toCalc)}</button>` : ""}
   </div>`).join("")}</div>
   <h3>${fmt(u.evidenceTitle)}</h3>
   <p>${fmt(u.evidenceLead)}</p>
@@ -176,37 +176,35 @@ R.sources = s => `
   <p class="foot">${fmt(P.ui.footer)} · ${esc(BUILD.date)} · <span class="wb-more" data-t="ui.moreApps">${esc(P.ui.moreApps)}</span>${L.startsWith("zh") ? "" : " "}<a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>`;
 
 /* ---------- pictures (drawn in code: offline, themed, translated) ---------- */
-const CLS_COL = { acids: "#D9902B", phenols: "#8A4B12", ketones: "#2B5B84", furans: "#6B8E23", alcohols: "#7A5AA6", sugars: "#B0526B" };
+const CLS_COL = { acids: "#D9902B", phenols: "#8A4B12", ketones: "#2B5B84", furans: "#6B8E23", alcohols: "#7A5AA6", sugars: "#B0526B", tar: "#333333" };
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
 function cycleSVG(c) {
-  const box = (x, y, w, emoji, label) => `<g><rect x="${x}" y="${y}" width="${w}" height="78" rx="14" fill="var(--surface2)" stroke="var(--line)"/>
-    <text x="${x + w / 2}" y="${y + 34}" font-size="28" text-anchor="middle">${emoji}</text>
-    <text x="${x + w / 2}" y="${y + 64}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc(label)}</text></g>`;
+  const box = (x, y, emoji, label) => `<g><rect x="${x}" y="${y}" width="150" height="84" rx="14" fill="var(--surface2)" stroke="var(--line)"/>
+    <text x="${x + 75}" y="${y + 38}" font-size="30" text-anchor="middle">${emoji}</text>
+    <text x="${x + 75}" y="${y + 68}" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc(label)}</text></g>`;
   const arr = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah)"/>`;
-  return `<svg viewBox="0 0 640 210" role="img" aria-label="${esc(c.caption)}">
+  return `<svg viewBox="0 0 360 330" role="img" aria-label="${esc(c.caption)}" style="max-width:460px;margin:0 auto">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
-  ${box(10, 66, 110, "🪵", c.wood)}${arr(122, 105, 150, 105)}
-  ${box(154, 66, 110, "🔥", c.kiln)}${arr(266, 92, 300, 52)}${arr(266, 118, 300, 160)}
-  ${box(304, 8, 140, "💨", c.smoke)}${box(304, 124, 140, "⬛", c.charcoal)}
-  ${arr(446, 47, 478, 47)}${box(482, 8, 148, "🧪", c.vinegar)}
-  ${arr(556, 88, 556, 120)}${box(482, 124, 148, "🌱", c.farm)}
-  ${arr(446, 163, 478, 163)}
+  ${box(10, 6, "🪵", c.wood)}${arr(162, 48, 196, 48)}${box(200, 6, "🔥", c.kiln)}
+  ${arr(275, 92, 275, 118)}${arr(240, 92, 90, 118)}
+  ${box(10, 122, "⬛", c.charcoal)}${box(200, 122, "💨", c.smoke)}
+  ${arr(275, 208, 275, 234)}
+  ${box(200, 238, "🧪", c.vinegar)}${arr(198, 280, 164, 280)}${box(10, 238, "🌱", c.farm)}
   </svg>`;
 }
 
 /* Kiln: smoke colour and the collection verdict follow the chimney (flue gas) temperature */
-const KILN = [ // upper bound °C, smoke colour, class
+const KILN = [ // upper bound of the chimney-outlet temperature in °C, smoke colour, class  {1,2,3}
   { max: 80, col: "#F2F2EE", cls: "mid" },
-  { max: 150, col: "#E7C77E", cls: "ok" },
-  { max: 400, col: "#8C9AAE", cls: "bad" },
-  { max: 999, col: "#D8E2EA", cls: "bad" }];
+  { max: 151, col: "#D9B26A", cls: "ok" },
+  { max: 999, col: "#9AA3AE", cls: "bad" }];
 function drawKiln() {
   const el = $("#kilnSvg"); if (!el) return;
   const t = +$("#kilnT").value, f = P.make.kilnFig;
   const z = KILN.findIndex(k => t < k.max), Z = KILN[z], on = Z.cls === "ok";
-  const smokeOp = z === 3 ? .25 : .85;
-  const puffs = [0, 1, 2].map(i => `<circle class="anim-smoke" style="animation-delay:${i * 1.05}s" cx="${118 + i * 5}" cy="${52 - i * 4}" r="${13 + i * 3}" fill="${Z.col}" opacity="${smokeOp}"/>`).join("");
+  const smokeOp = z === 2 ? .55 : .9;
+  const puffs = [0, 1, 2].map(i => `<circle class="anim-smoke" style="animation-delay:${i * 1.05}s" cx="${118 + i * 5}" cy="${52 - i * 4}" r="${13 + i * 3}" fill="${Z.col}" stroke="#8A8A80" stroke-width="1" opacity="${smokeOp}"/>`).join("");
   const fillH = on ? 34 : 6;
   el.innerHTML = `<svg viewBox="0 0 480 250" role="img" aria-label="${esc(f.title)}">
     <rect x="0" y="222" width="480" height="28" fill="#8A6A44" opacity=".35"/>
@@ -265,30 +263,33 @@ function drawJar() {
 /* Composition bar (typical refined wood vinegar; numbers from the cited reviews, set in the pack) */
 function drawMix() {
   const el = $("#mixSvg"); if (!el) return;
-  const parts = P.compounds.mixFig.parts, cols = ["#7FB2D9", "#D9902B", "#8A4B12", "#2B5B84", "#6B8E23", "#7A5AA6", "#9A8F80"];
-  let x = 0; const W = 600;
-  const bars = parts.map((p, i) => { const w = W * p.pct / 100, r = `<rect x="${x}" y="10" width="${w}" height="56" fill="${cols[i]}"><title>${esc(p.name)} ~${p.pct}%</title></rect>`; x += w; return r; }).join("");
-  const org = parts.slice(1), OW = 600, tot = org.reduce((a, p) => a + p.pct, 0); x = 0;
-  const zoom = org.map((p, i) => { const w = OW * p.pct / tot, r = `<rect x="${x}" y="110" width="${w}" height="44" fill="${cols[i + 1]}"/>` + (w > 60 ? `<text x="${x + w / 2}" y="137" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${p.pct}%</text>` : ""); x += w; return r; }).join("");
-  const ow = W * parts[0].pct / 100;
-  el.innerHTML = `<svg viewBox="0 0 600 170" role="img" aria-label="${esc(P.compounds.mixFig.title)}">
-    ${bars}<text x="${ow / 2}" y="44" font-size="15" text-anchor="middle" font-weight="800" fill="#123">${esc(parts[0].name)} ~${parts[0].pct}%</text>
-    <path d="M${ow} 68 L0 106 M600 68 L600 106" stroke="var(--muted)" stroke-dasharray="4 4"/>
+  const f = P.compounds.mixFig, W = 400, water = f.parts[0], rest = f.parts[1];
+  const cols = ["#8A4B12", "#D9902B", "#2B5B84", "#9A8F80"];
+  const ww = W * water.pct / 100;
+  let x = 0;
+  const zoom = f.zoom.map((p, i) => { const w = W * p.pct / 100, r = `<rect x="${x}" y="120" width="${w}" height="54" fill="${cols[i]}"/>` + (w > 50 ? `<text x="${x + w / 2}" y="153" font-size="16" text-anchor="middle" fill="#fff" font-weight="700">${num(p.pct)}%</text>` : ""); x += w; return r; }).join("");
+  el.innerHTML = `<svg viewBox="0 0 400 180" role="img" aria-label="${esc(f.title)}">
+    <rect x="0" y="10" width="${ww}" height="56" fill="#7FB2D9"/><rect x="${ww}" y="10" width="${W - ww}" height="56" fill="#B86A1E"/>
+    <text x="${ww / 2}" y="45" font-size="17" text-anchor="middle" font-weight="800" fill="#10283A">${esc(water.name)} ~${water.pct}%</text>
+    <text x="${ww + (W - ww) / 2}" y="45" font-size="15" text-anchor="middle" font-weight="800" fill="#fff">~${rest.pct}%</text>
+    <path d="M${ww} 68 L0 114 M400 68 L400 116" stroke="var(--muted)" stroke-dasharray="4 4"/>
+    <text x="200" y="100" font-size="12" text-anchor="middle" fill="var(--muted)">${esc(f.zoomLabel)}</text>
     ${zoom}</svg>`;
-  $("#mixLegend").innerHTML = parts.map((p, i) => `<span><i style="background:${cols[i]}"></i>${esc(p.name)} ~${p.pct}%</span>`).join("");
+  $("#mixLegend").innerHTML = `<span><i style="background:#7FB2D9"></i>${esc(water.name)} ~${water.pct}%</span><span><i style="background:#B86A1E"></i>${esc(rest.name)} ~${rest.pct}%</span>`
+    + f.zoom.map((p, i) => `<span><i style="background:${cols[i]}"></i>${esc(p.name)} ${num(p.pct)}%</span>`).join("");
 }
 
 /* Dose and response: the same liquid helps when weak and burns when strong */
-const DOSE_STOPS = [10, 20, 50, 100, 200, 300, 500, 800, 1000, 1500, 2000, 3000];
-function doseRatio(v) { // slider 0..100 → 1:10 … 1:3000 on a log scale, snapped to round numbers
-  const r = Math.exp(Math.log(10) + (Math.log(3000) - Math.log(10)) * v / 100);
-  return DOSE_STOPS.reduce((a, b) => Math.abs(b - r) < Math.abs(a - r) ? b : a);
+const DOSE_STOPS = [5, 9, 16, 20, 33, 50, 100, 200, 300, 400, 600, 900, 1000, 2000, 3000];
+function doseRatio(v) { // slider 0..100 → 1:5 … 1:3000 on a log scale, snapped to round numbers
+  const r = Math.exp(Math.log(5) + (Math.log(3000) - Math.log(5)) * v / 100);
+  return DOSE_STOPS.reduce((a, b) => Math.abs(Math.log(b / r)) < Math.abs(Math.log(a / r)) ? b : a);
 }
 function drawDose() {
   const el = $("#doseSvg"); if (!el) return;
   const r = doseRatio(+$("#doseR").value), f = P.compounds.doseFig;
-  const z = r <= 50 ? 0 : r < 200 ? 1 : r <= 1000 ? 2 : 3;
-  const leaf = ["#8B6B2E", "#7FA23A", "#2F8B2A", "#5E9E4A"][z], h = [40, 70, 100, 78][z], burn = z === 0;
+  const z = r <= 16 ? 0 : r <= 50 ? 1 : r <= 1000 ? 2 : 3; // >6% harms crops, 2–5% harms soil life, trials 1:100–1:900 {13,23,14,16}
+  const leaf = ["#8B6B2E", "#A7A23A", "#2F8B2A", "#5E9E4A"][z], h = [40, 62, 100, 80][z], burn = z === 0;
   const lv = (y, s) => `<path d="M160 ${y} q${-34 * s} ${-10 * s} ${-44 * s} ${-26 * s} q${26 * s} ${-2 * s} ${44 * s} ${26 * s}z" fill="${leaf}"/><path d="M160 ${y} q${34 * s} ${-10 * s} ${44 * s} ${-26 * s} q${-26 * s} ${-2 * s} ${-44 * s} ${26 * s}z" fill="${leaf}"/>`;
   el.innerHTML = `<svg viewBox="0 0 480 220" role="img" aria-label="${esc(f.title)}">
     <rect x="0" y="190" width="480" height="30" fill="#8A6A44" opacity=".35"/>
@@ -303,7 +304,7 @@ function drawDose() {
       <text x="95" y="104" text-anchor="middle" font-size="13" fill="var(--muted)">${esc(fill(f.per16, { ml: num(16000 / r) }))}</text>
     </g></svg>`;
   $("#doseRead").textContent = "1 : " + r;
-  const st = $("#doseStatus"); st.className = "status " + ["bad", "mid", "ok", "mid"][z];
+  const st = $("#doseStatus"); st.className = "status " + ["bad", "bad", "ok", "mid"][z];
   st.innerHTML = `<b>${fmt(f.zones[z].name)}</b> — ${fmt(f.zones[z].d)}`;
 }
 
@@ -318,7 +319,7 @@ function calc() {
   const ml = litres * 1000 / ratio;
   $("#cOut").textContent = ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit;
   $("#cOut2").innerHTML = fmt(fill(c.resultLine, { v: ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit, w: num(litres) + " " + c.lUnit, r: ratio }));
-  $("#cOut3").textContent = u.note || "";
+  $("#cOut3").innerHTML = fmt(u.note || "");
   const pct = Math.min(100 / ratio * 6, 1);
   const fillY = 30 + 120 * (1 - Math.min(litres / Math.max(litres, 16), 1) * .85);
   $("#tankSvg").innerHTML = `<svg viewBox="0 0 120 170" role="img" aria-label="${esc(c.tankLabel)}">
@@ -379,9 +380,9 @@ function wire() {
   ["cUse"].forEach(id => $("#" + id).onchange = e => setUse(+e.target.value));
   ["cRatio", "cTank", "cLitres"].forEach(id => $("#" + id).oninput = calc);
   $("#cTank").onchange = calc;
-  setUse(+($("#cUse").value || 0));
+  setUse(2);
   $$("[data-calc]").forEach(b => b.onclick = () => {
-    const it = P.uses.items[+b.dataset.calc]; show("calc"); setUse(it.calc - 1);
+    const it = P.uses.items[+b.dataset.calc]; show("calc"); setUse(it.calc);
   });
   $$("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
   QZ = { i: 0, score: 0 }; drawQuiz();
@@ -473,7 +474,7 @@ if (fromHash.startsWith("src-")) setTimeout(() => { const li = $("#" + fromHash)
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (SECTIONS.includes(h) && h !== cur) show(h); });
 
 /* ---------- offline + updates (self-updating service worker, see sw.js) ---------- */
-if ("serviceWorker" in navigator && location.protocol === "https:") {
+if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js").then(reg => {
     const ask = () => (reg.active || navigator.serviceWorker.controller) && (reg.active || navigator.serviceWorker.controller).postMessage("check");
     navigator.serviceWorker.ready.then(ask);

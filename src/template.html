@@ -18,12 +18,14 @@ button,select,input{font:inherit;color:inherit}
 h1,h2,h3{line-height:1.25;margin:0 0 .5em}
 h2{font-size:1.45rem}h3{font-size:1.1rem}
 p{margin:0 0 .8em}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* header */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--surface);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1;text-decoration:none;color:inherit}
 .brand svg{flex:none}
+.brand>span{min-width:0;overflow:hidden}
 .brand b{display:block;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:block;color:var(--muted);font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ibtn{flex:none;min-width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;cursor:pointer}
@@ -81,7 +83,7 @@ th{background:var(--surface2)}
 details{border-top:1px solid var(--line);padding:8px 0}
 details summary{cursor:pointer;font-weight:600;min-height:32px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer;text-decoration:none}
-.btn.sec{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .field{display:grid;gap:4px;margin:0 0 12px}
 .field select,.field input[type=number]{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 10px;width:100%}
 .big{font-size:2rem;font-weight:800;color:var(--accent);line-height:1.1}
