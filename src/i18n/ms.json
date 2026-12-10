@@ -768,7 +768,12 @@
     "resultLine": "{v} cuka kayu dalam {w} air (1:{r})",
     "mlUnit": "ml",
     "lUnit": "L",
-    "tip": "**Sukat, jangan agak.** Campuran 1:400 dalam penyembur 16 L hanya 40 ml, kira-kira 3 sudu besar.",
+    "tip": {
+      "tsp1": "**Sukat, jangan agak.** {v} lebih kurang 1 sudu kecil (1 sudu kecil = 5 ml).",
+      "tsp": "**Sukat, jangan agak.** {v} lebih kurang {n} sudu kecil (1 sudu kecil = 5 ml).",
+      "tbsp": "**Sukat, jangan agak.** {v} lebih kurang {n} sudu besar (1 sudu besar = 15 ml).",
+      "jug": "**Sukat, jangan agak.** {v} terlalu banyak untuk disukat dengan sudu: guna jag penyukat bertanda ml atau liter."
+    },
     "warn": "Lebih pekat bukan lebih baik: melebihi kira-kira 6% (1:16) tanaman rosak, dan melebihi 10% ia membunuh tumbuhan. {13}"
   },
   "safety": {

@@ -768,7 +768,12 @@
     "resultLine": "{v} of wood vinegar in {w} of water (1:{r})",
     "mlUnit": "ml",
     "lUnit": "L",
-    "tip": "**Measure, don't guess.** A 1:400 mix in a 16 L sprayer is only 40 ml, about 3 tablespoons.",
+    "tip": {
+      "tsp1": "**Measure, don't guess.** {v} is about 1 teaspoon (1 teaspoon = 5 ml).",
+      "tsp": "**Measure, don't guess.** {v} is about {n} teaspoons (1 teaspoon = 5 ml).",
+      "tbsp": "**Measure, don't guess.** {v} is about {n} tablespoons (1 tablespoon = 15 ml).",
+      "jug": "**Measure, don't guess.** {v} is too much for a spoon: use a measuring jug marked in ml or litres."
+    },
     "warn": "Stronger is not better: above about 6% (1:16) crops are harmed, and above 10% it kills plants. {13}"
   },
   "safety": {

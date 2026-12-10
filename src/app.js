@@ -15,7 +15,8 @@ function fmt(s) {
   return esc(s)
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/\*(.+?)\*/g, "<i>$1</i>")
-    .replace(/\{([\d,\s]+)\}/g, (m, list) => '<sup class="cite">[' + list.split(",").map(n => n.trim()).filter(Boolean)
+    .replace(/\[a\]/g, "[<i>a</i>]") // benzo[a]pyrene: the locant is italic by convention
+    .replace(/\s*\{([\d,\s]+)\}/g, (m, list) => '<sup class="cite">[' + list.split(",").map(n => n.trim()).filter(Boolean)
       .map(n => `<a href="#src-${n}" data-src="${n}" aria-label="${esc(P.ui.source)} ${n}">${n}</a>`).join(",") + "]</sup>");
 }
 function get(path) { return path.split(".").reduce((o, k) => (o == null ? o : o[k]), P); }
@@ -145,7 +146,7 @@ R.calc = c => `
       <div><div class="muted">${esc(c.addLabel)}</div><div class="big" id="cOut"></div><div id="cOut2"></div><div class="muted" id="cOut3"></div></div>
     </div>
   </div>
-  <div class="note">${fmt(c.tip)}</div>
+  <div class="note" id="cTip"></div>
   <div class="note warn">${fmt(c.warn)}</div>`;
 
 R.safety = s => `
@@ -320,6 +321,10 @@ function calc() {
   $("#cOut").textContent = ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit;
   $("#cOut2").innerHTML = fmt(fill(c.resultLine, { v: ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit, w: num(litres) + " " + c.lUnit, r: ratio }));
   $("#cOut3").innerHTML = fmt(u.note || "");
+  const vs = ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit;
+  const tk = ml < 7.5 ? "tsp1" : ml < 15 ? "tsp" : ml <= 150 ? "tbsp" : "jug";
+  const n = tk === "tsp" ? Math.max(1, Math.round(ml / 5 * 2) / 2) : Math.round(ml / 15 * 2) / 2;
+  $("#cTip").innerHTML = fmt(fill(c.tip[tk], { v: vs, n: num(n) }));
   const pct = Math.min(20 / ratio, .5); // the vinegar band, exaggerated 20× so a small dose is still visible
   const fillY = 30 + 120 * (1 - Math.min(litres / Math.max(litres, 16), 1) * .85);
   $("#tankSvg").innerHTML = `<svg viewBox="0 0 120 170" role="img" aria-label="${esc(c.tankLabel)}">
