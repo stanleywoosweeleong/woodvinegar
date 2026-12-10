@@ -179,7 +179,7 @@ R.sources = s => `
   <h2>${fmt(s.title)}</h2>
   <p class="lead">${fmt(s.lead)}</p>
   <ol class="src">${SOURCES.map((x, i) => `<li id="src-${i + 1}" lang="en">${esc(x.c)}${x.u ? ` <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u.replace(/^https?:\/\/(dx\.)?/, ""))}</a>` : ""}</li>`).join("")}</ol>
-  <p class="foot">${fmt(P.ui.footer)} · ${esc(BUILD.date)} · <span class="wb-more" data-t="ui.moreApps">${esc(P.ui.moreApps)}</span>${L.startsWith("zh") ? "" : " "}<a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>`;
+  <p class="foot">${esc(BUILD.date)} · <span class="wb-more" data-t="ui.moreApps">${esc(P.ui.moreApps)}</span>${L.startsWith("zh") ? "" : " "}<a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>`;
 
 /* ---------- pictures (drawn in code: offline, themed, translated) ---------- */
 const CLS_COL = { acids: "#D9902B", phenols: "#8A4B12", ketones: "#2B5B84", furans: "#6B8E23", alcohols: "#7A5AA6", sugars: "#B0526B", tar: "#333333" };
@@ -376,8 +376,7 @@ function render() {
   const wb = $(".wb-more"); if (wb && wb.nextSibling && wb.nextSibling.nodeType === 3) wb.nextSibling.textContent = L.startsWith("zh") ? "" : " ";
   $("#tabs").innerHTML = SECTIONS.map(s => `<li><button type="button" data-sec="${s}">${esc(P.ui.tabs[s])}</button></li>`).join("");
   $("#menuList").innerHTML = SECTIONS.map(s => (s === REF[0] ? `<li role="separator"><hr></li>` : "") + `<li><button type="button" data-sec="${s}"><span class="n">${NUMBERED.includes(s) ? NUMBERED.indexOf(s) + 1 : ""}</span>${esc(P.ui.tabs[s])}</button></li>`).join("");
-  $("#main").innerHTML = SECTIONS.map(s => `<section class="sec" id="sec-${s}" data-s="${s}" hidden>${R[s](P[s])}</section>`).join("")
-    + `<p class="foot">${fmt(P.ui.footer)}</p>`;
+  $("#main").innerHTML = SECTIONS.map(s => `<section class="sec" id="sec-${s}" data-s="${s}" hidden>${R[s](P[s])}</section>`).join("");
   wire();
   show(cur);
 }
