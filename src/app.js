@@ -283,12 +283,13 @@ function drawMix() {
   const ww = W * water.pct / 100;
   let x = 0;
   const zoom = f.zoom.map((p, i) => { const w = W * p.pct / 100, r = `<rect x="${x}" y="120" width="${w}" height="54" fill="${cols[i]}"/>` + ""; x += w; return r; }).join("");
-  el.innerHTML = `<svg viewBox="0 0 400 180" role="img" aria-label="${esc(f.title)}">
+  el.innerHTML = `<svg viewBox="0 0 400 206" role="img" aria-label="${esc(f.title)}">
     <rect x="0" y="10" width="${ww}" height="56" fill="#7FB2D9"/><rect x="${ww}" y="10" width="${W - ww}" height="56" fill="#B86A1E"/>
     <text x="${ww / 2}" y="45" font-size="17" text-anchor="middle" font-weight="800" fill="#10283A">${esc(water.name)} ~${water.pct}%</text>
     <text x="${ww + (W - ww) / 2}" y="45" font-size="16" text-anchor="middle" font-weight="800" fill="#fff">~${rest.pct}%</text>
-    <path d="M${ww} 68 L0 114 M400 68 L400 116" stroke="var(--muted)" stroke-dasharray="4 4"/>
-    <text x="200" y="100" font-size="16" text-anchor="middle" fill="var(--muted)" stroke="var(--surface)" stroke-width="8" stroke-linejoin="round" paint-order="stroke">${esc(f.zoomLabel)}</text>
+    <path d="M${ww} 66 L400 66 L400 120 L0 120 Z" fill="#B86A1E" fill-opacity=".16"/>
+    <path d="M${ww} 66 L1.5 120 M398.5 66 L398.5 120" stroke="#B86A1E" stroke-width="3" fill="none"/>
+    <text x="200" y="198" font-size="16" font-weight="600" text-anchor="middle" fill="var(--ink)">${esc(f.zoomLabel)}</text>
     ${zoom}</svg>`;
   $("#mixLegend").innerHTML = f.zoom.map((p, i) => `<span><i style="background:${cols[i]}"></i>${esc(p.name)} ${num(p.pct)}%</span>`).join("");
 }
