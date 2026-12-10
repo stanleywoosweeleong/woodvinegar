@@ -362,11 +362,11 @@ function render() {
   $$("[data-t]").forEach(e => { const v = get(e.dataset.t); if (v != null) e.textContent = v; });
   const wb = $(".wb-more"); if (wb && wb.nextSibling && wb.nextSibling.nodeType === 3) wb.nextSibling.textContent = L.startsWith("zh") ? "" : " ";
   $("#tabs").innerHTML = SECTIONS.map(s => `<li><button type="button" data-sec="${s}">${esc(P.ui.tabs[s])}</button></li>`).join("");
-  $("#menuList").innerHTML = SECTIONS.map((s, i) => `<li><button type="button" data-sec="${s}"><span class="n">${i + 1}</span>${esc(P.ui.tabs[s])}</button></li>`).join("");
+  $("#menuList").innerHTML = SECTIONS.map(s => (s === REF[0] ? `<li role="separator"><hr></li>` : "") + `<li><button type="button" data-sec="${s}"><span class="n">${NUMBERED.includes(s) ? NUMBERED.indexOf(s) + 1 : ""}</span>${esc(P.ui.tabs[s])}</button></li>`).join("");
   $("#main").innerHTML = SECTIONS.map(s => `<section class="sec" id="sec-${s}" data-s="${s}" hidden>${R[s](P[s])}</section>`).join("")
     + `<p class="foot">${fmt(P.ui.footer)}</p>`;
   wire();
-  show(cur, false);
+  show(cur);
 }
 function wire() {
   $("#kilnT").oninput = drawKiln; $("#jarM").oninput = drawJar; $("#doseR").oninput = drawDose;
@@ -382,38 +382,85 @@ function wire() {
   $("#cTank").onchange = calc;
   setUse(2);
   $$("[data-calc]").forEach(b => b.onclick = () => {
-    const it = P.uses.items[+b.dataset.calc]; show("calc"); setUse(it.calc);
+    const it = P.uses.items[+b.dataset.calc]; go("calc"); setUse(it.calc);
   });
-  $$("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+  $$("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   QZ = { i: 0, score: 0 }; drawQuiz();
 }
-function show(s, scroll = true) {
+/* Sections 1–8 are numbered; the glossary and sources are reference pages after a divider (as in Soil Recovery). */
+const REF = ["glossary", "sources"], NUMBERED = SECTIONS.filter(x => !REF.includes(x));
+const secLabel = s => (NUMBERED.includes(s) ? NUMBERED.indexOf(s) + 1 + ". " : "") + P.ui.tabs[s];
+function show(s) {
   if (!SECTIONS.includes(s)) s = "home";
   cur = s; try { localStorage.setItem(LS.sec, s); } catch (e) { }
   $$(".sec").forEach(x => x.hidden = x.dataset.s !== s);
   $$("#tabs button, #menuList button").forEach(b => b.dataset.sec === s ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const i = SECTIONS.indexOf(s);
-  $("#curBtn").textContent = `${i + 1}/${SECTIONS.length} · ${P.ui.tabs[s]}`;
-  $("#prog").style.width = ((i + 1) / SECTIONS.length * 100) + "%";
+  $("#curBtn").textContent = secLabel(s);
+  $("#curBtn").setAttribute("aria-label", P.ui.sections + ": " + secLabel(s));
+  $("#prog").style.width = (i / (SECTIONS.length - 1) * 100) + "%";
   $("#prevBtn").disabled = i === 0; $("#nextBtn").disabled = i === SECTIONS.length - 1;
-  const tb = $(`#tabs button[data-sec="${s}"]`); if (tb) tb.scrollIntoView({ block: "nearest", inline: "center" });
-  if (location.hash !== "#" + s) history.replaceState(null, "", "#" + s);
-  if (scroll) window.scrollTo({ top: 0 });
+  const tb = $(`#tabs button[data-sec="${s}"]`), strip = $(".tabs");
+  if (tb && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tb.offsetLeft - 16, behavior: "smooth" });
 }
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-sec]"); if (b) { closeDlg(); show(b.dataset.sec); return; }
-  const a = e.target.closest("a[data-src]");
-  if (a) { e.preventDefault(); show("sources"); const li = $("#src-" + a.dataset.src); if (li) { li.scrollIntoView({ block: "center" }); history.replaceState(null, "", "#src-" + a.dataset.src); } }
+
+/* History: every move between sections is a real step in the browser history, so the phone's Back button
+   goes back one section (as in Soil Recovery) and returns to the same place on the page. Each entry
+   remembers its section and scroll position; an open dialog is an entry too, so Back closes it first. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+const here = () => ({ sec: cur, y: Math.round(scrollY) });
+function go(s, opt = {}) {
+  if (!SECTIONS.includes(s)) s = "home";
+  if (s === cur && !opt.src && !opt.replace) { scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const st = { sec: s, y: 0, src: opt.src || null }, url = "#" + (opt.src ? "src-" + opt.src : s);
+  if (opt.replace) history.replaceState(st, "", url);
+  else { history.replaceState(Object.assign({}, history.state, here(), { dlg: null }), ""); history.pushState(st, "", url); }
+  show(s);
+  if (opt.src) toSource(opt.src); else scrollTo(0, 0);
+}
+function toSource(n) { const li = $("#src-" + n); if (li) li.scrollIntoView({ block: "center" }); }
+addEventListener("popstate", e => {
+  let st = e.state;
+  if (!st) { const h = location.hash.slice(1); st = h.startsWith("src-") ? { sec: "sources", src: h.slice(4) } : { sec: SECTIONS.includes(h) ? h : "home", y: 0 }; history.replaceState(st, ""); }
+  if (openDlg && !st.dlg) {                       // Back with a dialog open: just close it
+    if (mustPickLang()) { history.pushState(Object.assign({}, st, { dlg: "langDlg" }), ""); return; }
+    hideDlg(); if (st.sec === cur) return;
+  }
+  if (st.dlg) return;                             // Forward into a closed dialog's entry: ignore
+  show(st.sec);
+  if (st.src && !st.y) toSource(st.src); else scrollTo(0, st.y || 0);
 });
-$("#prevBtn").onclick = () => show(SECTIONS[Math.max(SECTIONS.indexOf(cur) - 1, 0)]);
-$("#nextBtn").onclick = () => show(SECTIONS[Math.min(SECTIONS.indexOf(cur) + 1, SECTIONS.length - 1)]);
-$("#brand").onclick = e => { e.preventDefault(); show("home"); };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-sec]");
+  if (b) {
+    const inDlg = !!openDlg && !!(history.state && history.state.dlg);
+    if (openDlg) hideDlg();
+    go(b.dataset.sec, { replace: inDlg }); return;
+  }
+  const a = e.target.closest("a[data-src]");
+  if (a) { e.preventDefault(); go("sources", { src: a.dataset.src }); }
+});
+/* one step per tap: a quick second tap within half a second is ignored, so no section is skipped */
+let tapAt = 0; const tapOk = () => { const t = Date.now(); if (t - tapAt < 500) return false; tapAt = t; return true; };
+$("#prevBtn").onclick = () => { const i = SECTIONS.indexOf(cur); if (i > 0 && tapOk()) go(SECTIONS[i - 1]); };
+$("#nextBtn").onclick = () => { const i = SECTIONS.indexOf(cur); if (i < SECTIONS.length - 1 && tapOk()) go(SECTIONS[i + 1]); };
+$("#brand").onclick = e => { e.preventDefault(); go("home"); };
 
 /* ---------- dialogs ---------- */
 let openDlg = null, back = null;
 const pageParts = () => [$(".top"), $(".tabs"), $("main"), $(".bnav")];
-function openD(d, focus) { closeDlg(); back = document.activeElement; openDlg = d; pageParts().forEach(e => e.inert = true); d.hidden = false; setTimeout(() => (focus || $(".sheet-x", d)).focus(), 30); }
-function closeDlg() { if (!openDlg) return; if (openDlg.id === "langDlg" && !localStorage.getItem(LS.lang)) return; openDlg.hidden = true; openDlg = null; pageParts().forEach(e => e.inert = false); if (back && back.focus) back.focus(); }
+const mustPickLang = () => { try { return !!openDlg && openDlg.id === "langDlg" && !localStorage.getItem(LS.lang); } catch (e) { return false; } };
+function openD(d, focus) {
+  if (openDlg) hideDlg();
+  else { history.replaceState(Object.assign({}, history.state, here()), ""); history.pushState(Object.assign({}, here(), { dlg: d.id }), ""); }
+  history.replaceState(Object.assign({}, history.state, { dlg: d.id }), "");
+  back = document.activeElement; openDlg = d; pageParts().forEach(e => e.inert = true); d.hidden = false;
+  $(".sheet-x", d).hidden = mustPickLang(); // the first-launch language choice cannot be skipped
+  setTimeout(() => (focus || $(".sheet-x", d)).focus(), 30);
+}
+function hideDlg() { if (!openDlg) return; openDlg.hidden = true; openDlg = null; pageParts().forEach(e => e.inert = false); if (back && back.focus) back.focus({ preventScroll: true }); }
+/* closing by ×, backdrop or Escape steps back over the dialog's history entry */
+function closeDlg() { if (!openDlg || mustPickLang()) return; if (history.state && history.state.dlg) history.back(); else hideDlg(); }
 $$(".sheet").forEach(d => d.addEventListener("click", e => { if (e.target === d) closeDlg(); }));
 $$(".sheet-x").forEach(b => b.onclick = closeDlg);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDlg(); });
@@ -470,8 +517,9 @@ else {
   setLang(nav.startsWith("zh") ? (/(tw|hk|mo|hant)/.test(nav) ? "zh-Hant" : "zh-Hans") : nav.startsWith("ms") ? "ms" : "en", false);
   openD($("#langDlg"), $(`#langPick [data-pick="${L}"]`));
 }
-if (fromHash.startsWith("src-")) setTimeout(() => { const li = $("#" + fromHash); if (li) li.scrollIntoView({ block: "center" }); }, 50);
-window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (SECTIONS.includes(h) && h !== cur) show(h); });
+history.replaceState(Object.assign({}, history.state, { sec: cur, y: 0 }, fromHash.startsWith("src-") ? { src: fromHash.slice(4) } : {}),
+  "", "#" + (fromHash.startsWith("src-") ? fromHash : cur));
+if (fromHash.startsWith("src-")) setTimeout(() => toSource(fromHash.slice(4)), 50);
 
 /* ---------- offline + updates (self-updating service worker, see sw.js) ---------- */
 if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {

@@ -20,6 +20,12 @@ Languages: **English, 简体中文, 繁體中文 and Bahasa Melayu**. Pick one o
 
 Rates in the app come from published trials, not from product labels. Where the evidence is thin or mixed (pests, livestock, rice), the app says so.
 
+## Moving around
+
+Tabs at the top and a bar at the bottom (as in Soil Recovery): the bar shows the section you are in (tap it for the list of all sections), with previous and next buttons and a thin progress line. The eight teaching sections are numbered; the glossary and sources come last, after a divider. A quick double tap moves only one section.
+
+The phone's **Back** button works like it does in Soil Recovery: every move to a section is a step in the browser history, so Back returns to the previous section. It also returns to the same place on the page you left, closes an open dialog (share, language, section list) before anything else, and takes you from a source back to the sentence that cited it.
+
 ## Install and offline use
 
 The app is a Progressive Web App. Open it once while online and it saves itself on the device; after that it opens with no connection.
@@ -56,6 +62,7 @@ tests/                Browser tests
 2. Run `python3 build.py` (needs `pip install opencc-python-reimplemented segno`). It fails if a translation does not match the English structure, if a citation or placeholder was lost, or if a citation number has no source.
 3. Run the tests (need Node and Playwright with Chromium):
    - `node tests/app-test.js index.html`: every section in all four languages, light and dark: no errors, no sideways scrolling, citations resolve, sliders, calculator, quiz and share box work.
+   - `node tests/back-test.js index.html`: the Back button (one section at a time, same place on the page, dialogs close first, citations), the section list and the double-tap guard.
    - `node tests/offline-test.js`: the app reloads with the network off.
    - `node tests/share-box-test.js index.html --open '#shareBtn' --langs en,zh-Hans,ms --set-lang "document.querySelector('#langPick [data-pick=\"'+L+'\"]')?.click()"`: the Woo Brothers share-box standard.
 4. Commit and push.
