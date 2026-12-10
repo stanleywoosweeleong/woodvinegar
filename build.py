@@ -16,6 +16,19 @@ root = Path(__file__).parent
 APP_URL = "https://stanleywoosweeleong.github.io/woodvinegar/"
 
 
+UNIT = r"(?:ml|mL|L|kg|g|t|mg|µg|μg|ppm|cm|m²|m|%|°C)"
+def pairs(t):
+    """Number–unit pairs and ratios in a string, e.g. ['20 ml', '100 L', '1:400']."""
+    t = re.sub(r"\{[^}]*\}", "", t).replace(",", "")
+    for word, sym in (("毫升", "ml"), ("公斤", "kg"), ("千克", "kg"), ("吨", "t"), ("克", "g"), ("升", "L"), ("厘米", "cm"),
+                      ("平方米", "m²"), ("tan", "t"), ("liter", "L"), ("gram", "g")):
+        t = re.sub(r"(\d)\s*" + word + r"(?![A-Za-z])", r"\1 " + sym, t)
+    out = re.findall(r"\d+(?:\.\d+)?\s*:\s*\d+(?:\.\d+)?", t)
+    out = [re.sub(r"\s", "", x) for x in out]
+    out += [f"{n} {u.replace('mL', 'ml').replace('μg', 'µg')}" for n, u in re.findall(r"(\d+(?:\.\d+)?)\s*(" + UNIT + r")(?![A-Za-z])", t)]
+    return sorted(out)
+
+
 def shape(a, b, where):
     """Fail the build if a translation does not have the same structure as English."""
     if type(a) is not type(b) and not (isinstance(a, (int, float)) and isinstance(b, (int, float))):
@@ -39,6 +52,10 @@ def shape(a, b, where):
         nums = lambda t: sorted(x.replace(",", "") for x in re.findall(r"\d+(?:[.,]\d+)*", re.sub(r"\{[^}]*\}", "", t)))
         if nums(a) != nums(b):
             sys.exit(f"{where}: numbers differ\n  en: {a}\n  tr: {b}")
+        # each number must keep its unit, and each ratio its two sides: "20 ml in 100 L" turned into
+        # "100 ml in 20 L" has the same numbers but a dose 25 times too strong, and must fail
+        if pairs(a) != pairs(b):
+            sys.exit(f"{where}: a dose, unit or ratio differs\n  en: {sorted(pairs(a))}\n  tr: {sorted(pairs(b))}\n  en: {a}\n  tr: {b}")
     elif a != b and isinstance(a, (int, float)):
         sys.exit(f"{where}: number differs ({a} vs {b})")
 
@@ -51,14 +68,12 @@ en = load("en")
 packs = {"en": en}
 for code, file in (("zh-Hans", "zh"), ("ms", "ms")):
     f = root / "src" / "i18n" / f"{file}.json"
-    if f.exists():
-        packs[code] = load(file)
-        shape(en, packs[code], code)
-    else:
-        print(f"warning: {f.name} missing, using English")
-        packs[code] = en
+    if not f.exists():  # never ship English under another language's name
+        sys.exit(f"{f.name} is missing")
+    packs[code] = load(file)
+    shape(en, packs[code], code)
 
-if packs["zh-Hans"] is not en:
+if True:
     import opencc
     cc = opencc.OpenCC("s2t")
     conv = lambda v: cc.convert(v) if isinstance(v, str) else [conv(x) for x in v] if isinstance(v, list) else {k: conv(x) for k, x in v.items()} if isinstance(v, dict) else v
@@ -69,6 +84,12 @@ else:
 
 sources = json.loads((root / "src" / "sources.json").read_text(encoding="utf-8"))
 n = len(sources)
+# every reference link must be a plain https address (they become links in the app)
+for i, src in enumerate(sources, 1):
+    for v in (src.values() if isinstance(src, dict) else [src]):
+        for u in re.findall(r"(?:https?:|javascript:|data:)[^\s\"<>]*", str(v), re.I):
+            if not re.fullmatch(r"https://[A-Za-z0-9.-]+(?:/[^\s\"<>']*)?", u):
+                sys.exit(f"source {i}: link is not a plain https address: {u}")
 for code, p in packs.items():
     for m in re.finditer(r"\{([\d,\s]+)\}", json.dumps(p, ensure_ascii=False)):
         for x in m.group(1).split(","):

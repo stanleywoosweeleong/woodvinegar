@@ -884,7 +884,10 @@
       "jug": "**Measure, don't guess.** {v} is too much for a spoon: use a measuring jug marked in ml or litres.",
       "tbsp1": "**Measure, don't guess.** {v} is about 1 tablespoon (1 tablespoon = 15 ml)."
     },
-    "warn": "Stronger is not better: above about 6% (1:16) crops are harmed, and above 10% it kills plants. {13}"
+    "warn": "Stronger is not better: above about 6% (1:16) crops are harmed, and above 10% it kills plants. {13}",
+    "needRatio": "Enter how many parts of water go with 1 part wood vinegar (1 or more).",
+    "needLitres": "Enter how many litres of water are in the tank.",
+    "strong": "**Very strong.** Above about 6% (stronger than 1:16) it harms crops: use this only for weed control. {13}"
   },
   "safety": {
     "title": "Safety",

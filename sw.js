@@ -50,10 +50,23 @@ function refresh(url){
   }).catch(function(){ return false; });
 }
 
+/* One refresh at a time: several open windows can all send "check" at once.
+   They share the refresh already running instead of each downloading the shell. */
+var running = null;
 function refreshShell(){
-  return Promise.all(SHELL.map(refresh)).then(function(changed){
+  if (running) return running;
+  running = Promise.all(SHELL.map(refresh)).then(function(changed){
     return changed[SHELL.indexOf(INDEX)];
   });
+  var done = function(){ running = null; };
+  running.then(done, done);
+  return running;
+}
+
+/* Look only in THIS app's cache. Cache Storage is shared by every app on the
+   same github.io origin, so a global lookup could answer from another app. */
+function fromCache(req){
+  return caches.open(CACHE).then(function(c){ return c.match(req); });
 }
 
 /* A new worker can find a changed index.html while installing (when sw.js itself
@@ -78,6 +91,11 @@ function tellWindows(){
 self.addEventListener("install", function(e){
   e.waitUntil(refreshShell().then(function(changed){
     return changed ? markPending() : null;
+  }).then(function(){
+    // The app must be in the cache before this worker may take over: if index.html
+    // could not be fetched (first visit cut off), fail the install so the browser
+    // tries again on the next visit. An update that fails keeps the copy already cached.
+    return fromCache(INDEX).then(function(hit){ if (!hit) throw new Error("app not cached"); });
   }).then(function(){ return self.skipWaiting(); }));
 });
 
@@ -108,9 +126,18 @@ self.addEventListener("fetch", function(e){
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
 
+  // Only the app's own address (the folder or index.html; the part after # never
+  // reaches here) is answered with the cached app. Any other page in the folder
+  // goes to the network, with the cache as an offline fallback.
+  var scope = new URL("./", self.location.href).pathname;
+  var isApp = url.pathname === scope || url.pathname === scope + "index.html";
+  if (req.mode === "navigate" && !isApp){
+    e.respondWith(fetch(req).catch(function(){ return fromCache(req).then(function(hit){ return hit || Response.error(); }); }));
+    return;
+  }
   if (req.mode === "navigate"){
     e.respondWith(
-      caches.match(INDEX).then(function(hit){
+      fromCache(INDEX).then(function(hit){
         if (hit) return hit;
         return fetch(req).then(function(res){
           if (res.ok){
@@ -125,7 +152,7 @@ self.addEventListener("fetch", function(e){
   }
 
   e.respondWith(
-    caches.match(req).then(function(hit){
+    fromCache(req).then(function(hit){
       if (hit) return hit;
       return fetch(req).then(function(res){
         if (res && res.status === 200 && res.type === "basic"){

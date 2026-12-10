@@ -60,7 +60,7 @@ docs/research/        Research notes behind the content (calcium.md, bamboo.md)
 ## Making a change
 
 1. Edit `src/template.html`, `src/app.js`, a language pack or `src/sources.json`.
-2. Run `python3 build.py` (needs `pip install opencc-python-reimplemented segno`). It fails if a translation does not match the English structure, if a citation or placeholder was lost, or if a citation number has no source.
+2. Run `python3 build.py` (needs `pip install -r requirements.txt`, which pins the versions). It fails if a translation file is missing or does not match the English structure, if a citation or placeholder was lost, if a number, a dose with its unit or a ratio differs from English, if a citation number has no source, or if a source link is not a plain https address.
 3. Run the tests (need Node and Playwright with Chromium):
    - `node tests/app-test.js index.html`: every section in all four languages, light and dark: no errors, no sideways scrolling, citations resolve, sliders, calculator, quiz and share box work.
    - `node tests/back-test.js index.html`: the Back button (one section at a time, same place on the page, dialogs close first, citations), the section list and the double-tap guard.

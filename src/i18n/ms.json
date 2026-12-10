@@ -884,7 +884,10 @@
       "jug": "**Sukat, jangan agak.** {v} terlalu banyak untuk disukat dengan sudu: guna jag penyukat bertanda ml atau liter.",
       "tbsp1": "**Sukat, jangan agak.** {v} lebih kurang 1 sudu besar (1 sudu besar = 15 ml)."
     },
-    "warn": "Lebih pekat bukan lebih baik: melebihi kira-kira 6% (1:16) tanaman rosak, dan melebihi 10% ia membunuh tumbuhan. {13}"
+    "warn": "Lebih pekat bukan lebih baik: melebihi kira-kira 6% (1:16) tanaman rosak, dan melebihi 10% ia membunuh tumbuhan. {13}",
+    "needRatio": "Masukkan berapa bahagian air bagi 1 bahagian cuka kayu (1 atau lebih).",
+    "needLitres": "Masukkan berapa liter air dalam tangki.",
+    "strong": "**Sangat pekat.** Melebihi kira-kira 6% (lebih pekat daripada 1:16) ia merosakkan tanaman: gunakan hanya untuk kawalan rumpai. {13}"
   },
   "safety": {
     "title": "Keselamatan",

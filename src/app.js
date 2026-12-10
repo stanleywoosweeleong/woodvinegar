@@ -161,6 +161,7 @@ R.calc = c => `
       <div id="tankSvg"></div>
       <div><div class="muted">${esc(c.addLabel)}</div><div class="big" id="cOut"></div><div id="cOut2"></div><div class="muted" id="cOut3"></div></div>
     </div>
+    <p class="status bad" id="cWarn" hidden></p>
   </div>
   <div class="note" id="cTip"></div>
   <div class="note warn">${fmt(c.warn)}</div>`;
@@ -534,8 +535,19 @@ function calc() {
   const c = P.calc, u = c.uses[+$("#cUse").value];
   const ti = +$("#cTank").value, custom = TANK_L[ti] === 0;
   $("#cLitresWrap").hidden = !custom;
-  const litres = custom ? Math.max(+$("#cLitres").value || 0, 0) : TANK_L[ti];
-  const ratio = Math.max(+$("#cRatio").value || 0, 1);
+  // An empty, zero, negative or impossible entry gives no amount at all (never a guess such as 1:1)
+  const rIn = $("#cRatio").value.trim(), lIn = $("#cLitres").value.trim();
+  const ratio = Number(rIn), okR = rIn !== "" && Number.isFinite(ratio) && ratio >= 1 && ratio <= 100000;
+  const litres = custom ? Number(lIn) : TANK_L[ti], okL = !custom || (lIn !== "" && Number.isFinite(litres) && litres > 0 && litres <= 100000);
+  $("#cWarn").hidden = !(okR && okL && ratio < 16); // stronger than about 6% harms crops {13}
+  $("#cWarn").innerHTML = fmt(c.strong);
+  if (!okR || !okL) {
+    $("#cOut").textContent = "—";
+    $("#cOut2").innerHTML = esc(!okR ? c.needRatio : c.needLitres);
+    $("#cOut3").innerHTML = ""; $("#cTip").hidden = true; $("#cTip").innerHTML = "";
+    $("#tankSvg").innerHTML = "";
+    return;
+  }
   const ml = litres * 1000 / ratio;
   $("#cOut").textContent = ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit;
   $("#cOut2").innerHTML = fmt(fill(c.resultLine, { v: ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit, w: num(litres) + " " + c.lUnit, r: ratio }));
@@ -559,26 +571,31 @@ function setUse(i) {
 }
 
 /* Quiz */
-let QZ = { i: 0, score: 0, done: false };
+let QZ = { i: 0, score: 0, picked: null }; // picked: the answer given to the current question, kept across a language change
 function drawQuiz() {
   const box = $("#quizBox"); if (!box) return;
   const q = P.quiz, items = q.items;
   if (QZ.i >= items.length) {
     box.innerHTML = `<h3>${fmt(fill(q.score, { s: QZ.score, n: items.length }))}</h3><p>${"⭐".repeat(QZ.score)}</p><button type="button" class="btn" id="qAgain">${esc(q.again)}</button>`;
-    $("#qAgain").onclick = () => { QZ = { i: 0, score: 0 }; drawQuiz(); }; return;
+    $("#qAgain").onclick = () => { QZ = { i: 0, score: 0, picked: null }; drawQuiz(); }; return;
   }
   const it = items[QZ.i];
   box.innerHTML = `<p class="muted">${esc(fill(q.progress, { i: QZ.i + 1, n: items.length }))}</p><h3>${fmt(it.q)}</h3>
     ${it.opts.map((o, j) => `<button type="button" class="qopt" data-j="${j}">${fmt(o)}</button>`).join("")}
     <div id="qWhy" aria-live="polite"></div>`;
-  $$(".qopt", box).forEach(b => b.onclick = () => {
-    if (box.dataset.answered === "1") return; box.dataset.answered = "1";
-    const j = +b.dataset.j, right = j === it.a; if (right) QZ.score++;
-    $$(".qopt", box)[it.a].classList.add("right"); if (!right) b.classList.add("wrong");
+  const show = (j, focus) => {
+    const right = j === it.a, opts = $$(".qopt", box);
+    opts[it.a].classList.add("right"); if (!right) opts[j].classList.add("wrong");
     $("#qWhy").innerHTML = `<p class="status ${right ? "ok" : "bad"}">${esc(right ? q.right : q.wrong)}</p><p>${fmt(it.why)}</p><button type="button" class="btn" id="qNext">${esc(q.next)}</button>`;
-    $("#qNext").onclick = () => { QZ.i++; box.dataset.answered = ""; drawQuiz(); };
-    $("#qNext").focus();
+    $("#qNext").onclick = () => { QZ.i++; QZ.picked = null; drawQuiz(); };
+    if (focus) $("#qNext").focus();
+  };
+  $$(".qopt", box).forEach(b => b.onclick = () => {
+    if (QZ.picked !== null) return; // one answer per question, also after a language change
+    QZ.picked = +b.dataset.j; if (QZ.picked === it.a) QZ.score++;
+    show(QZ.picked, true);
   });
+  if (QZ.picked !== null) show(QZ.picked, false);
 }
 
 /* ---------- page, navigation ---------- */
@@ -669,7 +686,9 @@ function go(s, opt = {}) {
   show(s);
   if (opt.src) toSource(opt.src); else scrollTo(0, y);
 }
-function toSource(n) { const li = $("#src-" + n); if (li) li.scrollIntoView({ block: "center" }); }
+function toSource(n) { // n comes from the address bar: accept a source number only
+  const li = /^\d{1,3}$/.test(String(n)) && document.getElementById("src-" + n); if (li) li.scrollIntoView({ block: "center" });
+}
 addEventListener("popstate", e => {
   let st = e.state;
   if (!st) { const h = location.hash.slice(1); st = h.startsWith("src-") ? { sec: "sources", src: h.slice(4) } : { sec: SECTIONS.includes(h) ? h : "home", y: 0 }; history.replaceState(st, ""); }
@@ -701,7 +720,8 @@ $("#brand").onclick = e => { e.preventDefault(); go("home", { top: true }); };
 /* ---------- dialogs ---------- */
 let openDlg = null, back = null;
 const pageParts = () => [$(".top"), $(".tabs"), $("main"), $(".bnav")];
-const mustPickLang = () => { try { return !!openDlg && openDlg.id === "langDlg" && !localStorage.getItem(LS.lang); } catch (e) { return false; } };
+let langPicked = false; // a choice made this visit counts even if the phone refuses to save it
+const mustPickLang = () => { if (!openDlg || openDlg.id !== "langDlg" || langPicked) return false; try { return !localStorage.getItem(LS.lang); } catch (e) { return false; } };
 function openD(d, focus) {
   if (openDlg) hideDlg();
   else { history.replaceState(Object.assign({}, history.state, here()), ""); history.pushState(Object.assign({}, here(), { dlg: d.id }), ""); }
@@ -740,7 +760,7 @@ $("#shareMore").onclick = () => navigator.share({ title: document.title, text: P
 /* language */
 function setLang(l, save) {
   L = LANGS.includes(l) ? l : "en"; P = PACKS[L];
-  if (save) try { localStorage.setItem(LS.lang, L); } catch (e) { }
+  if (save) { langPicked = true; try { localStorage.setItem(LS.lang, L); } catch (e) { } }
   $$("#langPick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === L));
   render();
 }
@@ -748,14 +768,15 @@ $("#langBtn").onclick = () => openD($("#langDlg"), $(`#langPick [data-pick="${L}
 $$("#langPick button").forEach(b => b.onclick = () => { setLang(b.dataset.pick, true); closeDlg(); });
 
 /* theme: follows the phone until the reader picks one */
+let themePick = null; // kept here too, so the button works even when the phone refuses to save
 function applyTheme() {
-  let t = null; try { t = localStorage.getItem(LS.theme); } catch (e) { }
+  let t = themePick; try { t = localStorage.getItem(LS.theme) || t; } catch (e) { }
   if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   document.documentElement.dataset.theme = t;
 }
 $("#themeBtn").onclick = () => {
   const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  try { localStorage.setItem(LS.theme, t); } catch (e) { } applyTheme();
+  themePick = t; try { localStorage.setItem(LS.theme, t); } catch (e) { } applyTheme();
 };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
 
@@ -780,7 +801,7 @@ if ("serviceWorker" in navigator && window.isSecureContext && location.protocol 
     const ask = () => (reg.active || navigator.serviceWorker.controller) && (reg.active || navigator.serviceWorker.controller).postMessage("check");
     navigator.serviceWorker.ready.then(ask);
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") ask(); });
-  }).catch(() => { });
+  }).catch(e => console.warn("Offline use is not available:", e)); // the app still works online
   navigator.serviceWorker.addEventListener("message", e => { if (e.data === "updated") $("#toast").hidden = false; });
   $("#toastGo").onclick = () => location.reload();
   $("#toastX").onclick = () => { $("#toast").hidden = true; };
