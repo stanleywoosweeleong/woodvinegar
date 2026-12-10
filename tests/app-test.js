@@ -28,6 +28,8 @@ const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } };
       }
       const bad = await p.evaluate(() => [...document.querySelectorAll('a[data-src]')].filter(a => !document.getElementById('src-' + a.dataset.src)).length);
       ok(bad === 0, `${lang}: ${bad} citations without a source`);
+      const ha = await p.evaluate(() => (document.querySelector('main').innerText.match(/[^\n]{0,20}(t\/ha|kg\/ha|hectare|公頃|公顷|hektar)/g) || []));
+      ok(ha.length === 0, `${lang}: per-hectare units left (use acres): ${ha}`);
       const noDose = await p.$$eval('#useList .rate', a => a.filter(x => !/\d/.test(x.textContent)).map(x => x.textContent));
       ok(noDose.length === 0, `${lang}: use cards without a dose: ${noDose}`);
       const raw = await p.evaluate(() => document.querySelector('main').innerText.match(/\*\*|\{[a-z]+\}|\{\d/g));

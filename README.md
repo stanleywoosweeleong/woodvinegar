@@ -18,7 +18,7 @@ Languages: **English, 简体中文, 繁體中文 and Bahasa Melayu**. Pick one o
 | Quiz | Eight questions with explanations |
 | Glossary, Sources | 20 terms; 33 references, with DOIs checked against Crossref |
 
-Rates in the app come from published trials, not from product labels. Where the evidence is thin or mixed (pests, livestock, rice), the app says so.
+Rates in the app come from published trials, not from product labels. Field rates and yields are given per **acre** (converted from the papers' per-hectare and per-rai figures: 1 acre = 0.405 ha, 1 rai = 0.395 acre). Where the evidence is thin or mixed (pests, livestock, rice), the app says so.
 
 ## Moving around
 

@@ -552,8 +552,8 @@
         "calc": 6,
         "t": "Rice",
         "rate": "1:300 (with manure) in a Thai trial",
-        "how": "In the Thai trial, diluted wood vinegar was used together with chicken manure at 300 kg per rai (about 1.9 t/ha).",
-        "why": "That combination gave 821 kg/rai (5.1 t/ha) against 415 kg/rai (2.6 t/ha) for the control. The manure was part of the treatment, so the effect of the vinegar alone is unclear. In Japan, a charcoal-and-vinegar product raised grain yield by 17% in one year and made no difference the next. {18,19}",
+        "how": "In the Thai trial, diluted wood vinegar was used together with chicken manure at 300 kg per rai (about 760 kg per acre).",
+        "why": "That combination gave 821 kg/rai (about 2,080 kg per acre) against 415 kg/rai (about 1,050 kg per acre) for the control. The manure was part of the treatment, so the effect of the vinegar alone is unclear. In Japan, a charcoal-and-vinegar product raised grain yield by 17% in one year and made no difference the next. {18,19}",
         "caution": "Seed priming of dryland rice helped only when there was water at flowering. Results depend on the season. {20}"
       },
       {
@@ -611,7 +611,7 @@
         "icon": "🧂",
         "calc": 0,
         "t": "Salty soil, with biochar compost",
-        "rate": "150 L per hectare: 15 ml per m², or 1.5 L per 100 m², with biochar-manure compost 12 t/ha",
+        "rate": "About 60 L per acre: 15 ml per m², or 1.5 L per 100 m², with biochar-manure compost about 4.9 t per acre",
         "how": "In the trial both went onto the soil one week before sowing. The wood vinegar was diluted, but the dilution is not given, so mix it into enough water to wet the soil evenly. {21,22}",
         "why": "Soil salinity fell, and maize grew better and yielded more, more so in the second year. A wheat trial on salt-affected land gave a similar picture. {21,22}",
         "caution": ""
@@ -663,7 +663,7 @@
       [
         "Rice KDML 105, Thailand",
         "1:300 plus chicken manure",
-        "5.1 t/ha against 2.6 t/ha",
+        "About 2,080 kg against 1,050 kg per acre",
         "{19}"
       ],
       [

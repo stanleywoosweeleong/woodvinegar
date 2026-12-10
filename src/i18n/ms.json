@@ -552,8 +552,8 @@
         "calc": 6,
         "t": "Padi",
         "rate": "1:300 (dengan baja kandang) dalam ujian di Thailand",
-        "how": "Dalam ujian di Thailand, cuka kayu yang dicairkan digunakan bersama tahi ayam pada 300 kg setiap rai (kira-kira 1.9 t/ha).",
-        "why": "Gabungan itu memberi 821 kg/rai (5.1 t/ha) berbanding 415 kg/rai (2.6 t/ha) bagi kawalan. Baja kandang ialah sebahagian daripada rawatan, jadi kesan cuka sahaja tidak jelas. Di Jepun, produk arang-dan-cuka meningkatkan hasil bijirin sebanyak 17% pada satu tahun dan tiada beza pada tahun berikutnya. {18,19}",
+        "how": "Dalam ujian di Thailand, cuka kayu yang dicairkan digunakan bersama tahi ayam pada 300 kg setiap rai (kira-kira 760 kg seekar).",
+        "why": "Gabungan itu memberi 821 kg/rai (kira-kira 2,080 kg seekar) berbanding 415 kg/rai (kira-kira 1,050 kg seekar) bagi kawalan. Baja kandang ialah sebahagian daripada rawatan, jadi kesan cuka sahaja tidak jelas. Di Jepun, produk arang-dan-cuka meningkatkan hasil bijirin sebanyak 17% pada satu tahun dan tiada beza pada tahun berikutnya. {18,19}",
         "caution": "Penyediaan benih (seed priming) padi huma hanya membantu apabila ada air semasa berbunga. Keputusan bergantung pada musim. {20}"
       },
       {
@@ -611,7 +611,7 @@
         "icon": "🧂",
         "calc": 0,
         "t": "Tanah masin, dengan kompos biochar",
-        "rate": "150 L sehektar: 15 ml setiap m², atau 1.5 L setiap 100 m², dengan kompos biochar-baja kandang 12 t/ha",
+        "rate": "Kira-kira 60 L seekar: 15 ml setiap m², atau 1.5 L setiap 100 m², dengan kompos biochar-baja kandang kira-kira 4.9 tan seekar",
         "how": "Dalam ujian, kedua-duanya diletakkan ke tanah seminggu sebelum menanam. Cuka kayu itu dicairkan, tetapi nisbahnya tidak dinyatakan, jadi campurkan ke dalam air secukupnya untuk membasahkan tanah dengan sekata. {21,22}",
         "why": "Kemasinan tanah menurun, dan jagung tumbuh lebih baik dan memberi hasil lebih tinggi, lebih-lebih lagi pada tahun kedua. Ujian gandum di tanah terjejas garam memberi gambaran yang serupa. {21,22}",
         "caution": ""
@@ -663,7 +663,7 @@
       [
         "Padi KDML 105, Thailand",
         "1:300 serta tahi ayam",
-        "5.1 t/ha berbanding 2.6 t/ha",
+        "Kira-kira 2,080 kg berbanding 1,050 kg seekar",
         "{19}"
       ],
       [
