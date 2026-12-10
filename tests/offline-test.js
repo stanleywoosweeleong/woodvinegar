@@ -7,12 +7,14 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
+let hits = 0; // the worker's update checks of index.html
 const serve = (breakIndexForWorker) => http.createServer((q, r) => {
   const u = decodeURIComponent(q.url.split('?')[0]);
   // another app on the same address, as on github.io
   if (u.startsWith('/other-app/')) { r.writeHead(200, { 'Content-Type': 'image/png' }); return r.end(Buffer.from('other')); }
   if (!u.startsWith('/woodvinegar/')) { r.writeHead(404); return r.end(); }
   let f = path.join(root, u.slice('/woodvinegar'.length));
+  if (f.endsWith('index.html') && q.headers['sec-fetch-dest'] !== 'document') hits++;
   if (f.endsWith('/')) f += 'index.html';
   // a worker's download (not the page itself) of index.html fails, as on a cut-off first visit
   if (breakIndexForWorker && f.endsWith('index.html') && q.headers['sec-fetch-dest'] !== 'document') { r.writeHead(503); return r.end(); }
@@ -28,6 +30,16 @@ const listen = s => new Promise(res => s.listen(0, () => res(`http://localhost:$
     await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(1500);
     await p.reload(); await p.waitForTimeout(300);
     ok(await p.evaluate(() => !!navigator.serviceWorker.controller), 'the page is controlled by the worker');
+    { // coming back to the app checks for an update at most once an hour
+      await p.waitForTimeout(1500); const h0 = hits;
+      const back = () => p.evaluate(() => { Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+      for (let i = 0; i < 5; i++) await back();
+      await p.waitForTimeout(1500);
+      ok(hits === h0, `switching back to the app 5 times within the hour asks the server nothing (${hits - h0} checks)`);
+      await p.evaluate(() => { const real = Date.now; Date.now = () => real() + 36e5 + 1000; });
+      await back(); await p.waitForTimeout(1500);
+      ok(hits === h0 + 1, `an hour later, coming back checks once (${hits - h0} checks)`);
+    }
     const svg = await (await p.goto(url + 'qr.svg')).text();
     ok(svg.trimStart().startsWith('<svg') && !/<!doctype html/i.test(svg), 'another file in the folder is not answered with the app');
     await p.goto(url);

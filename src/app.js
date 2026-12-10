@@ -798,9 +798,12 @@ if (fromHash.startsWith("src-")) setTimeout(() => toSource(fromHash.slice(4)), 5
 /* ---------- offline + updates (self-updating service worker, see sw.js) ---------- */
 if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
   navigator.serviceWorker.register("sw.js").then(reg => {
-    const ask = () => (reg.active || navigator.serviceWorker.controller) && (reg.active || navigator.serviceWorker.controller).postMessage("check");
+    // Each check asks the server about every app file, so it runs when the app opens and then at most once
+    // an hour when the reader comes back to it: switching apps often must not keep waking the phone's radio.
+    const HOUR = 36e5; let askedAt = 0;
+    const ask = () => { const w = reg.active || navigator.serviceWorker.controller; if (w) { askedAt = Date.now(); w.postMessage("check"); } };
     navigator.serviceWorker.ready.then(ask);
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") ask(); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - askedAt >= HOUR) ask(); });
   }).catch(e => console.warn("Offline use is not available:", e)); // the app still works online
   navigator.serviceWorker.addEventListener("message", e => { if (e.data === "updated") $("#toast").hidden = false; });
   $("#toastGo").onclick = () => location.reload();
