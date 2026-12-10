@@ -96,11 +96,19 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem;margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 
-/* bottom bar */
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center}
-.bnav .ibtn{height:48px;min-width:48px}
-.bnav .cur{flex:1;min-width:0;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);cursor:pointer;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
-.prog{position:absolute;left:0;top:-1px;height:3px;background:var(--accent);transition:width .25s}
+/* bottom bar: as in Soil Recovery. The section you are in on the left (tap for the list), previous and next on the right */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.prog{height:4px;background:var(--line)}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:0 2px 2px 0;transition:width .25s}
+.bnav-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}
+.bnav .cur{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-weight:700;font-size:1rem;text-align:left;cursor:pointer}
+.bnav .cur svg{width:22px;height:22px;flex:none}
+.bnav .cur span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb{width:48px;height:48px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.nb svg{width:24px;height:24px}
+.nb.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nb:disabled{opacity:.35;cursor:default}
+.bnav button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* dialogs */
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;align-items:end;justify-items:center}
@@ -129,7 +137,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .langs{display:grid;gap:10px;width:100%}
 .langs button{min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:1.1rem;font-weight:700;cursor:pointer}
 .langs button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:calc(100% - 24px)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:calc(100% - 24px)}
 .toast[hidden]{display:none}
 .toast button{border:0;border-radius:10px;min-height:40px;padding:0 14px;font-weight:700;cursor:pointer;background:var(--amber);color:#1B130B}
 .toast .x{background:transparent;color:var(--bg)}
@@ -153,10 +161,12 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 <nav class="tabs" aria-label="Sections"><ol id="tabs"></ol></nav>
 <main id="main"></main>
 <nav class="bnav" aria-label="Section navigation">
-  <div class="prog" id="prog"></div>
-  <button type="button" class="ibtn" id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="sr" data-t="ui.prev">Previous section</span></button>
-  <button type="button" class="cur" id="curBtn" aria-haspopup="dialog"></button>
-  <button type="button" class="ibtn" id="nextBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span class="sr" data-t="ui.next">Next section</span></button>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <div class="bnav-in">
+    <button type="button" class="cur" id="curBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M16 13.5v7l5.5-3.5z" fill="currentColor"/></svg><span id="curLbl"></span></button>
+    <button type="button" class="nb" id="prevBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M19 5.5v13L9 12z" fill="currentColor"/></svg><span class="sr" data-t="ui.prev">Previous section</span></button>
+    <button type="button" class="nb pri" id="nextBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M5 5.5v13L15 12z" fill="currentColor"/></svg><span class="sr" data-t="ui.next">Next section</span></button>
+  </div>
 </nav>
 
 <div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>

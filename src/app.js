@@ -396,7 +396,7 @@ function show(s) {
   $$(".sec").forEach(x => x.hidden = x.dataset.s !== s);
   $$("#tabs button, #menuList button").forEach(b => b.dataset.sec === s ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const i = SECTIONS.indexOf(s);
-  $("#curBtn").textContent = secLabel(s);
+  $("#curLbl").textContent = secLabel(s);
   $("#curBtn").setAttribute("aria-label", P.ui.sections + ": " + secLabel(s));
   $("#prog").style.width = (i / (SECTIONS.length - 1) * 100) + "%";
   $("#prevBtn").disabled = i === 0; $("#nextBtn").disabled = i === SECTIONS.length - 1;
