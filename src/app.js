@@ -391,11 +391,11 @@ function useMapSVG(f) {
     <path d="M180 206 V82" stroke="#3E7A2A" stroke-width="6"/>
     ${leaf(180, 180, -20)}${leaf(180, 150, 200)}${leaf(180, 122, -35)}${leaf(180, 100, 215)}
     <path d="M180 206 q-10 26 -26 40 M180 206 q4 30 -2 52 M180 206 q14 22 30 34" stroke="#C9A66B" stroke-width="3" fill="none"/>
-    <ellipse cx="96" cy="250" rx="11" ry="7" fill="#D9B36B" stroke="#8B6B3E"/>
+    <ellipse cx="96" cy="232" rx="11" ry="7" fill="#D9B36B" stroke="#8B6B3E"/>
     <text x="116" y="142" font-size="18">🐛</text>
     <path d="M276 206 Q296 164 318 162 Q340 164 352 206 Z" fill="#6B4A2A"/>
     <text x="40" y="200" font-size="34" text-anchor="middle">🐔</text>
-    ${pill(0, 280, 66, 220, 112)}${pill(1, 92, 50, 124, 128)}${pill(2, 80, 282, 94, 258)}${pill(3, 262, 272, 200, 236)}${pill(4, 300, 136, 312, 176)}${pill(5, 66, 152, 46, 178)}
+    ${pill(0, 280, 66, 220, 112)}${pill(1, 92, 50, 124, 128)}${pill(2, 80, 272, 94, 240)}${pill(3, 262, 270, 200, 236)}${pill(4, 300, 136, 312, 176)}${pill(5, 66, 152, 46, 178)}
   </svg>`;
 }
 

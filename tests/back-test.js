@@ -106,6 +106,8 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   await p.$eval('#useMap [data-jump="9"]', e => e.dispatchEvent(new MouseEvent('click', { bubbles: true }))); await p.waitForTimeout(150);
   ok(await p.evaluate(() => { const c = document.querySelectorAll('#useList .card')[9], r = c.getBoundingClientRect(); return getComputedStyle(c).display !== 'none' && r.top > 0 && r.top < 200; }), 'a farm-map label jumps to its card, even when filtered');
 
+  ok(await p.evaluate(() => { const s = document.querySelector('#useMap svg').getBoundingClientRect(); return [...document.querySelectorAll('#useMap .maplink rect')].every(r => { const b = r.getBoundingClientRect(); return b.left - s.left >= 3 && s.right - b.right >= 3 && b.top - s.top >= 3 && s.bottom - b.bottom >= 3; }); }), 'farm-map labels stay inside the picture');
+
   // reload keeps the section
   await p.$eval('#tabs [data-sec="quiz"]', e => e.click()); await p.reload(); await p.waitForTimeout(150);
   ok(await sec() === 'quiz', 'reload stays on the same section');
