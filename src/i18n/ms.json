@@ -1035,6 +1035,36 @@
         ],
         "a": 2,
         "why": "Kalsium bertindak balas dengan baja fosfat dan sulfat lalu termendap daripada campuran. Sembur secara berasingan; jika tidak pasti, cuba sedikit dalam balang dahulu. {36}"
+      },
+      {
+        "q": "Apakah beza arang buluh dengan abu buluh?",
+        "opts": [
+          "Arang dibuat dengan sedikit udara dan kebanyakannya karbon; abu ialah baki selepas terbakar habis",
+          "Kedua-duanya benda yang sama",
+          "Abu dibuat dengan sedikit udara; arang dibakar di udara terbuka"
+        ],
+        "a": 0,
+        "why": "Arang tinggal di dalam tanur, daripada pembakaran yang sama yang menghasilkan cuka. Abu tinggal apabila buluh terbakar habis di udara terbuka: hampir tiada karbon, hanya mineral, dan sangat beralkali. {45,47,48}"
+      },
+      {
+        "q": "Di sebuah ladang jagung manis di Malaysia, apakah kesan 2.4 t biochar buluh seekar?",
+        "opts": [
+          "Hasil berganda",
+          "Menaikkan karbon, kalium dan fosforus tanah, tetapi bukan hasil",
+          "Membunuh tanaman"
+        ],
+        "a": 1,
+        "why": "Tanah bertambah baik, tetapi hasil tuaian tidak meningkat. Biochar ialah bahan pembaik tanah, bukan penggalak hasil segera. {44}"
+      },
+      {
+        "q": "Di manakah abu buluh TIDAK patut diletakkan?",
+        "opts": [
+          "Ditabur nipis di tanah berasid selepas ujian tanah",
+          "Digaul ke dalam tanah lama sebelum menanam",
+          "Di dalam lubang tanaman, menyentuh benih atau anak pokok"
+        ],
+        "a": 2,
+        "why": "Abu mengakis dan bergaram, dan garamnya merosakkan percambahan. Tabur nipis dan gaul ke dalam tanah lama sebelum menanam. {49,50}"
       }
     ]
   },

@@ -1035,6 +1035,36 @@
         ],
         "a": 2,
         "why": "Calcium reacts with phosphate and sulphate fertilisers and settles out of the mix. Spray them separately; if unsure, test a little in a jar first. {36}"
+      },
+      {
+        "q": "What is the difference between bamboo charcoal and bamboo ash?",
+        "opts": [
+          "Charcoal is made with little air and is mostly carbon; ash is what is left after a full burn",
+          "They are the same thing",
+          "Ash is made with little air; charcoal is burnt in open air"
+        ],
+        "a": 0,
+        "why": "Charcoal stays in the kiln, from the same burn as the vinegar. Ash is left when bamboo burns fully in open air: almost no carbon, only minerals, and strongly alkaline. {45,47,48}"
+      },
+      {
+        "q": "On a Malaysian sweetcorn farm, what did 2.4 t of bamboo biochar per acre do?",
+        "opts": [
+          "Doubled the yield",
+          "Raised soil carbon, potassium and phosphorus, but not yield",
+          "Killed the crop"
+        ],
+        "a": 1,
+        "why": "The soil improved, but the harvest did not rise. Biochar is a soil improver, not a quick yield booster. {44}"
+      },
+      {
+        "q": "Where should bamboo ash NOT go?",
+        "opts": [
+          "Spread thinly on acid soil after a soil test",
+          "Mixed into the soil well before planting",
+          "In the planting hole, touching seeds or seedlings"
+        ],
+        "a": 2,
+        "why": "Ash is caustic and salty, and its salts harm germination. Spread it thinly and mix it in well before planting. {49,50}"
       }
     ]
   },
