@@ -54,7 +54,7 @@ R.make = m => `
   <div class="grid">${m.kilns.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>
   <h3 style="margin-top:16px">${fmt(m.feedTitle)}</h3>
   <p>${fmt(m.feedLead)}</p>
-  <div class="tbl"><table><thead><tr>${m.feedHead.map(x => `<th>${fmt(x)}</th>`).join("")}</tr></thead>
+  <div class="tbl kv"><table><thead><tr>${m.feedHead.map(x => `<th>${fmt(x)}</th>`).join("")}</tr></thead>
   <tbody>${m.feeds.map(f => `<tr><td><b>${fmt(f.name)}</b></td><td>${fmt(f.note)}</td></tr>`).join("")}</tbody></table></div>
   <div class="note">${paras(m.bambooNote)}</div>
   <div class="note warn">${fmt(m.avoid)}</div>`;
@@ -147,7 +147,7 @@ R.calc = c => `
   </div>
   <div class="card" aria-live="polite">
     <div class="row" style="align-items:center">
-      <div id="tankSvg" style="width:120px;flex:none"></div>
+      <div id="tankSvg"></div>
       <div><div class="muted">${esc(c.addLabel)}</div><div class="big" id="cOut"></div><div id="cOut2"></div><div class="muted" id="cOut3"></div></div>
     </div>
   </div>
@@ -387,6 +387,12 @@ function render() {
   $("#tabs").innerHTML = SECTIONS.map(s => `<li><button type="button" data-sec="${s}">${esc(P.ui.tabs[s])}</button></li>`).join("");
   $("#menuList").innerHTML = SECTIONS.map(s => (s === REF[0] ? `<li role="separator"><hr></li>` : "") + `<li><button type="button" data-sec="${s}"><span class="n">${NUMBERED.includes(s) ? NUMBERED.indexOf(s) + 1 : ""}</span>${esc(P.ui.tabs[s])}</button></li>`).join("");
   $("#main").innerHTML = SECTIONS.map(s => `<section class="sec" id="sec-${s}" data-s="${s}" hidden>${R[s](P[s])}</section>`).join("");
+  // phones show tables as stacked lists: each cell carries its column name, shown when a table has 3+ columns
+  $$(".tbl table").forEach(t => {
+    const h = [...t.querySelectorAll("thead th")].map(th => th.textContent.trim());
+    t.parentNode.classList.toggle("lab", h.length > 2);
+    t.querySelectorAll("tbody tr").forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = h[i] || ""; if (i && c.children.length === 1 && c.firstElementChild.matches("sup.cite") && !c.textContent.replace(c.firstElementChild.textContent, "").trim()) c.classList.add("src-only"); }));
+  });
   wire();
   show(cur);
 }

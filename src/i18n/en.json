@@ -862,7 +862,7 @@
   },
   "quiz": {
     "title": "Quiz",
-    "lead": "Eight questions. See how much you remember.",
+    "lead": "See how much you remember.",
     "progress": "Question {i} of {n}",
     "right": "Correct!",
     "wrong": "Not quite.",

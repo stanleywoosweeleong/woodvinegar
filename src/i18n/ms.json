@@ -862,7 +862,7 @@
   },
   "quiz": {
     "title": "Kuiz",
-    "lead": "Lapan soalan. Lihat berapa banyak yang anda ingat.",
+    "lead": "Lihat berapa banyak yang anda ingat.",
     "progress": "Soalan {i} daripada {n}",
     "right": "Betul!",
     "wrong": "Belum tepat.",
