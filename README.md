@@ -16,7 +16,7 @@ Languages: **English, 简体中文, 繁體中文 and Bahasa Melayu**. Pick one o
 | Dilution calculator | Pick a use and a tank (16 L, 20 L, 200 L, 1,000 L or your own) and get the millilitres of wood vinegar to add |
 | Safety | Do and don't, the risks (tar and PAHs, methanol, formaldehyde, plant burn), and what to ask when buying |
 | Quiz | Eight questions with explanations |
-| Glossary, Sources | 20 terms; 33 references, with DOIs checked against Crossref |
+| Glossary, Sources | 20 terms; 32 references, with DOIs checked against Crossref |
 
 Rates in the app come from published trials, not from product labels. Field rates and yields are given per **acre** (converted from the papers' per-hectare and per-rai figures: 1 acre = 0.405 ha, 1 rai = 0.395 acre). Where the evidence is thin or mixed (pests, livestock, rice), the app says so.
 

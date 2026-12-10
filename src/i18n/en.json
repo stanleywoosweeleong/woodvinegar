@@ -81,12 +81,12 @@
       {
         "icon": "🛡️",
         "t": "Plant protection",
-        "d": "Its acids and phenols are antimicrobial. Studies report effects against some fungi, bacteria, insects and slugs. {2,14,28}"
+        "d": "Its acids and phenols are antimicrobial. Studies report effects against some fungi, bacteria, insects and slugs. {2,14,27}"
       },
       {
         "icon": "♻️",
         "t": "Better compost",
-        "d": "With biochar, it cut ammonia loss from pig-manure compost by 19–74% and shortened the hot phase. {26,27}"
+        "d": "With biochar, it cut ammonia loss from manure compost by 19–36%. {26}"
       },
       {
         "icon": "🔥",
@@ -215,7 +215,7 @@
       },
       {
         "name": "Fruit-tree prunings, walnut shells",
-        "note": "Apple branches and walnut shells have been studied. {11,31}"
+        "note": "Apple branches and walnut shells have been studied. {11,30}"
       },
       {
         "name": "Rice husk, straw, sugarcane and pineapple waste",
@@ -368,7 +368,7 @@
         "icon": "🍋",
         "name": "Organic acids",
         "share": "Acetic acid is the main compound: about 3–7% of the liquid. {1,3}",
-        "does": "They make wood vinegar acidic (pH 2–4). With the phenols, they explain its antimicrobial and pest-control effects. At high strength they burn plants, which is why strong solutions work as weed killers. {2,28,31}",
+        "does": "They make wood vinegar acidic (pH 2–4). With the phenols, they explain its antimicrobial and pest-control effects. At high strength they burn plants, which is why strong solutions work as weed killers. {2,27,30}",
         "examples": [
           {
             "n": "Acetic acid",
@@ -479,7 +479,7 @@
       "zones": [
         {
           "name": "Burns plants",
-          "d": "Above about 6% (stronger than 1:16) crops are harmed and yields fall; above about 10% it works as a weed killer. {13,31}"
+          "d": "Above about 6% (stronger than 1:16) crops are harmed and yields fall; above about 10% it works as a weed killer. {13,30}"
         },
         {
           "name": "Too strong for crops and soil",
@@ -573,7 +573,7 @@
         "t": "Insects and slugs",
         "rate": "About 1:100 in one aphid study",
         "how": "Spray onto the pests and the leaves they feed on. Test for leaf burn first.",
-        "why": "Pyrolysis liquids repelled slugs and killed aphids in tests; a 1% spray killed 95% of aphids on aubergine. Wood vinegar is also toxic to termites. {2,28,29,30}",
+        "why": "Pyrolysis liquids repelled slugs and killed aphids in tests; a 1% spray killed 95% of aphids on aubergine. Wood vinegar is also toxic to termites. {2,27,28,29}",
         "caution": "Reviewers say there is still very little evidence for many pest claims. It is not a registered pesticide in most places. {8}"
       },
       {
@@ -583,7 +583,7 @@
         "t": "Plant diseases",
         "rate": "1:32 in the lab; 1:400 in a field trial",
         "how": "Used as a preventive leaf spray in the field trial.",
-        "why": "In the lab, it slowed *Alternaria* fungus and *Xanthomonas*, *Erwinia* and *Ralstonia* bacteria. In the field, rapeseed sprayed at 1:400 had less Sclerotinia and downy mildew. {2,14,30}",
+        "why": "In the lab, it slowed *Alternaria* fungus and *Xanthomonas*, *Erwinia* and *Ralstonia* bacteria. In the field, rapeseed sprayed at 1:400 had less Sclerotinia and downy mildew. {2,14,29}",
         "caution": "Killing a fungus on a lab plate is not the same as curing a field. Do not count on it alone."
       },
       {
@@ -593,8 +593,8 @@
         "t": "Weed control",
         "rate": "10% or stronger (1:9 or less water)",
         "how": "Spray young weeds only, on a dry day. Keep it off crops.",
-        "why": "Above about 10% it works as a weed killer. In one study it controlled purslane by 87–95%; it is most effective on seedlings. {13,31}",
-        "caution": "It burns any plant it touches, and it is not registered as a herbicide in China. {31}"
+        "why": "Above about 10% it works as a weed killer. In one study it controlled purslane by 87–95%; it is most effective on seedlings. {13,30}",
+        "caution": "It burns any plant it touches, and it is not registered as a herbicide in China. {30}"
       },
       {
         "cat": "compost",
@@ -602,9 +602,9 @@
         "calc": 0,
         "t": "Compost and manure",
         "rate": "5–20 L per tonne of manure (0.5–2%): 0.5–2 L for a 100 kg heap, with biochar",
-        "how": "Mix biochar into the manure. Stir the wood vinegar into the water you use to moisten the pile and sprinkle it on as you build or turn it. The studies did not report a dilution. {26,27}",
-        "why": "With 5% biochar, ammonia loss fell by 19–36%. With biochar and zeolite, it fell by 64–74%, and the compost matured faster. {26,27}",
-        "caution": "Both studies used biochar too, so the effect of wood vinegar alone is not known."
+        "how": "Mix biochar into the manure. Stir the wood vinegar into the water you use to moisten the pile and sprinkle it on as you build or turn it. The study did not report a dilution. {26}",
+        "why": "With 5% biochar, ammonia loss from the manure fell by 19–36%, and greenhouse gases fell too. {26}",
+        "caution": "The study used biochar too, so the effect of wood vinegar alone is not known."
       },
       {
         "cat": "soil",
@@ -623,7 +623,7 @@
         "t": "Poultry and livestock",
         "rate": "0.5–1% in drinking water: 5–10 ml per litre, 100–200 ml per 20 L drinker (tested)",
         "how": "Studied as charcoal containing wood vinegar in feed, and as 0.5–1% in drinking water.",
-        "why": "Chickens fed bark charcoal with wood vinegar shed less *Salmonella*. Broilers given 0.5–1% in drinking water did not grow any better. {32,33}",
+        "why": "Chickens fed bark charcoal with wood vinegar shed less *Salmonella*. Broilers given 0.5–1% in drinking water did not grow any better. {31,32}",
         "caution": "Odour sprays for animal houses are popular, but we found no controlled study. Ask a vet before adding anything to feed or water."
       }
     ],
@@ -679,10 +679,10 @@
         "{22}"
       ],
       [
-        "Pig-manure compost",
+        "Livestock-manure compost",
         "0.5–2% with biochar",
-        "Ammonia loss down 19–74%",
-        "{26,27}"
+        "Ammonia loss down 19–36%",
+        "{26}"
       ],
       [
         "Soil, lab",
@@ -694,14 +694,14 @@
         "Broiler chickens",
         "0.5–1% in water",
         "No difference in growth",
-        "{33}"
+        "{32}"
       ]
     ],
     "comboTitle": "Good partners and bad partners",
     "combos": [
       {
         "t": "Biochar",
-        "d": "Charcoal and vinegar come from the same burn. Together they improved compost and salty soils. {22,26,27}"
+        "d": "Charcoal and vinegar come from the same burn. Together they improved compost and salty soils. {22,26}"
       },
       {
         "t": "Manure and compost",
@@ -746,7 +746,7 @@
       {
         "t": "Weed spray (1:9, about 10%)",
         "ratio": 9,
-        "note": "Burns any plant it touches. Keep it off crops. {13,31}"
+        "note": "Burns any plant it touches. Keep it off crops. {13,30}"
       },
       {
         "t": "Rice, with manure (1:300)",
@@ -820,7 +820,7 @@
       "Ask how long it was settled, and whether it was distilled.",
       "Ask for test results for PAHs (benzo[a]pyrene) and methanol. Many products give none. {3}",
       "Look for a clear, amber liquid with no sediment and a pH of about 2–4. {1,2}",
-      "Check how it may be sold and used where you farm: wood vinegar is not registered as a pesticide or herbicide in many countries. {31}"
+      "Check how it may be sold and used where you farm: wood vinegar is not registered as a pesticide or herbicide in many countries. {30}"
     ],
     "limits": "**About the evidence.** Wood vinegar is a natural mix whose make-up changes from batch to batch. A 2025 review of 65 studies found real average gains, but most trials were short, and an earlier review found little toxicology data. This app reports what studies found; it is not a guarantee for your farm. {8,13}"
   },

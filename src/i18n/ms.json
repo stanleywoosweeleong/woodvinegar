@@ -81,12 +81,12 @@
       {
         "icon": "🛡️",
         "t": "Perlindungan tanaman",
-        "d": "Asid dan fenolnya bersifat antimikrob. Kajian melaporkan kesan terhadap sesetengah kulat, bakteria, serangga dan siput bogel. {2,14,28}"
+        "d": "Asid dan fenolnya bersifat antimikrob. Kajian melaporkan kesan terhadap sesetengah kulat, bakteria, serangga dan siput bogel. {2,14,27}"
       },
       {
         "icon": "♻️",
         "t": "Kompos lebih baik",
-        "d": "Bersama biochar, ia mengurangkan kehilangan ammonia daripada kompos tahi babi sebanyak 19–74% dan memendekkan fasa panas. {26,27}"
+        "d": "Bersama biochar, ia mengurangkan kehilangan ammonia daripada kompos baja kandang sebanyak 19–36%. {26}"
       },
       {
         "icon": "🔥",
@@ -215,7 +215,7 @@
       },
       {
         "name": "Cantasan pokok buah, kulit walnut",
-        "note": "Dahan epal dan kulit walnut telah dikaji. {11,31}"
+        "note": "Dahan epal dan kulit walnut telah dikaji. {11,30}"
       },
       {
         "name": "Sekam padi, jerami, sisa tebu dan nanas",
@@ -368,7 +368,7 @@
         "icon": "🍋",
         "name": "Asid organik",
         "share": "Asid asetik ialah sebatian utama: kira-kira 3–7% daripada cecair. {1,3}",
-        "does": "Ia menjadikan cuka kayu berasid (pH 2–4). Bersama fenol, ia menjelaskan kesan antimikrob dan kawalan perosaknya. Pada kepekatan tinggi ia membakar tumbuhan, sebab itu larutan pekat berfungsi sebagai racun rumpai. {2,28,31}",
+        "does": "Ia menjadikan cuka kayu berasid (pH 2–4). Bersama fenol, ia menjelaskan kesan antimikrob dan kawalan perosaknya. Pada kepekatan tinggi ia membakar tumbuhan, sebab itu larutan pekat berfungsi sebagai racun rumpai. {2,27,30}",
         "examples": [
           {
             "n": "Asid asetik",
@@ -479,7 +479,7 @@
       "zones": [
         {
           "name": "Membakar tumbuhan",
-          "d": "Melebihi kira-kira 6% (lebih pekat daripada 1:16) tanaman rosak dan hasil menurun; melebihi kira-kira 10% ia berfungsi sebagai racun rumpai. {13,31}"
+          "d": "Melebihi kira-kira 6% (lebih pekat daripada 1:16) tanaman rosak dan hasil menurun; melebihi kira-kira 10% ia berfungsi sebagai racun rumpai. {13,30}"
         },
         {
           "name": "Terlalu pekat untuk tanaman dan tanah",
@@ -573,7 +573,7 @@
         "t": "Serangga dan siput bogel",
         "rate": "Kira-kira 1:100 dalam satu kajian afid",
         "how": "Sembur pada perosak dan daun yang dimakannya. Uji untuk daun terbakar dahulu.",
-        "why": "Cecair pirolisis menghalau siput bogel dan membunuh afid dalam ujian; semburan 1% membunuh 95% afid pada terung. Cuka kayu juga beracun kepada anai-anai. {2,28,29,30}",
+        "why": "Cecair pirolisis menghalau siput bogel dan membunuh afid dalam ujian; semburan 1% membunuh 95% afid pada terung. Cuka kayu juga beracun kepada anai-anai. {2,27,28,29}",
         "caution": "Pengulas berkata bukti bagi banyak dakwaan tentang perosak masih sangat sedikit. Ia bukan racun perosak berdaftar di kebanyakan tempat. {8}"
       },
       {
@@ -583,7 +583,7 @@
         "t": "Penyakit tanaman",
         "rate": "1:32 di makmal; 1:400 dalam ujian ladang",
         "how": "Digunakan sebagai semburan daun pencegahan dalam ujian ladang.",
-        "why": "Di makmal, ia melambatkan kulat *Alternaria* dan bakteria *Xanthomonas*, *Erwinia* dan *Ralstonia*. Di ladang, kanola yang disembur pada 1:400 kurang penyakit Sclerotinia dan cendawan berbulu (downy mildew). {2,14,30}",
+        "why": "Di makmal, ia melambatkan kulat *Alternaria* dan bakteria *Xanthomonas*, *Erwinia* dan *Ralstonia*. Di ladang, kanola yang disembur pada 1:400 kurang penyakit Sclerotinia dan cendawan berbulu (downy mildew). {2,14,29}",
         "caution": "Membunuh kulat di atas piring makmal tidak sama dengan mengubati ladang. Jangan bergantung padanya sahaja."
       },
       {
@@ -593,8 +593,8 @@
         "t": "Kawalan rumpai",
         "rate": "10% atau lebih pekat (1:9 atau kurang air)",
         "how": "Sembur rumpai muda sahaja, pada hari yang kering. Jauhkan daripada tanaman.",
-        "why": "Melebihi kira-kira 10% ia berfungsi sebagai racun rumpai. Dalam satu kajian ia mengawal gelang pasir sebanyak 87–95%; ia paling berkesan pada anak rumpai. {13,31}",
-        "caution": "Ia membakar apa-apa tumbuhan yang terkena, dan ia tidak berdaftar sebagai racun rumpai di China. {31}"
+        "why": "Melebihi kira-kira 10% ia berfungsi sebagai racun rumpai. Dalam satu kajian ia mengawal gelang pasir sebanyak 87–95%; ia paling berkesan pada anak rumpai. {13,30}",
+        "caution": "Ia membakar apa-apa tumbuhan yang terkena, dan ia tidak berdaftar sebagai racun rumpai di China. {30}"
       },
       {
         "cat": "compost",
@@ -602,9 +602,9 @@
         "calc": 0,
         "t": "Kompos dan baja kandang",
         "rate": "5–20 L setiap tan baja kandang (0.5–2%): 0.5–2 L untuk longgokan 100 kg, dengan biochar",
-        "how": "Campurkan biochar ke dalam baja kandang. Kacau cuka kayu ke dalam air yang digunakan untuk membasahkan longgokan, dan renjiskan semasa membina atau membalikkannya. Kajian tidak menyatakan nisbah pencairan. {26,27}",
-        "why": "Dengan 5% biochar, kehilangan ammonia menurun 19–36%. Dengan biochar dan zeolit, ia menurun 64–74%, dan kompos matang lebih cepat. {26,27}",
-        "caution": "Kedua-dua kajian juga menggunakan biochar, jadi kesan cuka kayu sahaja tidak diketahui."
+        "how": "Campurkan biochar ke dalam baja kandang. Kacau cuka kayu ke dalam air yang digunakan untuk membasahkan longgokan, dan renjiskan semasa membina atau membalikkannya. Kajian tidak menyatakan nisbah pencairan. {26}",
+        "why": "Dengan 5% biochar, kehilangan ammonia daripada baja kandang menurun 19–36%, dan gas rumah hijau juga berkurang. {26}",
+        "caution": "Kajian itu juga menggunakan biochar, jadi kesan cuka kayu sahaja tidak diketahui."
       },
       {
         "cat": "soil",
@@ -623,7 +623,7 @@
         "t": "Ayam itik dan ternakan",
         "rate": "0.5–1% dalam air minuman: 5–10 ml seliter, 100–200 ml untuk bekas minuman 20 L (telah diuji)",
         "how": "Dikaji sebagai arang yang mengandungi cuka kayu dalam makanan, dan sebagai 0.5–1% dalam air minuman.",
-        "why": "Ayam yang diberi arang kulit kayu dengan cuka kayu mengeluarkan kurang *Salmonella*. Ayam pedaging yang diberi 0.5–1% dalam air minuman tidak tumbesar lebih baik. {32,33}",
+        "why": "Ayam yang diberi arang kulit kayu dengan cuka kayu mengeluarkan kurang *Salmonella*. Ayam pedaging yang diberi 0.5–1% dalam air minuman tidak tumbesar lebih baik. {31,32}",
         "caution": "Semburan bau untuk kandang ternakan popular, tetapi kami tidak menemui kajian terkawal. Tanya doktor haiwan sebelum menambah apa-apa ke dalam makanan atau air."
       }
     ],
@@ -679,10 +679,10 @@
         "{22}"
       ],
       [
-        "Kompos tahi babi",
+        "Kompos baja kandang",
         "0.5–2% dengan biochar",
-        "Kehilangan ammonia turun 19–74%",
-        "{26,27}"
+        "Kehilangan ammonia turun 19–36%",
+        "{26}"
       ],
       [
         "Tanah, makmal",
@@ -694,14 +694,14 @@
         "Ayam pedaging",
         "0.5–1% dalam air",
         "Tiada beza dalam tumbesaran",
-        "{33}"
+        "{32}"
       ]
     ],
     "comboTitle": "Pasangan yang baik dan pasangan yang buruk",
     "combos": [
       {
         "t": "Biochar",
-        "d": "Arang dan cuka datang daripada pembakaran yang sama. Bersama-sama ia memperbaiki kompos dan tanah masin. {22,26,27}"
+        "d": "Arang dan cuka datang daripada pembakaran yang sama. Bersama-sama ia memperbaiki kompos dan tanah masin. {22,26}"
       },
       {
         "t": "Baja kandang dan kompos",
@@ -746,7 +746,7 @@
       {
         "t": "Semburan rumpai (1:9, kira-kira 10%)",
         "ratio": 9,
-        "note": "Membakar apa-apa tumbuhan yang terkena. Jauhkan daripada tanaman. {13,31}"
+        "note": "Membakar apa-apa tumbuhan yang terkena. Jauhkan daripada tanaman. {13,30}"
       },
       {
         "t": "Padi, dengan baja kandang (1:300)",
@@ -820,7 +820,7 @@
       "Tanya berapa lama ia dimendapkan, dan sama ada ia disuling.",
       "Minta keputusan ujian untuk PAH (benzo[a]pirena) dan metanol. Banyak produk tidak memberikannya. {3}",
       "Cari cecair ambar yang jernih tanpa mendapan dan pH kira-kira 2–4. {1,2}",
-      "Semak cara ia boleh dijual dan digunakan di tempat anda bertani: cuka kayu tidak berdaftar sebagai racun perosak atau racun rumpai di banyak negara. {31}"
+      "Semak cara ia boleh dijual dan digunakan di tempat anda bertani: cuka kayu tidak berdaftar sebagai racun perosak atau racun rumpai di banyak negara. {30}"
     ],
     "limits": "**Tentang bukti.** Cuka kayu ialah campuran semula jadi yang komposisinya berubah dari kelompok ke kelompok. Ulasan 2025 terhadap 65 kajian mendapati peningkatan purata yang nyata, tetapi kebanyakan ujian adalah singkat, dan ulasan terdahulu mendapati data toksikologi yang sedikit. Aplikasi ini melaporkan apa yang ditemui oleh kajian; ia bukan jaminan untuk ladang anda. {8,13}"
   },

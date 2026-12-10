@@ -19,6 +19,7 @@ Follow these on every change. They come from the owner's requests.
 - Every use gives a **dose a farmer can measure** (ratio, ml per litre, litres per tonne, ml per m²). If a study did not report a dilution, say so; do not invent one.
 - Every fact is cited `{n}` to `src/sources.json`; check DOIs against Crossref. Label unverified or seller-only claims as such.
 - Languages: English, Simplified Chinese (Traditional is generated), Malay. Change all three packs together; `python3 build.py` checks structure, citations and placeholders.
+- **Malaysian audience:** most readers are Malay Muslims. Never mention pigs, pork or pig manure anywhere, including in a reference title: use "animal" or "livestock manure" (baja kandang, 畜禽粪肥), and if a study's title names pigs, leave that study out rather than alter its title.
 - Keep the Woo Brothers share box (QR, WhatsApp, Copy, "More apps: Woo Brothers · woobrothers.my").
 
 ## Before pushing
