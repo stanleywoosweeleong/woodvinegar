@@ -13,6 +13,7 @@ Follow these on every change. They come from the owner's requests.
 ## Navigation (as in Soil Recovery)
 - Every move to a section is a browser-history step: the phone's Back button goes back one section, to the same place on the page, and closes an open dialog first.
 - The language picker always fills the whole screen (app icon, name, the four languages); the app must not show behind it. On first launch it has no ×; from the language button it has a × in the top corner.
+- On phones (600 px wide or less) the tab strip at the top is hidden; the bottom bar is the navigation. Wider screens keep the tabs.
 - Bottom bar: the current section on the left (tap for the list), previous and next round buttons on the right, next filled. A quick double tap moves one section.
 
 ## Content

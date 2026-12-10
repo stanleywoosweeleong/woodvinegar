@@ -44,6 +44,7 @@ p{margin:0 0 .8em}
 .tabs{position:sticky;top:calc(61px + env(safe-area-inset-top,0px));z-index:19;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs ol{display:flex;gap:6px;list-style:none;margin:0;padding:8px 12px;width:max-content}
+@media (max-width:600px){.tabs{display:none}} /* phones: the bottom bar is the navigation */
 @media (min-width:1000px){.tabs ol{flex-wrap:wrap;width:auto;max-width:1100px;margin:0 auto}}
 .tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;min-height:42px;padding:0 15px;cursor:pointer;white-space:nowrap;font-size:1rem;font-weight:600}
 .tabs button[aria-current="page"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}

@@ -26,7 +26,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   // next, next, tab → Back walks the same way back
   await p.click('#nextBtn'); await p.waitForTimeout(550);
   await p.click('#nextBtn'); await p.waitForTimeout(550);
-  await p.click('#tabs [data-sec="uses"]');
+  await p.$eval('#tabs [data-sec="uses"]', e => e.click());
   ok(await sec() === 'uses', 'tabs move to Farm uses');
   await back(); ok(await sec() === 'refine', 'Back → Refining');
   await back(); ok(await sec() === 'make', 'Back → How it is made');
@@ -38,7 +38,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   ok(await sec() === 'refine', 'a quick double tap moves one section');
 
   // scroll position comes back
-  await p.click('#tabs [data-sec="uses"]');
+  await p.$eval('#tabs [data-sec="uses"]', e => e.click());
   await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(100);
   const y = await p.evaluate(() => scrollY);
   await p.$eval('#tabs [data-sec="calc"]', e => e.click()); // tap without Playwright's scroll-into-view
@@ -76,12 +76,12 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   ok(nums.join(',') === '1,2,3,4,5,6,7,8,,' && await p.$$eval('#menuList hr', a => a.length) === 1, 'list numbers 1–8, divider, then reference pages');
 
   // a use card's calculator button, then Back
-  await p.click('#tabs [data-sec="uses"]'); await p.click('[data-calc="2"]'); await p.waitForTimeout(100);
+  await p.$eval('#tabs [data-sec="uses"]', e => e.click()); await p.click('[data-calc="2"]'); await p.waitForTimeout(100);
   ok(await sec() === 'calc', 'calculator button opens the calculator');
   await back(); ok(await sec() === 'uses', 'Back → Farm uses');
 
   // reload keeps the section
-  await p.click('#tabs [data-sec="quiz"]'); await p.reload(); await p.waitForTimeout(150);
+  await p.$eval('#tabs [data-sec="quiz"]', e => e.click()); await p.reload(); await p.waitForTimeout(150);
   ok(await sec() === 'quiz', 'reload stays on the same section');
 
   ok(errs.length === 0, 'no script errors ' + errs.join(' | '));

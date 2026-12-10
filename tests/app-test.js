@@ -20,7 +20,7 @@ const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } };
       await p.click(`#langPick [data-pick="${lang}"]`);
       ok(await p.isHidden('#langDlg'), `${lang}: picker closes`);
       for (const s of SECS) {
-        await p.click(`#tabs [data-sec="${s}"]`);
+        await p.$eval(`#tabs [data-sec="${s}"]`, e => e.click());
         const wide = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
         ok(!wide, `${lang}/${theme}: ${s} scrolls sideways`);
         const empty = await p.evaluate(s => document.querySelector('#sec-' + s).innerText.trim().length < 50, s);
@@ -38,30 +38,30 @@ const ok = (c, m) => { if (!c) { fails++; console.log('FAIL', m); } };
       ok(!raw, `${lang}: unformatted markup ${raw}`);
       if (theme === 'light') {
         // kiln slider
-        await p.click('#tabs [data-sec="make"]');
+        await p.$eval('#tabs [data-sec="make"]', e => e.click());
         for (const [t, cls] of [[60, 'mid'], [120, 'ok'], [200, 'bad']]) {
           await p.$eval('#kilnT', (e, t) => { e.value = t; e.dispatchEvent(new Event('input')); }, t);
           ok(await p.$eval('#kilnStatus', (e, c) => e.classList.contains(c), cls), `${lang}: kiln ${t} °C → ${cls}`);
         }
-        await p.click('#tabs [data-sec="refine"]');
+        await p.$eval('#tabs [data-sec="refine"]', e => e.click());
         await p.$eval('#jarM', e => { e.value = 4; e.dispatchEvent(new Event('input')); });
         ok(await p.$eval('#jarStatus', e => e.classList.contains('ok')), `${lang}: jar settled at 4 months`);
         // calculator: 1:400 in 16 L = 40 ml; 200 L drum = 500 ml
-        await p.click('#tabs [data-sec="calc"]');
+        await p.$eval('#tabs [data-sec="calc"]', e => e.click());
         ok((await p.textContent('#cOut')).includes('40'), `${lang}: 40 ml for 1:400 in 16 L`);
         ok(await p.isHidden('#cLitresWrap'), `${lang}: litres box hidden for a preset tank`);
         await p.selectOption('#cTank', '2');
         ok((await p.textContent('#cOut')).includes('500'), `${lang}: 500 ml for 1:400 in 200 L`);
         // jump from a use card to the calculator
-        await p.click('#tabs [data-sec="uses"]');
+        await p.$eval('#tabs [data-sec="uses"]', e => e.click());
         await p.click('[data-calc="2"]');
         ok(await p.$eval('#cRatio', e => e.value) === '900', `${lang}: seed soak opens calculator at 1:900`);
         // quiz
-        await p.click('#tabs [data-sec="quiz"]');
+        await p.$eval('#tabs [data-sec="quiz"]', e => e.click());
         for (let i = 0; i < 17; i++) { await p.click('.qopt >> nth=0'); await p.click('#qNext'); }
         ok(await p.isVisible('#qAgain'), `${lang}: quiz reaches the score`);
         // citation link
-        await p.click('#tabs [data-sec="home"]');
+        await p.$eval('#tabs [data-sec="home"]', e => e.click());
         await p.click('sup.cite a >> nth=0');
         ok(await p.isVisible('#sec-sources'), `${lang}: citation opens sources`);
         // share box
