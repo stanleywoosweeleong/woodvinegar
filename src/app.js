@@ -320,11 +320,11 @@ function calc() {
   $("#cOut").textContent = ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit;
   $("#cOut2").innerHTML = fmt(fill(c.resultLine, { v: ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit, w: num(litres) + " " + c.lUnit, r: ratio }));
   $("#cOut3").innerHTML = fmt(u.note || "");
-  const pct = Math.min(100 / ratio * 6, 1);
+  const pct = Math.min(20 / ratio, .5); // the vinegar band, exaggerated 20× so a small dose is still visible
   const fillY = 30 + 120 * (1 - Math.min(litres / Math.max(litres, 16), 1) * .85);
   $("#tankSvg").innerHTML = `<svg viewBox="0 0 120 170" role="img" aria-label="${esc(c.tankLabel)}">
     <rect x="20" y="20" width="80" height="140" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>
-    <rect x="23" y="${fillY}" width="74" height="${157 - fillY}" rx="11" fill="#7FB2D9" opacity=".7"/>
+    <rect x="23" y="${fillY}" width="74" height="${157 - fillY}" rx="11" fill="#7FB2D9" opacity=".75"/>
     <rect x="23" y="${157 - Math.max(4, 127 * pct)}" width="74" height="${Math.max(4, 127 * pct)}" rx="6" fill="#C27A2C"/>
     <rect x="45" y="8" width="30" height="14" rx="3" fill="var(--muted)"/></svg>`;
 }
