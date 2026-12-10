@@ -127,10 +127,11 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 .sheet[hidden]{display:none}
 .sheet-card{position:relative;width:min(460px,100%);max-height:92vh;overflow:auto;background:var(--surface);border-radius:20px 20px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:10px;text-align:center}
 @media (min-width:600px){.sheet{align-items:center}.sheet-card{border-radius:20px}}
-/* first launch: the language choice fills the screen, so the app behind it does not show through */
+/* the language choice fills the screen, so the app behind it does not show through */
 .sheet.full{background:var(--bg);align-items:center;overflow:auto}
 .sheet.full::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#5A3210}
 .sheet.full .sheet-card{background:transparent;border-radius:0;max-height:none;gap:14px;padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet.full .sheet-x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px}
 .lang-hero{display:none}
 .sheet.full .lang-hero{display:grid;justify-items:center;gap:10px;margin-bottom:6px}
 .lang-hero img{border-radius:20px;box-shadow:var(--shadow)}
