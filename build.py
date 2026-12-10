@@ -35,6 +35,10 @@ def shape(a, b, where):
         for pat in (r"\{[\d,\s]+\}", r"\{[a-z]\w*\}"):
             if sorted(re.findall(pat, a)) != sorted(re.findall(pat, b)):
                 sys.exit(f"{where}: citation/placeholder mismatch\n  en: {a}\n  tr: {b}")
+        # every number in the text (doses, ratios, years) must match English, so a mistranslated dose fails the build
+        nums = lambda t: sorted(x.replace(",", "") for x in re.findall(r"\d+(?:[.,]\d+)*", re.sub(r"\{[^}]*\}", "", t)))
+        if nums(a) != nums(b):
+            sys.exit(f"{where}: numbers differ\n  en: {a}\n  tr: {b}")
     elif a != b and isinstance(a, (int, float)):
         sys.exit(f"{where}: number differs ({a} vs {b})")
 

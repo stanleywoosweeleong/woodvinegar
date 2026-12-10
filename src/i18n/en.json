@@ -824,6 +824,7 @@
     "mlUnit": "ml",
     "lUnit": "L",
     "tip": {
+      "tiny": "**Measure, don't guess.** {v} is less than a teaspoon: measure it with a syringe or a small measuring cup marked in ml.",
       "tsp1": "**Measure, don't guess.** {v} is about 1 teaspoon (1 teaspoon = 5 ml).",
       "tsp": "**Measure, don't guess.** {v} is about {n} teaspoons (1 teaspoon = 5 ml).",
       "tbsp": "**Measure, don't guess.** {v} is about {n} tablespoons (1 tablespoon = 15 ml).",

@@ -129,9 +129,9 @@ R.uses = u => `
   <div class="grid">${u.combos.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>
   <h3 id="charAsh">${fmt(u.charAsh.title)}</h3>
   <p>${fmt(u.charAsh.lead)}</p>
-  <div class="grid">${u.charAsh.items.map(k => `<div class="card"><div class="row"><span class="ico" aria-hidden="true">${k.icon}</span><div style="flex:1"><h3>${fmt(k.t)}</h3>
-    <p><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(k.rate)}</span></p></div></div>
-    <ul>${k.points.map(x => `<li>${fmt(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+  <div class="grid g2">${u.charAsh.items.map(k => `<div class="card"><div class="row" style="align-items:center"><span class="ico" aria-hidden="true">${k.icon}</span><h3 style="margin:0">${fmt(k.t)}</h3></div>
+    <p class="dose"><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(k.rate)}</span></p>
+    <ul class="pts">${k.points.map(x => `<li>${fmt(x)}</li>`).join("")}</ul></div>`).join("")}</div>
   <div class="note warn">${fmt(u.charAsh.rule)}</div>`;
 
 R.calc = c => `
@@ -205,7 +205,7 @@ function cycleSVG(c) {
 /* Kiln: smoke colour and the collection verdict follow the chimney (flue gas) temperature */
 const KILN = [ // upper bound of the chimney-outlet temperature in °C, smoke colour, class  {1,2,3}
   { max: 80, col: "#F2F2EE", cls: "mid" },
-  { max: 151, col: "#D9B26A", cls: "ok" },
+  { max: 150, col: "#D9B26A", cls: "ok" },
   { max: 999, col: "#9AA3AE", cls: "bad" }];
 function drawKiln() {
   const el = $("#kilnSvg"); if (!el) return;
@@ -279,9 +279,9 @@ function drawMix() {
   el.innerHTML = `<svg viewBox="0 0 400 180" role="img" aria-label="${esc(f.title)}">
     <rect x="0" y="10" width="${ww}" height="56" fill="#7FB2D9"/><rect x="${ww}" y="10" width="${W - ww}" height="56" fill="#B86A1E"/>
     <text x="${ww / 2}" y="45" font-size="17" text-anchor="middle" font-weight="800" fill="#10283A">${esc(water.name)} ~${water.pct}%</text>
-    <text x="${ww + (W - ww) / 2}" y="45" font-size="15" text-anchor="middle" font-weight="800" fill="#fff">~${rest.pct}%</text>
+    <text x="${ww + (W - ww) / 2}" y="45" font-size="16" text-anchor="middle" font-weight="800" fill="#fff">~${rest.pct}%</text>
     <path d="M${ww} 68 L0 114 M400 68 L400 116" stroke="var(--muted)" stroke-dasharray="4 4"/>
-    <text x="200" y="100" font-size="14" text-anchor="middle" fill="var(--muted)">${esc(f.zoomLabel)}</text>
+    <text x="200" y="100" font-size="16" text-anchor="middle" fill="var(--muted)">${esc(f.zoomLabel)}</text>
     ${zoom}</svg>`;
   $("#mixLegend").innerHTML = `<span><i style="background:#7FB2D9"></i>${esc(water.name)} ~${water.pct}%</span><span><i style="background:#B86A1E"></i>${esc(rest.name)} ~${rest.pct}%</span>`
     + f.zoom.map((p, i) => `<span><i style="background:${cols[i]}"></i>${esc(p.name)} ${num(p.pct)}%</span>`).join("");
@@ -329,10 +329,11 @@ function calc() {
   $("#cOut2").innerHTML = fmt(fill(c.resultLine, { v: ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit, w: num(litres) + " " + c.lUnit, r: ratio }));
   $("#cOut3").innerHTML = fmt(u.note || "");
   const vs = ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit;
-  let tk = ml < 15 ? "tsp" : ml <= 150 ? "tbsp" : "jug";
-  const n = tk === "tsp" ? Math.max(1, Math.round(ml / 5 * 2) / 2) : Math.round(ml / 15 * 2) / 2;
-  if (n === 1 && tk !== "jug") tk += "1";
-  $("#cTip").innerHTML = fmt(fill(c.tip[tk], { v: vs, n: num(n) }));
+  let tk = ml < 2.5 ? "tiny" : ml < 15 ? "tsp" : ml <= 150 ? "tbsp" : "jug";
+  const n = tk === "tsp" ? Math.round(ml / 5 * 2) / 2 : Math.round(ml / 15 * 2) / 2;
+  if (n === 1 && (tk === "tsp" || tk === "tbsp")) tk += "1";
+  $("#cTip").hidden = !(ml > 0);
+  $("#cTip").innerHTML = ml > 0 ? fmt(fill(c.tip[tk], { v: vs, n: num(n) })) : "";
   const pct = Math.min(20 / ratio, .5); // the vinegar band, exaggerated 20× so a small dose is still visible
   const fillY = 30 + 120 * (1 - Math.min(litres / Math.max(litres, 16), 1) * .85);
   $("#tankSvg").innerHTML = `<svg viewBox="0 0 120 170" role="img" aria-label="${esc(c.tankLabel)}">
@@ -369,7 +370,9 @@ function drawQuiz() {
 }
 
 /* ---------- page, navigation ---------- */
+let calcState = null;
 function render() {
+  if ($("#cUse")) calcState = { use: $("#cUse").value, ratio: $("#cRatio").value, tank: $("#cTank").value, litres: $("#cLitres").value };
   document.documentElement.lang = L;
   document.title = P.ui.appName + " · " + P.ui.tagline;
   $$("[data-t]").forEach(e => { const v = get(e.dataset.t); if (v != null) e.textContent = v; });
@@ -391,14 +394,20 @@ function wire() {
   filt($("#cmpChips"), $("#cmpList"), "data-cls");
   filt($("#useChips"), $("#useList"), "data-cat");
   ["cUse"].forEach(id => $("#" + id).onchange = e => setUse(+e.target.value));
-  ["cRatio", "cTank", "cLitres"].forEach(id => $("#" + id).oninput = calc);
+  ["cTank", "cLitres"].forEach(id => $("#" + id).oninput = calc);
+  $("#cRatio").oninput = () => {
+    const u = +$("#cUse").value;
+    if (u && +$("#cRatio").value !== P.calc.uses[u].ratio) $("#cUse").value = 0;
+    calc();
+  };
   $("#cTank").onchange = calc;
-  setUse(2);
+  if (calcState) { $("#cUse").value = calcState.use; $("#cRatio").value = calcState.ratio; $("#cTank").value = calcState.tank; $("#cLitres").value = calcState.litres; calc(); }
+  else setUse(2);
   $$("[data-calc]").forEach(b => b.onclick = () => {
     const it = P.uses.items[+b.dataset.calc]; go("calc"); setUse(it.calc);
   });
   $$("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
-  QZ = { i: 0, score: 0 }; drawQuiz();
+  drawQuiz(); // a language change keeps the quiz where it was
 }
 /* Sections 1–8 are numbered; the glossary and sources are reference pages after a divider (as in Soil Recovery). */
 const REF = ["glossary", "sources"], NUMBERED = SECTIONS.filter(x => !REF.includes(x));

@@ -824,6 +824,7 @@
     "mlUnit": "ml",
     "lUnit": "L",
     "tip": {
+      "tiny": "**Sukat, jangan agak.** {v} kurang daripada satu sudu kecil: sukat dengan picagari atau cawan penyukat kecil bertanda ml.",
       "tsp1": "**Sukat, jangan agak.** {v} lebih kurang 1 sudu kecil (1 sudu kecil = 5 ml).",
       "tsp": "**Sukat, jangan agak.** {v} lebih kurang {n} sudu kecil (1 sudu kecil = 5 ml).",
       "tbsp": "**Sukat, jangan agak.** {v} lebih kurang {n} sudu besar (1 sudu besar = 15 ml).",
