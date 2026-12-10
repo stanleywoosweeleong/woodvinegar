@@ -54,6 +54,7 @@ manifest.webmanifest  PWA manifest
 icons/                App icons and link-preview image (tools/make_icons.py)
 tools/make_qr.py      Offline QR code for the share box
 tests/                Browser tests
+docs/research/        Research notes behind the content (calcium.md: liquid calcium card)
 ```
 
 ## Making a change

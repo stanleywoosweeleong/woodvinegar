@@ -25,3 +25,6 @@ Follow these on every change. They come from the owner's requests.
 
 ## Before pushing
 Run `python3 build.py`, then `node tests/app-test.js index.html`, `node tests/back-test.js index.html` and `node tests/offline-test.js`. Publish by pushing to `main` (GitHub Pages).
+
+## Research notes
+- `docs/research/calcium.md`: evidence behind the liquid calcium card (shells or GML steeped in wood vinegar). No crop trial of the wood-vinegar version exists; keep the card's "Do not claim" limits when editing it.
