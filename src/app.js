@@ -115,7 +115,7 @@ R.uses = u => `
   <div id="useList">${u.items.map((it, i) => `<div class="card" data-cat="${it.cat}">
     <div class="row"><span class="ico" aria-hidden="true">${it.icon}</span><div style="flex:1"><h3>${fmt(it.t)}</h3>
     <p><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(it.rate)}</span></p></div></div>
-    <p><b>${esc(u.howLabel)}:</b> ${fmt(it.how)}</p>
+    ${Array.isArray(it.how) ? `<p><b>${esc(u.howLabel)}:</b></p><ol class="steps-ol">${it.how.map(x => `<li>${fmt(x)}</li>`).join("")}</ol>` : `<p><b>${esc(u.howLabel)}:</b> ${fmt(it.how)}</p>`}
     <p><b>${esc(u.whyLabel)}:</b> ${fmt(it.why)}</p>
     ${it.caution ? `<p class="muted"><b>${esc(u.cautionLabel)}:</b> ${fmt(it.caution)}</p>` : ""}
     ${it.calc ? `<button type="button" class="btn alt" data-calc="${i}">${esc(u.toCalc)}</button>` : ""}
@@ -322,8 +322,9 @@ function calc() {
   $("#cOut2").innerHTML = fmt(fill(c.resultLine, { v: ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit, w: num(litres) + " " + c.lUnit, r: ratio }));
   $("#cOut3").innerHTML = fmt(u.note || "");
   const vs = ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit;
-  const tk = ml < 7.5 ? "tsp1" : ml < 15 ? "tsp" : ml <= 150 ? "tbsp" : "jug";
+  let tk = ml < 15 ? "tsp" : ml <= 150 ? "tbsp" : "jug";
   const n = tk === "tsp" ? Math.max(1, Math.round(ml / 5 * 2) / 2) : Math.round(ml / 15 * 2) / 2;
+  if (n === 1 && tk !== "jug") tk += "1";
   $("#cTip").innerHTML = fmt(fill(c.tip[tk], { v: vs, n: num(n) }));
   const pct = Math.min(20 / ratio, .5); // the vinegar band, exaggerated 20× so a small dose is still visible
   const fillY = 30 + 120 * (1 - Math.min(litres / Math.max(litres, 16), 1) * .85);

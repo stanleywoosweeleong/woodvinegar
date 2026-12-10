@@ -510,7 +510,7 @@
       "compost": "Compost",
       "animal": "Livestock"
     },
-    "rateLabel": "Rate in studies",
+    "rateLabel": "Dose",
     "howLabel": "How",
     "whyLabel": "Evidence",
     "cautionLabel": "Caution",
@@ -565,6 +565,23 @@
         "how": "Spray the leaves at 1:400 before a cold spell, as in the rapeseed trial, or soak seeds at 1:900 before sowing, as in the wheat drought study. {14,16}",
         "why": "Rapeseed seedlings sprayed before cold had 22% more leaf area and 31% more biomass. The review found the biggest yield gains under salt, drought or disease stress. {13,15,16}",
         "caution": ""
+      },
+      {
+        "cat": "crop",
+        "icon": "🥚",
+        "calc": 7,
+        "t": "Liquid calcium from shells or GML",
+        "rate": "Steep 100 g shells or GML in 1 L wood vinegar; spray at 1:1000 (1 ml per litre, 16 ml per 16 L sprayer)",
+        "how": [
+          "Start with **settled** wood vinegar: stood at least 3 months, with the oil and tar removed. Steeping shells does not fix new, unsettled liquid. {1,2,10}",
+          "Clean eggshells, cockle or oyster shells, peel off the inner skin, crush them and roast lightly until light tan. GML needs no roasting. {33}",
+          "Put **100 g in 1 L** of wood vinegar. Fill the container no more than two-thirds and cover it with cloth, not a tight lid: it gives off a lot of gas. {33}",
+          "Steep **at least 7–10 days for shells**. Give **GML 2–4 weeks** (our estimate), because dolomite dissolves more than 10 times slower. Swirl now and then. {33,37}",
+          "It is done when a fresh piece of shell no longer fizzes; if it still fizzes, add shell and wait 1–2 more days. {33} The bubbles stop before the acid is used up, so a pH strip reading of about 6–7 is a surer sign (our estimate from the chemistry).",
+          "Strain, label and store cool and dark. Dilute 1:1000 and mist flowers, young fruit and new leaves in early morning or evening, without run-off. {33}"
+        ],
+        "why": "The acid dissolves shell into calcium acetate. 1 L at 5% acidity can dissolve about 42 g of shell, holding about 17 g of calcium; extra shell just stays behind. GML gives about half the calcium, plus magnesium. In a tomato trial, calcium acetate sprays cut blossom-end rot from about 4.6 to 2.4 fruits per plant, but at about 54–300 mg of calcium per litre, more than this spray at 1:1000 (about 17 mg). {34}",
+        "caution": "No published crop trial of the wood-vinegar version exists; the method follows the University of Hawaii recipe made with brown rice vinegar. {33} Calcium hardly moves inside the plant, so a spray helps only the parts it wets, and even watering and soil calcium matter more. {35} Don't tank-mix with phosphate or sulphate fertilisers: they form a solid that settles out. {36} Use only shells, GML or agricultural lime, never quicklime, slaked lime or wood ash. Try it on a few plants first."
       },
       {
         "cat": "protect",
@@ -752,6 +769,11 @@
         "t": "Rice, with manure (1:300)",
         "ratio": 300,
         "note": "As in the Thai rice trial. {19}"
+      },
+      {
+        "t": "Liquid calcium (1:1000)",
+        "ratio": 1000,
+        "note": "The University of Hawaii rate for home-made liquid calcium. {33}"
       }
     ],
     "ratioLabel": "1 part wood vinegar to … parts water",
@@ -772,7 +794,8 @@
       "tsp1": "**Measure, don't guess.** {v} is about 1 teaspoon (1 teaspoon = 5 ml).",
       "tsp": "**Measure, don't guess.** {v} is about {n} teaspoons (1 teaspoon = 5 ml).",
       "tbsp": "**Measure, don't guess.** {v} is about {n} tablespoons (1 tablespoon = 15 ml).",
-      "jug": "**Measure, don't guess.** {v} is too much for a spoon: use a measuring jug marked in ml or litres."
+      "jug": "**Measure, don't guess.** {v} is too much for a spoon: use a measuring jug marked in ml or litres.",
+      "tbsp1": "**Measure, don't guess.** {v} is about 1 tablespoon (1 tablespoon = 15 ml)."
     },
     "warn": "Stronger is not better: above about 6% (1:16) crops are harmed, and above 10% it kills plants. {13}"
   },
@@ -791,7 +814,7 @@
     "dontTitle": "Don't",
     "donts": [
       "Don't use fresh crude liquid or the tar layer: the tar holds most of the PAHs. {3,10}",
-      "Don't mix it with lime, wood ash or other alkaline products. {2}",
+      "Don't mix it with lime, wood ash or other alkaline products. {2} The liquid calcium recipe is the exception: there the shells are meant to use up the acid.",
       "Don't go stronger than needed: 2–5% harms soil life, and above 6% harms crops. {13,23}",
       "Don't pour crude liquor or tar into drains, soil or streams. {4,9}",
       "Don't drink it or use it as food vinegar: crude wood vinegar contains methanol. {1}",

@@ -510,7 +510,7 @@
       "compost": "Kompos",
       "animal": "Ternakan"
     },
-    "rateLabel": "Kadar dalam kajian",
+    "rateLabel": "Dos",
     "howLabel": "Cara",
     "whyLabel": "Bukti",
     "cautionLabel": "Awas",
@@ -565,6 +565,23 @@
         "how": "Sembur daun pada 1:400 sebelum cuaca sejuk, seperti dalam ujian kanola, atau rendam benih pada 1:900 sebelum menanam, seperti dalam kajian kemarau gandum. {14,16}",
         "why": "Anak benih kanola yang disembur sebelum cuaca sejuk mempunyai 22% lebih luas daun dan 31% lebih biojisim. Ulasan mendapati peningkatan hasil terbesar di bawah tekanan garam, kemarau atau penyakit. {13,15,16}",
         "caution": ""
+      },
+      {
+        "cat": "crop",
+        "icon": "🥚",
+        "calc": 7,
+        "t": "Kalsium cecair daripada kulit kerang atau GML",
+        "rate": "Rendam 100 g kulit kerang atau GML dalam 1 L cuka kayu; sembur pada 1:1000 (1 ml seliter, 16 ml bagi penyembur 16 L)",
+        "how": [
+          "Mulakan dengan cuka kayu yang **sudah dimendapkan**: dibiarkan sekurang-kurangnya 3 bulan, dan lapisan minyak serta tar dibuang. Merendam kulit kerang tidak membaiki cecair baru yang belum mendap. {1,2,10}",
+          "Bersihkan kulit telur, kulit kerang atau kulit tiram, buang selaput dalam, hancurkan dan panggang perlahan hingga perang muda. GML tidak perlu dipanggang. {33}",
+          "Masukkan **100 g ke dalam 1 L** cuka kayu. Isi bekas tidak lebih dua pertiga dan tutup dengan kain, bukan penutup ketat: banyak gas terbebas. {33}",
+          "Rendam **sekurang-kurangnya 7–10 hari untuk kulit kerang**. Beri **GML 2–4 minggu** (anggaran kami), kerana dolomit larut lebih 10 kali lebih perlahan. Goncang sekali-sekala. {33,37}",
+          "Ia siap apabila sekeping kulit baru tidak lagi berbuih; jika masih berbuih, tambah kulit dan tunggu 1–2 hari lagi. {33} Buih berhenti sebelum asid habis digunakan, jadi bacaan jalur pH sekitar 6–7 lebih pasti (anggaran kami daripada kimianya).",
+          "Tapis, labelkan dan simpan di tempat sejuk dan gelap. Cairkan 1:1000 dan sembur halus pada bunga, buah muda dan daun baharu pada awal pagi atau petang, tanpa meleleh. {33}"
+        ],
+        "why": "Asid melarutkan kulit kerang menjadi kalsium asetat. 1 L pada keasidan 5% boleh melarutkan kira-kira 42 g kulit, mengandungi kira-kira 17 g kalsium; lebihan kulit hanya tinggal di dasar. GML memberi kira-kira separuh kalsium, serta magnesium. Dalam satu ujian tomato, semburan kalsium asetat mengurangkan reput hujung bunga daripada kira-kira 4.6 kepada 2.4 buah sepokok, tetapi pada kira-kira 54–300 mg kalsium seliter, lebih tinggi daripada semburan 1:1000 ini (kira-kira 17 mg). {34}",
+        "caution": "Tiada ujian tanaman yang diterbitkan untuk versi cuka kayu; kaedah ini mengikut resipi Universiti Hawaii yang menggunakan cuka beras perang. {33} Kalsium hampir tidak bergerak dalam pokok, jadi semburan hanya membantu bahagian yang terkena, dan penyiraman sekata serta kalsium tanah lebih penting. {35} Jangan campur dalam tangki dengan baja fosfat atau sulfat: ia membentuk mendakan. {36} Guna hanya kulit kerang, GML atau batu kapur pertanian, jangan sekali-kali kapur tohor, kapur mati atau abu kayu. Cuba pada beberapa pokok dahulu."
       },
       {
         "cat": "protect",
@@ -752,6 +769,11 @@
         "t": "Padi, dengan baja kandang (1:300)",
         "ratio": 300,
         "note": "Seperti dalam ujian padi di Thailand. {19}"
+      },
+      {
+        "t": "Kalsium cecair (1:1000)",
+        "ratio": 1000,
+        "note": "Kadar Universiti Hawaii untuk kalsium cecair buatan sendiri. {33}"
       }
     ],
     "ratioLabel": "1 bahagian cuka kayu kepada … bahagian air",
@@ -772,7 +794,8 @@
       "tsp1": "**Sukat, jangan agak.** {v} lebih kurang 1 sudu kecil (1 sudu kecil = 5 ml).",
       "tsp": "**Sukat, jangan agak.** {v} lebih kurang {n} sudu kecil (1 sudu kecil = 5 ml).",
       "tbsp": "**Sukat, jangan agak.** {v} lebih kurang {n} sudu besar (1 sudu besar = 15 ml).",
-      "jug": "**Sukat, jangan agak.** {v} terlalu banyak untuk disukat dengan sudu: guna jag penyukat bertanda ml atau liter."
+      "jug": "**Sukat, jangan agak.** {v} terlalu banyak untuk disukat dengan sudu: guna jag penyukat bertanda ml atau liter.",
+      "tbsp1": "**Sukat, jangan agak.** {v} lebih kurang 1 sudu besar (1 sudu besar = 15 ml)."
     },
     "warn": "Lebih pekat bukan lebih baik: melebihi kira-kira 6% (1:16) tanaman rosak, dan melebihi 10% ia membunuh tumbuhan. {13}"
   },
@@ -791,7 +814,7 @@
     "dontTitle": "Jangan",
     "donts": [
       "Jangan guna cecair mentah yang segar atau lapisan tar: tar menyimpan kebanyakan PAH. {3,10}",
-      "Jangan campur dengan kapur, abu kayu atau produk beralkali lain. {2}",
+      "Jangan campur dengan kapur, abu kayu atau produk beralkali lain. {2} Resipi kalsium cecair ialah pengecualian: di situ kulit kerang memang bertujuan menghabiskan asid.",
       "Jangan guna lebih pekat daripada yang perlu: 2–5% merosakkan hidupan tanah, dan melebihi 6% merosakkan tanaman. {13,23}",
       "Jangan tuang cecair mentah atau tar ke dalam longkang, tanah atau sungai. {4,9}",
       "Jangan minum atau gunakan sebagai cuka makanan: cuka kayu mentah mengandungi metanol. {1}",
