@@ -1,0 +1,485 @@
+"use strict";
+/* Wood Vinegar app. PACKS (language packs), SOURCES and BUILD are inlined by build.py. */
+const APP_URL = "https://stanleywoosweeleong.github.io/woodvinegar/";
+const SECTIONS = ["home", "make", "refine", "compounds", "uses", "calc", "safety", "quiz", "glossary", "sources"];
+const LANGS = ["en", "zh-Hans", "zh-Hant", "ms"];
+const LS = { lang: "wv-lang", theme: "wv-theme", sec: "wv-sec" };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+let L = "en", P = PACKS.en, cur = "home";
+
+/* ---------- text helpers ---------- */
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+/* **bold**, *italic*, {3} or {3,7} citations */
+function fmt(s) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\*(.+?)\*/g, "<i>$1</i>")
+    .replace(/\{([\d,\s]+)\}/g, (m, list) => '<sup class="cite">[' + list.split(",").map(n => n.trim()).filter(Boolean)
+      .map(n => `<a href="#src-${n}" data-src="${n}" aria-label="${esc(P.ui.source)} ${n}">${n}</a>`).join(",") + "]</sup>");
+}
+function get(path) { return path.split(".").reduce((o, k) => (o == null ? o : o[k]), P); }
+const paras = a => (Array.isArray(a) ? a : [a]).map(p => `<p>${fmt(p)}</p>`).join("");
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+const num = n => n.toLocaleString(L === "ms" ? "ms-MY" : L.startsWith("zh") ? "zh-CN" : "en-GB", { maximumFractionDigits: n < 10 ? 1 : 0 });
+
+/* ---------- section renderers ---------- */
+const R = {};
+
+R.home = h => `
+  <h2>${fmt(h.title)}</h2>
+  <p class="lead">${fmt(h.lead)}</p>
+  <div class="names">${h.names.map(n => `<span class="pill">${esc(n)}</span>`).join("")}</div>
+  <figure class="fig" id="cycleFig">${cycleSVG(h.cycle)}<figcaption>${fmt(h.cycle.caption)}</figcaption></figure>
+  <div class="card"><h3>${fmt(h.whatTitle)}</h3>${paras(h.what)}</div>
+  <h3>${fmt(h.benefitsTitle)}</h3>
+  <div class="grid">${h.benefits.map(b => `<div class="card"><div class="row"><span class="ico" aria-hidden="true">${b.icon}</span><div><h3>${fmt(b.t)}</h3><p>${fmt(b.d)}</p></div></div></div>`).join("")}</div>
+  <div class="note warn" style="margin-top:14px">${fmt(h.honest)}</div>
+  <h3>${fmt(h.startTitle)}</h3>
+  <div class="grid">${h.start.map(s => `<button type="button" class="card btn sec" style="justify-content:flex-start;text-align:left;min-height:64px" data-go="${s.sec}">${fmt(s.t)}</button>`).join("")}</div>`;
+
+R.make = m => `
+  <h2>${fmt(m.title)}</h2>
+  <p class="lead">${fmt(m.lead)}</p>
+  <figure class="fig">
+    <h3>${fmt(m.kilnFig.title)}</h3>
+    <div id="kilnSvg"></div>
+    <div class="ctl"><label for="kilnT">${fmt(m.kilnFig.label)}: <span class="readout" id="kilnRead"></span></label>
+    <input type="range" id="kilnT" min="40" max="350" step="5" value="120"></div>
+    <div id="kilnStatus" class="status" aria-live="polite"></div>
+    <figcaption>${fmt(m.kilnFig.caption)}</figcaption>
+  </figure>
+  <h3>${fmt(m.stepsTitle)}</h3>
+  <ol class="steps">${m.steps.map(s => `<li><h3>${fmt(s.t)}</h3>${paras(s.d)}</li>`).join("")}</ol>
+  <h3>${fmt(m.kilnsTitle)}</h3>
+  <div class="grid">${m.kilns.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>
+  <h3 style="margin-top:16px">${fmt(m.feedTitle)}</h3>
+  <p>${fmt(m.feedLead)}</p>
+  <div class="tbl"><table><thead><tr>${m.feedHead.map(x => `<th>${fmt(x)}</th>`).join("")}</tr></thead>
+  <tbody>${m.feeds.map(f => `<tr><td><b>${fmt(f.name)}</b></td><td>${fmt(f.note)}</td></tr>`).join("")}</tbody></table></div>
+  <div class="note warn">${fmt(m.avoid)}</div>`;
+
+R.refine = r => `
+  <h2>${fmt(r.title)}</h2>
+  <p class="lead">${fmt(r.lead)}</p>
+  <figure class="fig">
+    <h3>${fmt(r.jarFig.title)}</h3>
+    <div id="jarSvg"></div>
+    <div class="ctl"><label for="jarM">${fmt(r.jarFig.label)}: <span class="readout" id="jarRead"></span></label>
+    <input type="range" id="jarM" min="0" max="6" step="0.5" value="0"></div>
+    <div id="jarStatus" class="status" aria-live="polite"></div>
+    <figcaption>${fmt(r.jarFig.caption)}</figcaption>
+  </figure>
+  <h3>${fmt(r.stepsTitle)}</h3>
+  <ol class="steps">${r.steps.map(s => `<li><h3>${fmt(s.t)}</h3>${paras(s.d)}</li>`).join("")}</ol>
+  <h3>${fmt(r.qualityTitle)}</h3>
+  <p>${fmt(r.qualityLead)}</p>
+  <div class="tbl"><table><thead><tr>${r.qualityHead.map(x => `<th>${fmt(x)}</th>`).join("")}</tr></thead>
+  <tbody>${r.quality.map(q => `<tr>${q.map((c, i) => `<td>${i ? fmt(c) : "<b>" + fmt(c) + "</b>"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <div class="card"><h3>${fmt(r.checksTitle)}</h3><ul>${r.checks.map(c => `<li>${fmt(c)}</li>`).join("")}</ul></div>`;
+
+R.compounds = c => `
+  <h2>${fmt(c.title)}</h2>
+  <p class="lead">${fmt(c.lead)}</p>
+  <figure class="fig"><h3>${fmt(c.mixFig.title)}</h3><div id="mixSvg"></div><div class="legend" id="mixLegend"></div><figcaption>${fmt(c.mixFig.caption)}</figcaption></figure>
+  <h3>${fmt(c.classesTitle)}</h3>
+  <div class="chips" id="cmpChips" role="group" aria-label="${esc(c.classesTitle)}">
+    <button type="button" class="chip" data-f="all" aria-pressed="true">${esc(c.filterAll)}</button>
+    ${c.classes.map(k => `<button type="button" class="chip" data-f="${k.id}" aria-pressed="false">${esc(k.name)}</button>`).join("")}
+  </div>
+  <div id="cmpList">${c.classes.map(k => `<div class="card" data-cls="${k.id}">
+    <div class="row"><span class="ico" aria-hidden="true" style="background:${CLS_COL[k.id] || "var(--surface2)"}33">${k.icon}</span>
+    <div><h3>${fmt(k.name)}</h3><p class="muted">${fmt(k.share)}</p></div></div>
+    ${paras(k.does)}
+    <div class="tbl"><table><thead><tr><th>${esc(c.cmpHead[0])}</th><th>${esc(c.cmpHead[1])}</th></tr></thead><tbody>
+    ${k.examples.map(e => `<tr><td><b>${fmt(e.n)}</b></td><td>${fmt(e.role)}</td></tr>`).join("")}</tbody></table></div></div>`).join("")}
+  </div>
+  <figure class="fig">
+    <h3>${fmt(c.doseFig.title)}</h3>
+    <div id="doseSvg"></div>
+    <div class="ctl"><label for="doseR">${fmt(c.doseFig.label)}: <span class="readout" id="doseRead"></span></label>
+    <input type="range" id="doseR" min="0" max="100" step="1" value="70"></div>
+    <div id="doseStatus" class="status" aria-live="polite"></div>
+    <figcaption>${fmt(c.doseFig.caption)}</figcaption>
+  </figure>`;
+
+R.uses = u => `
+  <h2>${fmt(u.title)}</h2>
+  <p class="lead">${fmt(u.lead)}</p>
+  <div class="note">${fmt(u.ratioNote)}</div>
+  <div class="chips" id="useChips" role="group" aria-label="${esc(u.filterLabel)}">
+    <button type="button" class="chip" data-f="all" aria-pressed="true">${esc(u.cats.all)}</button>
+    ${Object.keys(u.cats).filter(k => k !== "all").map(k => `<button type="button" class="chip" data-f="${k}" aria-pressed="false">${esc(u.cats[k])}</button>`).join("")}
+  </div>
+  <div id="useList">${u.items.map((it, i) => `<div class="card" data-cat="${it.cat}">
+    <div class="row"><span class="ico" aria-hidden="true">${it.icon}</span><div style="flex:1"><h3>${fmt(it.t)}</h3>
+    <p><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(it.rate)}</span></p></div></div>
+    <p><b>${esc(u.howLabel)}:</b> ${fmt(it.how)}</p>
+    <p><b>${esc(u.whyLabel)}:</b> ${fmt(it.why)}</p>
+    ${it.caution ? `<p class="muted"><b>${esc(u.cautionLabel)}:</b> ${fmt(it.caution)}</p>` : ""}
+    ${it.calc ? `<button type="button" class="btn sec" data-calc="${i}">${esc(u.toCalc)}</button>` : ""}
+  </div>`).join("")}</div>
+  <h3>${fmt(u.evidenceTitle)}</h3>
+  <p>${fmt(u.evidenceLead)}</p>
+  <div class="tbl"><table><thead><tr>${u.evidenceHead.map(x => `<th>${fmt(x)}</th>`).join("")}</tr></thead>
+  <tbody>${u.evidence.map(e => `<tr>${e.map(c => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <h3>${fmt(u.comboTitle)}</h3>
+  <div class="grid">${u.combos.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>`;
+
+R.calc = c => `
+  <h2>${fmt(c.title)}</h2>
+  <p class="lead">${fmt(c.lead)}</p>
+  <div class="card">
+    <div class="field"><label for="cUse">${esc(c.useLabel)}</label>
+      <select id="cUse">${c.uses.map((u, i) => `<option value="${i}">${esc(u.t)}</option>`).join("")}</select></div>
+    <div class="field"><label for="cRatio">${esc(c.ratioLabel)}</label>
+      <input type="number" id="cRatio" min="1" max="5000" step="1" inputmode="numeric"></div>
+    <div class="field"><label for="cTank">${esc(c.tankLabel)}</label>
+      <select id="cTank">${c.tanks.map((t, i) => `<option value="${i}">${esc(t)}</option>`).join("")}</select></div>
+    <div class="field" id="cLitresWrap"><label for="cLitres">${esc(c.litresLabel)}</label>
+      <input type="number" id="cLitres" min="0.1" max="100000" step="0.1" inputmode="decimal" value="16"></div>
+  </div>
+  <div class="card" aria-live="polite">
+    <div class="row" style="align-items:center">
+      <div id="tankSvg" style="width:120px;flex:none"></div>
+      <div><div class="muted">${esc(c.addLabel)}</div><div class="big" id="cOut"></div><div id="cOut2"></div><div class="muted" id="cOut3"></div></div>
+    </div>
+  </div>
+  <div class="note">${fmt(c.tip)}</div>
+  <div class="note warn">${fmt(c.warn)}</div>`;
+
+R.safety = s => `
+  <h2>${fmt(s.title)}</h2>
+  <p class="lead">${fmt(s.lead)}</p>
+  <div class="grid">
+    <div class="card"><h3>✅ ${fmt(s.doTitle)}</h3><ul>${s.dos.map(x => `<li>${fmt(x)}</li>`).join("")}</ul></div>
+    <div class="card"><h3>⛔ ${fmt(s.dontTitle)}</h3><ul>${s.donts.map(x => `<li>${fmt(x)}</li>`).join("")}</ul></div>
+  </div>
+  <div class="card" style="margin-top:12px"><h3>${fmt(s.riskTitle)}</h3>${s.risks.map(x => `<details><summary>${fmt(x.t)}</summary>${paras(x.d)}</details>`).join("")}</div>
+  <div class="card"><h3>${fmt(s.buyTitle)}</h3><ul>${s.buy.map(x => `<li>${fmt(x)}</li>`).join("")}</ul></div>
+  <div class="note">${fmt(s.limits)}</div>`;
+
+R.quiz = q => `
+  <h2>${fmt(q.title)}</h2>
+  <p class="lead">${fmt(q.lead)}</p>
+  <div class="card" id="quizBox"></div>`;
+
+R.glossary = g => `
+  <h2>${fmt(g.title)}</h2>
+  <p class="lead">${fmt(g.lead)}</p>
+  <div class="card">${g.items.map(x => `<details><summary>${fmt(x.t)}</summary><p>${fmt(x.d)}</p></details>`).join("")}</div>`;
+
+R.sources = s => `
+  <h2>${fmt(s.title)}</h2>
+  <p class="lead">${fmt(s.lead)}</p>
+  <ol class="src">${SOURCES.map((x, i) => `<li id="src-${i + 1}" lang="en">${esc(x.c)}${x.u ? ` <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.u.replace(/^https?:\/\/(dx\.)?/, ""))}</a>` : ""}</li>`).join("")}</ol>
+  <p class="foot">${fmt(P.ui.footer)} · ${esc(BUILD.date)} · <span class="wb-more" data-t="ui.moreApps">${esc(P.ui.moreApps)}</span>${L.startsWith("zh") ? "" : " "}<a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>`;
+
+/* ---------- pictures (drawn in code: offline, themed, translated) ---------- */
+const CLS_COL = { acids: "#D9902B", phenols: "#8A4B12", ketones: "#2B5B84", furans: "#6B8E23", alcohols: "#7A5AA6", sugars: "#B0526B" };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function cycleSVG(c) {
+  const box = (x, y, w, emoji, label) => `<g><rect x="${x}" y="${y}" width="${w}" height="78" rx="14" fill="var(--surface2)" stroke="var(--line)"/>
+    <text x="${x + w / 2}" y="${y + 34}" font-size="28" text-anchor="middle">${emoji}</text>
+    <text x="${x + w / 2}" y="${y + 64}" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc(label)}</text></g>`;
+  const arr = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah)"/>`;
+  return `<svg viewBox="0 0 640 210" role="img" aria-label="${esc(c.caption)}">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+  ${box(10, 66, 110, "🪵", c.wood)}${arr(122, 105, 150, 105)}
+  ${box(154, 66, 110, "🔥", c.kiln)}${arr(266, 92, 300, 52)}${arr(266, 118, 300, 160)}
+  ${box(304, 8, 140, "💨", c.smoke)}${box(304, 124, 140, "⬛", c.charcoal)}
+  ${arr(446, 47, 478, 47)}${box(482, 8, 148, "🧪", c.vinegar)}
+  ${arr(556, 88, 556, 120)}${box(482, 124, 148, "🌱", c.farm)}
+  ${arr(446, 163, 478, 163)}
+  </svg>`;
+}
+
+/* Kiln: smoke colour and the collection verdict follow the chimney (flue gas) temperature */
+const KILN = [ // upper bound °C, smoke colour, class
+  { max: 80, col: "#F2F2EE", cls: "mid" },
+  { max: 150, col: "#E7C77E", cls: "ok" },
+  { max: 400, col: "#8C9AAE", cls: "bad" },
+  { max: 999, col: "#D8E2EA", cls: "bad" }];
+function drawKiln() {
+  const el = $("#kilnSvg"); if (!el) return;
+  const t = +$("#kilnT").value, f = P.make.kilnFig;
+  const z = KILN.findIndex(k => t < k.max), Z = KILN[z], on = Z.cls === "ok";
+  const smokeOp = z === 3 ? .25 : .85;
+  const puffs = [0, 1, 2].map(i => `<circle class="anim-smoke" style="animation-delay:${i * 1.05}s" cx="${118 + i * 5}" cy="${52 - i * 4}" r="${13 + i * 3}" fill="${Z.col}" opacity="${smokeOp}"/>`).join("");
+  const fillH = on ? 34 : 6;
+  el.innerHTML = `<svg viewBox="0 0 480 250" role="img" aria-label="${esc(f.title)}">
+    <rect x="0" y="222" width="480" height="28" fill="#8A6A44" opacity=".35"/>
+    <path d="M30 222V150a90 70 0 0 1 180 0v72z" fill="#9C5B2E" stroke="#5A3210" stroke-width="3"/>
+    <path d="M60 222v-38a20 20 0 0 1 40 0v38z" fill="${t > 60 ? "#F28C28" : "#5A3210"}"/>
+    <path d="M66 222c4-16 10-20 14-30 4 10 10 14 14 30z" fill="#FFD25A" opacity="${t > 60 ? 1 : 0}"/>
+    <rect x="108" y="64" width="24" height="56" fill="#6E4A2A" stroke="#3E2610" stroke-width="2"/>
+    ${puffs}
+    <path d="M132 86 L360 150" stroke="#C9A36B" stroke-width="14" stroke-linecap="round"/>
+    <path d="M132 86 L360 150" stroke="#2F6B2A" stroke-width="3" stroke-dasharray="6 10" opacity=".8"/>
+    <text x="246" y="100" font-size="13" text-anchor="middle" fill="var(--ink)" transform="rotate(15 246 100)">${esc(f.condenser)}</text>
+    <circle cx="360" cy="160" r="4" fill="#C98A2B" class="${on ? "drip" : ""}" opacity="${on ? 1 : 0}"/>
+    <rect x="330" y="166" width="60" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="333" y="${219 - fillH}" width="54" height="${fillH}" rx="5" fill="#B86A1E" opacity=".85"/>
+    <text x="360" y="244" font-size="13" text-anchor="middle" fill="var(--ink)">${esc(f.jar)}</text>
+    <text x="120" y="238" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${esc(f.kiln)}</text>
+    <g transform="translate(400 30)"><rect width="66" height="34" rx="8" fill="var(--surface)" stroke="var(--line)"/>
+    <text x="33" y="23" font-size="16" font-weight="800" text-anchor="middle" fill="var(--accent)">${t} °C</text></g>
+    <path d="M400 47 L140 60" stroke="var(--muted)" stroke-dasharray="3 4"/>
+  </svg>`;
+  $("#kilnRead").textContent = t + " °C";
+  const st = $("#kilnStatus"); st.className = "status " + Z.cls;
+  st.innerHTML = `<b>${fmt(f.zones[z].name)}</b> — ${fmt(f.zones[z].d)}`;
+}
+
+/* Settling jar: three layers appear over the months */
+function drawJar() {
+  const el = $("#jarSvg"); if (!el) return;
+  const m = +$("#jarM").value, f = P.refine.jarFig, k = Math.min(m / 3, 1);
+  const top = 40, bot = 220, H = bot - top;
+  const oilH = 14 * k, tarH = 30 * k, midTop = top + oilH, midH = H - oilH - tarH;
+  const murk = 0.85 - 0.6 * k;
+  const lab = (y, txt, show) => show ? `<path d="M232 ${y} H262" stroke="var(--muted)"/><text x="268" y="${y + 5}" font-size="14" fill="var(--ink)">${esc(txt)}</text>` : "";
+  el.innerHTML = `<svg viewBox="0 0 440 250" role="img" aria-label="${esc(f.title)}">
+    <rect x="120" y="18" width="80" height="20" rx="4" fill="#5A3210"/>
+    <rect x="100" y="${top}" width="120" height="${H}" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>
+    <clipPath id="jc"><rect x="102" y="${top + 2}" width="116" height="${H - 4}" rx="12"/></clipPath>
+    <g clip-path="url(#jc)">
+      <rect x="100" y="${midTop}" width="120" height="${midH}" fill="#C27A2C"/>
+      <rect x="100" y="${midTop}" width="120" height="${midH}" fill="#3A2210" opacity="${murk}"/>
+      ${[...Array(14)].map((_, i) => `<circle cx="${112 + (i * 37) % 100}" cy="${midTop + 12 + ((i * 53) % Math.max(midH - 20, 1))}" r="2.5" fill="#1B0F06" opacity="${(1 - k) * .8}"/>`).join("")}
+      <rect x="100" y="${top}" width="120" height="${oilH}" fill="#E6C25A" opacity=".95"/>
+      <rect x="100" y="${bot - tarH}" width="120" height="${tarH}" fill="#140B05"/>
+    </g>
+    ${lab(top + oilH / 2, f.layers.oil, k > .3)}
+    ${lab(midTop + midH / 2, k > .3 ? f.layers.vinegar : f.layers.crude, true)}
+    ${lab(bot - tarH / 2, f.layers.tar, k > .3)}
+    <text x="40" y="${bot}" font-size="30" text-anchor="middle">${m >= 3 ? "✅" : "⏳"}</text>
+  </svg>`;
+  $("#jarRead").textContent = m === 0 ? f.fresh : fill(f.months, { n: num(m) });
+  const i = m < 1 ? 0 : m < 3 ? 1 : 2, st = $("#jarStatus");
+  st.className = "status " + ["bad", "mid", "ok"][i];
+  st.innerHTML = fmt(f.states[i]);
+}
+
+/* Composition bar (typical refined wood vinegar; numbers from the cited reviews, set in the pack) */
+function drawMix() {
+  const el = $("#mixSvg"); if (!el) return;
+  const parts = P.compounds.mixFig.parts, cols = ["#7FB2D9", "#D9902B", "#8A4B12", "#2B5B84", "#6B8E23", "#7A5AA6", "#9A8F80"];
+  let x = 0; const W = 600;
+  const bars = parts.map((p, i) => { const w = W * p.pct / 100, r = `<rect x="${x}" y="10" width="${w}" height="56" fill="${cols[i]}"><title>${esc(p.name)} ~${p.pct}%</title></rect>`; x += w; return r; }).join("");
+  const org = parts.slice(1), OW = 600, tot = org.reduce((a, p) => a + p.pct, 0); x = 0;
+  const zoom = org.map((p, i) => { const w = OW * p.pct / tot, r = `<rect x="${x}" y="110" width="${w}" height="44" fill="${cols[i + 1]}"/>` + (w > 60 ? `<text x="${x + w / 2}" y="137" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">${p.pct}%</text>` : ""); x += w; return r; }).join("");
+  const ow = W * parts[0].pct / 100;
+  el.innerHTML = `<svg viewBox="0 0 600 170" role="img" aria-label="${esc(P.compounds.mixFig.title)}">
+    ${bars}<text x="${ow / 2}" y="44" font-size="15" text-anchor="middle" font-weight="800" fill="#123">${esc(parts[0].name)} ~${parts[0].pct}%</text>
+    <path d="M${ow} 68 L0 106 M600 68 L600 106" stroke="var(--muted)" stroke-dasharray="4 4"/>
+    ${zoom}</svg>`;
+  $("#mixLegend").innerHTML = parts.map((p, i) => `<span><i style="background:${cols[i]}"></i>${esc(p.name)} ~${p.pct}%</span>`).join("");
+}
+
+/* Dose and response: the same liquid helps when weak and burns when strong */
+const DOSE_STOPS = [10, 20, 50, 100, 200, 300, 500, 800, 1000, 1500, 2000, 3000];
+function doseRatio(v) { // slider 0..100 → 1:10 … 1:3000 on a log scale, snapped to round numbers
+  const r = Math.exp(Math.log(10) + (Math.log(3000) - Math.log(10)) * v / 100);
+  return DOSE_STOPS.reduce((a, b) => Math.abs(b - r) < Math.abs(a - r) ? b : a);
+}
+function drawDose() {
+  const el = $("#doseSvg"); if (!el) return;
+  const r = doseRatio(+$("#doseR").value), f = P.compounds.doseFig;
+  const z = r <= 50 ? 0 : r < 200 ? 1 : r <= 1000 ? 2 : 3;
+  const leaf = ["#8B6B2E", "#7FA23A", "#2F8B2A", "#5E9E4A"][z], h = [40, 70, 100, 78][z], burn = z === 0;
+  const lv = (y, s) => `<path d="M160 ${y} q${-34 * s} ${-10 * s} ${-44 * s} ${-26 * s} q${26 * s} ${-2 * s} ${44 * s} ${26 * s}z" fill="${leaf}"/><path d="M160 ${y} q${34 * s} ${-10 * s} ${44 * s} ${-26 * s} q${-26 * s} ${-2 * s} ${-44 * s} ${26 * s}z" fill="${leaf}"/>`;
+  el.innerHTML = `<svg viewBox="0 0 480 220" role="img" aria-label="${esc(f.title)}">
+    <rect x="0" y="190" width="480" height="30" fill="#8A6A44" opacity=".35"/>
+    <path d="M160 190 V${190 - h - 30}" stroke="${burn ? "#6B4A20" : "#3E7A2A"}" stroke-width="5"/>
+    ${lv(190 - h * .35, .8)}${lv(190 - h * .75, 1)}${lv(190 - h - 25, .7)}
+    ${burn ? `<text x="160" y="${150 - h}" font-size="26" text-anchor="middle">🔥</text>` : ""}
+    ${z === 2 ? `<text x="200" y="${150 - h}" font-size="22">✨</text>` : ""}
+    <g transform="translate(270 40)">
+      <rect width="190" height="120" rx="12" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="95" y="34" text-anchor="middle" font-size="15" fill="var(--muted)">${esc(f.mix)}</text>
+      <text x="95" y="74" text-anchor="middle" font-size="30" font-weight="800" fill="var(--accent)">1 : ${r}</text>
+      <text x="95" y="104" text-anchor="middle" font-size="13" fill="var(--muted)">${esc(fill(f.per16, { ml: num(16000 / r) }))}</text>
+    </g></svg>`;
+  $("#doseRead").textContent = "1 : " + r;
+  const st = $("#doseStatus"); st.className = "status " + ["bad", "mid", "ok", "mid"][z];
+  st.innerHTML = `<b>${fmt(f.zones[z].name)}</b> — ${fmt(f.zones[z].d)}`;
+}
+
+/* Calculator */
+const TANK_L = [16, 20, 200, 1000, 0];
+function calc() {
+  const c = P.calc, u = c.uses[+$("#cUse").value];
+  const ti = +$("#cTank").value, custom = TANK_L[ti] === 0;
+  $("#cLitresWrap").hidden = !custom;
+  const litres = custom ? Math.max(+$("#cLitres").value || 0, 0) : TANK_L[ti];
+  const ratio = Math.max(+$("#cRatio").value || 0, 1);
+  const ml = litres * 1000 / ratio;
+  $("#cOut").textContent = ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit;
+  $("#cOut2").innerHTML = fmt(fill(c.resultLine, { v: ml >= 1000 ? num(ml / 1000) + " " + c.lUnit : num(ml) + " " + c.mlUnit, w: num(litres) + " " + c.lUnit, r: ratio }));
+  $("#cOut3").textContent = u.note || "";
+  const pct = Math.min(100 / ratio * 6, 1);
+  const fillY = 30 + 120 * (1 - Math.min(litres / Math.max(litres, 16), 1) * .85);
+  $("#tankSvg").innerHTML = `<svg viewBox="0 0 120 170" role="img" aria-label="${esc(c.tankLabel)}">
+    <rect x="20" y="20" width="80" height="140" rx="14" fill="none" stroke="var(--ink)" stroke-width="3"/>
+    <rect x="23" y="${fillY}" width="74" height="${157 - fillY}" rx="11" fill="#7FB2D9" opacity=".7"/>
+    <rect x="23" y="${157 - Math.max(4, 127 * pct)}" width="74" height="${Math.max(4, 127 * pct)}" rx="6" fill="#C27A2C"/>
+    <rect x="45" y="8" width="30" height="14" rx="3" fill="var(--muted)"/></svg>`;
+}
+function setUse(i) {
+  const u = P.calc.uses[i]; $("#cUse").value = i; $("#cRatio").value = u.ratio; calc();
+}
+
+/* Quiz */
+let QZ = { i: 0, score: 0, done: false };
+function drawQuiz() {
+  const box = $("#quizBox"); if (!box) return;
+  const q = P.quiz, items = q.items;
+  if (QZ.i >= items.length) {
+    box.innerHTML = `<h3>${fmt(fill(q.score, { s: QZ.score, n: items.length }))}</h3><p>${"⭐".repeat(QZ.score)}</p><button type="button" class="btn" id="qAgain">${esc(q.again)}</button>`;
+    $("#qAgain").onclick = () => { QZ = { i: 0, score: 0 }; drawQuiz(); }; return;
+  }
+  const it = items[QZ.i];
+  box.innerHTML = `<p class="muted">${esc(fill(q.progress, { i: QZ.i + 1, n: items.length }))}</p><h3>${fmt(it.q)}</h3>
+    ${it.opts.map((o, j) => `<button type="button" class="qopt" data-j="${j}">${fmt(o)}</button>`).join("")}
+    <div id="qWhy" aria-live="polite"></div>`;
+  $$(".qopt", box).forEach(b => b.onclick = () => {
+    if (box.dataset.answered === "1") return; box.dataset.answered = "1";
+    const j = +b.dataset.j, right = j === it.a; if (right) QZ.score++;
+    $$(".qopt", box)[it.a].classList.add("right"); if (!right) b.classList.add("wrong");
+    $("#qWhy").innerHTML = `<p class="status ${right ? "ok" : "bad"}">${esc(right ? q.right : q.wrong)}</p><p>${fmt(it.why)}</p><button type="button" class="btn" id="qNext">${esc(q.next)}</button>`;
+    $("#qNext").onclick = () => { QZ.i++; box.dataset.answered = ""; drawQuiz(); };
+    $("#qNext").focus();
+  });
+}
+
+/* ---------- page, navigation ---------- */
+function render() {
+  document.documentElement.lang = L;
+  document.title = P.ui.appName + " · " + P.ui.tagline;
+  $$("[data-t]").forEach(e => { const v = get(e.dataset.t); if (v != null) e.textContent = v; });
+  const wb = $(".wb-more"); if (wb && wb.nextSibling && wb.nextSibling.nodeType === 3) wb.nextSibling.textContent = L.startsWith("zh") ? "" : " ";
+  $("#tabs").innerHTML = SECTIONS.map(s => `<li><button type="button" data-sec="${s}">${esc(P.ui.tabs[s])}</button></li>`).join("");
+  $("#menuList").innerHTML = SECTIONS.map((s, i) => `<li><button type="button" data-sec="${s}"><span class="n">${i + 1}</span>${esc(P.ui.tabs[s])}</button></li>`).join("");
+  $("#main").innerHTML = SECTIONS.map(s => `<section class="sec" id="sec-${s}" data-s="${s}" hidden>${R[s](P[s])}</section>`).join("")
+    + `<p class="foot">${fmt(P.ui.footer)}</p>`;
+  wire();
+  show(cur, false);
+}
+function wire() {
+  $("#kilnT").oninput = drawKiln; $("#jarM").oninput = drawJar; $("#doseR").oninput = drawDose;
+  drawKiln(); drawJar(); drawMix(); drawDose();
+  const filt = (chips, list, attr) => $$(".chip", chips).forEach(b => b.onclick = () => {
+    $$(".chip", chips).forEach(x => x.setAttribute("aria-pressed", x === b));
+    $$(`[${attr}]`, list).forEach(c => c.hidden = b.dataset.f !== "all" && c.getAttribute(attr) !== b.dataset.f);
+  });
+  filt($("#cmpChips"), $("#cmpList"), "data-cls");
+  filt($("#useChips"), $("#useList"), "data-cat");
+  ["cUse"].forEach(id => $("#" + id).onchange = e => setUse(+e.target.value));
+  ["cRatio", "cTank", "cLitres"].forEach(id => $("#" + id).oninput = calc);
+  $("#cTank").onchange = calc;
+  setUse(+($("#cUse").value || 0));
+  $$("[data-calc]").forEach(b => b.onclick = () => {
+    const it = P.uses.items[+b.dataset.calc]; show("calc"); setUse(it.calc - 1);
+  });
+  $$("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+  QZ = { i: 0, score: 0 }; drawQuiz();
+}
+function show(s, scroll = true) {
+  if (!SECTIONS.includes(s)) s = "home";
+  cur = s; try { localStorage.setItem(LS.sec, s); } catch (e) { }
+  $$(".sec").forEach(x => x.hidden = x.dataset.s !== s);
+  $$("#tabs button, #menuList button").forEach(b => b.dataset.sec === s ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  const i = SECTIONS.indexOf(s);
+  $("#curBtn").textContent = `${i + 1}/${SECTIONS.length} · ${P.ui.tabs[s]}`;
+  $("#prog").style.width = ((i + 1) / SECTIONS.length * 100) + "%";
+  $("#prevBtn").disabled = i === 0; $("#nextBtn").disabled = i === SECTIONS.length - 1;
+  const tb = $(`#tabs button[data-sec="${s}"]`); if (tb) tb.scrollIntoView({ block: "nearest", inline: "center" });
+  if (location.hash !== "#" + s) history.replaceState(null, "", "#" + s);
+  if (scroll) window.scrollTo({ top: 0 });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-sec]"); if (b) { closeDlg(); show(b.dataset.sec); return; }
+  const a = e.target.closest("a[data-src]");
+  if (a) { e.preventDefault(); show("sources"); const li = $("#src-" + a.dataset.src); if (li) { li.scrollIntoView({ block: "center" }); history.replaceState(null, "", "#src-" + a.dataset.src); } }
+});
+$("#prevBtn").onclick = () => show(SECTIONS[Math.max(SECTIONS.indexOf(cur) - 1, 0)]);
+$("#nextBtn").onclick = () => show(SECTIONS[Math.min(SECTIONS.indexOf(cur) + 1, SECTIONS.length - 1)]);
+$("#brand").onclick = e => { e.preventDefault(); show("home"); };
+
+/* ---------- dialogs ---------- */
+let openDlg = null, back = null;
+const pageParts = () => [$(".top"), $(".tabs"), $("main"), $(".bnav")];
+function openD(d, focus) { closeDlg(); back = document.activeElement; openDlg = d; pageParts().forEach(e => e.inert = true); d.hidden = false; setTimeout(() => (focus || $(".sheet-x", d)).focus(), 30); }
+function closeDlg() { if (!openDlg) return; if (openDlg.id === "langDlg" && !localStorage.getItem(LS.lang)) return; openDlg.hidden = true; openDlg = null; pageParts().forEach(e => e.inert = false); if (back && back.focus) back.focus(); }
+$$(".sheet").forEach(d => d.addEventListener("click", e => { if (e.target === d) closeDlg(); }));
+$$(".sheet-x").forEach(b => b.onclick = closeDlg);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDlg(); });
+$("#curBtn").onclick = () => openD($("#menuDlg"), $(`#menuList button[data-sec="${cur}"]`));
+
+/* share box (Woo Brothers standard) */
+const shareUrl = $("#shareUrl"), shareStatus = $("#shareStatus");
+shareUrl.textContent = APP_URL;
+function say(m, err) { shareStatus.classList.toggle("err", !!err); shareStatus.textContent = m; }
+$("#shareBtn").onclick = () => {
+  $("#shareWa").href = "https://wa.me/?text=" + encodeURIComponent(P.ui.shareMsg + " " + APP_URL);
+  let native = false; try { native = !!navigator.share && window.top === window; } catch (e) { }
+  $("#shareMore").hidden = !native; say(""); openD($("#shareDlg"));
+};
+$("#shareCopy").onclick = () => {
+  const fallback = () => {
+    shareUrl.focus(); const r = document.createRange(); r.selectNodeContents(shareUrl); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) { } say(ok ? P.ui.copied : P.ui.nocopy, !ok);
+  };
+  try { navigator.clipboard.writeText(APP_URL).then(() => say(P.ui.copied), fallback); } catch (e) { fallback(); }
+};
+$("#shareMore").onclick = () => navigator.share({ title: document.title, text: P.ui.shareMsg, url: APP_URL }).catch(() => { });
+
+/* language */
+function setLang(l, save) {
+  L = LANGS.includes(l) ? l : "en"; P = PACKS[L];
+  if (save) try { localStorage.setItem(LS.lang, L); } catch (e) { }
+  $$("#langPick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === L));
+  render();
+}
+$("#langBtn").onclick = () => openD($("#langDlg"), $(`#langPick [data-pick="${L}"]`));
+$$("#langPick button").forEach(b => b.onclick = () => { setLang(b.dataset.pick, true); closeDlg(); });
+
+/* theme: follows the phone until the reader picks one */
+function applyTheme() {
+  let t = null; try { t = localStorage.getItem(LS.theme); } catch (e) { }
+  if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+}
+$("#themeBtn").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem(LS.theme, t); } catch (e) { } applyTheme();
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+
+/* ---------- start ---------- */
+applyTheme();
+let saved = null; try { saved = localStorage.getItem(LS.lang); } catch (e) { }
+const fromHash = location.hash.slice(1);
+cur = SECTIONS.includes(fromHash) ? fromHash : fromHash.startsWith("src-") ? "sources" : ((() => { try { return localStorage.getItem(LS.sec); } catch (e) { return null; } })() || "home");
+if (saved) setLang(saved, false);
+else {
+  const nav = (navigator.language || "en").toLowerCase();
+  setLang(nav.startsWith("zh") ? (/(tw|hk|mo|hant)/.test(nav) ? "zh-Hant" : "zh-Hans") : nav.startsWith("ms") ? "ms" : "en", false);
+  openD($("#langDlg"), $(`#langPick [data-pick="${L}"]`));
+}
+if (fromHash.startsWith("src-")) setTimeout(() => { const li = $("#" + fromHash); if (li) li.scrollIntoView({ block: "center" }); }, 50);
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (SECTIONS.includes(h) && h !== cur) show(h); });
+
+/* ---------- offline + updates (self-updating service worker, see sw.js) ---------- */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").then(reg => {
+    const ask = () => (reg.active || navigator.serviceWorker.controller) && (reg.active || navigator.serviceWorker.controller).postMessage("check");
+    navigator.serviceWorker.ready.then(ask);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") ask(); });
+  }).catch(() => { });
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data === "updated") $("#toast").hidden = false; });
+  $("#toastGo").onclick = () => location.reload();
+  $("#toastX").onclick = () => { $("#toast").hidden = true; };
+}
