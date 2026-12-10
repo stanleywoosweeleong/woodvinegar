@@ -33,7 +33,7 @@ R.home = h => `
   <div class="names">${h.names.map(n => `<span class="pill">${esc(n)}</span>`).join("")}</div>
   <figure class="fig" id="cycleFig">${cycleSVG(h.cycle)}<figcaption>${fmt(h.cycle.caption)}</figcaption></figure>
   <h3>${fmt(h.benefitsTitle)}</h3>
-  <div class="grid">${h.benefits.map(b => `<div class="card"><div class="row"><span class="ico" aria-hidden="true">${b.icon}</span><div><h3>${fmt(b.t)}</h3><p>${fmt(b.d)}</p></div></div></div>`).join("")}</div>
+  <div class="grid">${h.benefits.map(b => `<div class="card"><div class="hd"><span class="ico" aria-hidden="true">${b.icon}</span><h3>${fmt(b.t)}</h3></div><p>${fmt(b.d)}</p></div>`).join("")}</div>
   <div class="note warn" style="margin-top:14px">${fmt(h.honest)}</div>
 `;
 
@@ -112,8 +112,8 @@ R.uses = u => `
     ${Object.keys(u.cats).filter(k => k !== "all").map(k => `<button type="button" class="chip" data-f="${k}" aria-pressed="false">${esc(u.cats[k])}</button>`).join("")}
   </div>
   <div id="useList">${u.items.map((it, i) => `<div class="card" data-cat="${it.cat}">
-    <div class="row"><span class="ico" aria-hidden="true">${it.icon}</span><div style="flex:1"><h3>${fmt(it.t)}</h3>
-    <p><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(it.rate)}</span></p></div></div>
+    <div class="hd"><span class="ico" aria-hidden="true">${it.icon}</span><h3>${fmt(it.t)}</h3></div>
+    <p><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(it.rate)}</span></p>
     ${Array.isArray(it.how) ? `<p><b>${esc(u.howLabel)}:</b></p><ol class="steps-ol">${it.how.map(x => `<li>${fmt(x)}</li>`).join("")}</ol>` : `<p><b>${esc(u.howLabel)}:</b> ${fmt(it.how)}</p>`}
     <p><b>${esc(u.whyLabel)}:</b> ${fmt(it.why)}</p>
     ${it.caution ? `<p class="muted"><b>${esc(u.cautionLabel)}:</b> ${fmt(it.caution)}</p>` : ""}
@@ -127,7 +127,7 @@ R.uses = u => `
   <div class="grid">${u.combos.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>
   <h3 id="charAsh">${fmt(u.charAsh.title)}</h3>
   <p>${fmt(u.charAsh.lead)}</p>
-  <div class="grid g2">${u.charAsh.items.map(k => `<div class="card"><div class="row" style="align-items:center"><span class="ico" aria-hidden="true">${k.icon}</span><h3 style="margin:0">${fmt(k.t)}</h3></div>
+  <div class="grid g2">${u.charAsh.items.map(k => `<div class="card"><div class="hd"><span class="ico" aria-hidden="true">${k.icon}</span><h3>${fmt(k.t)}</h3></div>
     <p class="dose"><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(k.rate)}</span></p>
     <ul class="pts">${k.points.map(x => `<li>${fmt(x)}</li>`).join("")}</ul></div>`).join("")}</div>
   <div class="note warn">${fmt(u.charAsh.rule)}</div>`;
@@ -187,8 +187,17 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 
 function cycleSVG(c) {
   const box = (x, y, emoji, label) => `<g><rect x="${x}" y="${y}" width="150" height="84" rx="14" fill="var(--surface2)" stroke="var(--line)"/>
-    <text x="${x + 75}" y="${y + 38}" font-size="30" text-anchor="middle">${emoji}</text>
-    <text x="${x + 75}" y="${y + 68}" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ink)">${esc(label)}</text></g>`;
+    <text x="${x + 75}" y="${y + 34}" font-size="28" text-anchor="middle">${emoji}</text>
+    <text x="${x + 75}" y="${y + (wrap2(label).length > 1 ? 58 : 66)}" font-size="16" font-weight="700" text-anchor="middle" fill="var(--ink)">${wrap2(label).map((t, i) => `<tspan x="${x + 75}" dy="${i ? 18 : 0}">${esc(t)}</tspan>`).join("")}</text></g>`;
+  // a label too wide for its 150-wide box goes on two lines, split at the space (or 、) nearest the middle
+  const wrap2 = t => {
+    const wide = [...t].reduce((n, ch) => n + (/[\u3000-\u9fff]/.test(ch) ? 2 : 1), 0);
+    if (wide <= 14) return [t];
+    const cuts = [...t.matchAll(/[ 、，]/g)].map(m => m.index);
+    if (!cuts.length) return [t];
+    const at = cuts.reduce((a, b) => Math.abs(b - t.length / 2) < Math.abs(a - t.length / 2) ? b : a);
+    return [t.slice(0, at + (t[at] === " " ? 0 : 1)).trim(), t.slice(at + 1).trim()];
+  };
   const arr = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--accent)" stroke-width="3" marker-end="url(#ah)"/>`;
   return `<svg viewBox="0 0 360 330" role="img" aria-label="${esc(c.caption)}" style="max-width:460px;margin:0 auto">
   <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>

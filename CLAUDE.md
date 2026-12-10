@@ -8,6 +8,7 @@ Follow these on every change. They come from the owner's requests.
 - **Font weight:** body 450, Chinese 500 (`--w-body`); headings 800, card titles 700, buttons, tabs and chips 600–700. No thin text.
 - **Words inside pictures (SVG):** pictures shrink to about 70% on a phone, so set SVG labels at 16–19 px in the viewBox.
 - **Light mode is paper white:** cards `#FBFAF5` on a soft paper page `#F1EDE3`, as in Soil Recovery. Never pure white, except behind the QR code (it must stay `#fff` to scan).
+- **No wasted width on phones:** a card's icon sits beside its title, and the text below runs the full card width (never an icon column beside the text). Words in a picture's box must fit inside it; long labels go on two lines.
 - Tap targets at least 44 px. No double-tap zoom (`touch-action:manipulation`); pinch zoom stays.
 - Slider handles are drawn by the app (brown, ringed): iPhones ignore `accent-color` and show a white handle on a white card.
 
