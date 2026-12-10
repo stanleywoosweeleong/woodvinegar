@@ -1005,6 +1005,36 @@
         ],
         "a": 2,
         "why": "Abu buluh sangat beralkali (pH 10–11). Apabila dicampur dengan cuka, kedua-duanya saling meneutralkan dan terbazir. Gunakan secara berasingan. {2,48}"
+      },
+      {
+        "q": "Bilakah kalsium cecair buatan sendiri sudah siap?",
+        "opts": [
+          "Sebaik sahaja buih berhenti",
+          "Apabila sekeping kulit baru tidak lagi berbuih, atau jalur pH menunjukkan kira-kira 6–7",
+          "Selepas 1 jam"
+        ],
+        "a": 1,
+        "why": "Buih berhenti sebelum asid habis digunakan. Rendam kulit kerang sekurang-kurangnya 7–10 hari dan GML 2–4 minggu, kemudian uji. {33,37}"
+      },
+      {
+        "q": "Yang manakah boleh direndam dalam cuka kayu untuk membuat kalsium cecair?",
+        "opts": [
+          "Kulit telur, kulit kerang atau GML",
+          "Kapur tohor",
+          "Abu kayu"
+        ],
+        "a": 0,
+        "why": "Guna hanya kulit kerang, GML atau batu kapur pertanian, yang dihabiskan perlahan-lahan oleh asid. Kapur tohor, kapur mati dan abu kayu menjadikan campuran beralkali. {33}"
+      },
+      {
+        "q": "Bolehkah kalsium cecair dicampur dengan baja fosfat dalam tangki yang sama?",
+        "opts": [
+          "Boleh, jimat satu kerja",
+          "Hanya pada waktu petang",
+          "Tidak: ia membentuk mendakan"
+        ],
+        "a": 2,
+        "why": "Kalsium bertindak balas dengan baja fosfat dan sulfat lalu termendap daripada campuran. Sembur secara berasingan; jika tidak pasti, cuba sedikit dalam balang dahulu. {36}"
       }
     ]
   },

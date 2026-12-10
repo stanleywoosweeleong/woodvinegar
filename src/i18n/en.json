@@ -1005,6 +1005,36 @@
         ],
         "a": 2,
         "why": "Bamboo ash is strongly alkaline (pH 10–11). Mixed with vinegar, the two neutralise each other and both are wasted. Use them separately. {2,48}"
+      },
+      {
+        "q": "When is home-made liquid calcium ready?",
+        "opts": [
+          "As soon as the fizzing stops",
+          "When a fresh piece of shell no longer fizzes, or a pH strip reads about 6–7",
+          "After 1 hour"
+        ],
+        "a": 1,
+        "why": "The bubbles stop before the acid is used up. Steep shells at least 7–10 days and GML 2–4 weeks, then test it. {33,37}"
+      },
+      {
+        "q": "Which can you steep in wood vinegar to make liquid calcium?",
+        "opts": [
+          "Eggshells, cockle shells or GML",
+          "Quicklime (kapur tohor)",
+          "Wood ash"
+        ],
+        "a": 0,
+        "why": "Use only shells, GML or agricultural lime, which the acid slowly uses up. Quicklime, slaked lime and wood ash push the mix alkaline. {33}"
+      },
+      {
+        "q": "Can you mix liquid calcium with a phosphate fertiliser in the same tank?",
+        "opts": [
+          "Yes, it saves a trip",
+          "Only in the evening",
+          "No: they form a solid that settles out"
+        ],
+        "a": 2,
+        "why": "Calcium reacts with phosphate and sulphate fertilisers and settles out of the mix. Spray them separately; if unsure, test a little in a jar first. {36}"
       }
     ]
   },
