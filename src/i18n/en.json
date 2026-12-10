@@ -199,7 +199,7 @@
       },
       {
         "name": "Bamboo",
-        "note": "Gives \"bamboo vinegar\"; studied in Thailand and Japan. {1,5,17}"
+        "note": "Gives \"bamboo vinegar\", the same kind of liquid (see below); studied in Thailand, Japan and Malaysia. {1,5,17,43}"
       },
       {
         "name": "Eucalyptus",
@@ -222,7 +222,11 @@
         "note": "Farm residues can be used too. {1,2}"
       }
     ],
-    "avoid": "**Never burn** painted, varnished, glued or chemically treated wood, plastic or rubber in a vinegar kiln. Their chemicals end up in the smoke and in the liquid."
+    "avoid": "**Never burn** painted, varnished, glued or chemically treated wood, plastic or rubber in a vinegar kiln. Their chemicals end up in the smoke and in the liquid.",
+    "bambooNote": [
+      "**Bamboo vinegar is wood vinegar made from bamboo.** In one Thai kiln it had pH 2.97, against 2.91–3.12 for three woods. Moso bamboo vinegar had 3.6–8.75% acidity. In Japanese tests of 61 products, bamboo vinegar averaged 260 ppm formaldehyde and wood vinegar 275 ppm. Japan's standard covers both under one set of rules. {5,38,39,40}",
+      "So it is not stronger, purer or safer: collect, settle and dilute it the same way. A Malaysian test of *Gigantochloa scortechinii* bamboo vinegar stopped fungi and bacteria only at 10% or stronger, far above spray strength. {43}"
+    ]
   },
   "refine": {
     "title": "Refining and quality",
@@ -269,7 +273,7 @@
       }
     ],
     "qualityTitle": "What good wood vinegar looks like",
-    "qualityLead": "Japan has quality guidelines, but they are quoted in two different versions, and we could not read the original. The ranges below come from published measurements. {1,2,5}",
+    "qualityLead": "Japan's certification standard covers wood and bamboo vinegar together. Collect only while the chimney outlet is 80 °C to below 150 °C, use untreated wood or bamboo, settle at least 90 days and keep the clear middle layer. The finished liquid must have pH 1.5–3.7, specific gravity 1.005 or more and 2–12% acidity, and be clear with nothing floating. An older version allowed 1–18% acidity. The table sets the standard beside published measurements. {5,38}",
     "qualityHead": [
       "Property",
       "Typical value",
@@ -278,13 +282,13 @@
     "quality": [
       [
         "pH",
-        "About 2–4 (often near 3)",
-        "Acetic, formic and propionic acids make it acidic. {1,2}"
+        "About 2–4 (often near 3); standard 1.5–3.7",
+        "Acetic, formic and propionic acids make it acidic. {1,2,38}"
       ],
       [
         "Specific gravity",
-        "1.005–1.016 measured; one Japanese guideline says 1.010–1.050",
-        "Too light is mostly water; too heavy suggests dissolved tar. {1,2}"
+        "1.005–1.016 measured; standard 1.005 or more",
+        "Too light is mostly water; too heavy suggests dissolved tar. {1,2,38}"
       ],
       [
         "Dissolved tar",
@@ -308,8 +312,8 @@
       ],
       [
         "Acid content",
-        "Acetic acid about 3–7% of the liquid",
-        "This is what makes it work, and also what burns leaves when too strong. {1,3}"
+        "Acetic acid about 3–7% of the liquid; standard 2–12% acidity",
+        "This is what makes it work, and also what burns leaves when too strong. {1,3,38}"
       ]
     ],
     "checksTitle": "Quick checks before you use a batch",
@@ -533,7 +537,7 @@
         "t": "Leaf spray for growth and yield",
         "rate": "1:300–1:400",
         "how": "Spray in the cool morning or evening, wetting both sides of the leaves. The rapeseed trial sprayed twice: at seedling stage and before winter.",
-        "why": "Rapeseed sprayed at 1:400 gave 9.6% more seed and 24% more pods over two seasons, with less Sclerotinia and downy mildew. {14}",
+        "why": "Rapeseed sprayed at 1:400 gave 9.6% more seed and 24% more pods over two seasons, with less Sclerotinia and downy mildew. {14} For vegetables, bamboo vinegar at 1:500–1:800 gave 19–20% more harvest in one Chinese field trial (we could read only the summary). {41}",
         "caution": "Young leaves burn more easily. Test first."
       },
       {
@@ -543,7 +547,7 @@
         "t": "Seed soak",
         "rate": "About 1:900",
         "how": "Soak seeds in the diluted mix, then sow. Do a germination test with a few seeds first.",
-        "why": "Wheat seeds soaked at 1:900 grew roots that coped better with drought. Weak bamboo vinegar promoted germination of vegetable seeds. {16,17}",
+        "why": "Wheat seeds soaked at 1:900 grew roots that coped better with drought. Weak bamboo vinegar promoted germination of vegetable seeds. {16,17} Bamboo vinegar at 1:100 stopped germination, while very weak mixes, around 1:10,000, helped. Liquid collected from hotter smoke harmed seeds even at 1:1000. {17,40}",
         "caution": "Strong mixes stop germination: 1:300 harmed wheat seeds, and negative effects started above about 0.3%. {13,16,17}"
       },
       {
@@ -620,8 +624,8 @@
         "t": "Compost and manure",
         "rate": "5–20 L per tonne of manure (0.5–2%): 0.5–2 L for a 100 kg heap, with biochar",
         "how": "Mix biochar into the manure. Stir the wood vinegar into the water you use to moisten the pile and sprinkle it on as you build or turn it. The study did not report a dilution. {26}",
-        "why": "With 5% biochar, ammonia loss from the manure fell by 19–36%, and greenhouse gases fell too. {26}",
-        "caution": "The study used biochar too, so the effect of wood vinegar alone is not known."
+        "why": "With 5% biochar, ammonia loss from the manure fell by 19–36%, and greenhouse gases fell too. {26} Bamboo vinegar alone, about 8 L per tonne (0.8%) mixed into manure and crop waste, cut peak ammonia loss by 25% and nitrous oxide by 35%. {42}",
+        "caution": "The biochar study used biochar too, so the effect of wood vinegar alone is not known there. The bamboo vinegar study tested the vinegar alone."
       },
       {
         "cat": "soil",
@@ -728,7 +732,36 @@
         "t": "Not with alkaline products",
         "d": "Do not mix with lime, wood ash or other alkaline products: the acid and the alkali react. {2}"
       }
-    ]
+    ],
+    "charAsh": {
+      "title": "Charcoal and ash: not the same",
+      "lead": "Bamboo charcoal and bamboo ash are gaining popularity on farms, but they are different products. **Charcoal** stays in the kiln when bamboo is heated with little air, in the same burn that gives the vinegar. **Ash** is what is left when bamboo burns fully in open air. Their uses and doses differ.",
+      "items": [
+        {
+          "icon": "⚫",
+          "t": "Bamboo charcoal (biochar)",
+          "rate": "0.6–1.2 t per acre a year on acid soil; 2.4 t per acre gave no extra sweetcorn in Malaysia",
+          "points": [
+            "Mostly carbon, porous and mildly alkaline (pH about 9.5–9.9). It holds water and releases potassium slowly; its potassium varies a lot from batch to batch. {45,46}",
+            "On acid tea soils in China, 0.6–1.2 t per acre a year for 3 years raised soil pH by 15% and available potassium by 94%. No yield was reported. {45}",
+            "On a Malaysian sweetcorn farm (UPM and the Department of Agriculture), 2.4 t per acre raised soil carbon, potassium and phosphorus, but **not yield**. {44}",
+            "With wood vinegar it works well in compost: see the compost card above. {26}"
+          ]
+        },
+        {
+          "icon": "🔥",
+          "t": "Bamboo ash",
+          "rate": "Only on acid soil, rate from a soil test; in gardens no more than about 1 kg per 10 m² (about 395 kg per acre)",
+          "points": [
+            "Almost no carbon is left, only minerals. It is strongly alkaline (pH 10–11) and rich in potassium: 36–63% of the ash as K₂O in one test, depending on the burn, much of it as soluble salts. {47,48}",
+            "We found no crop trial of bamboo ash, so treat it like wood ash: set the rate from a soil test (ash needed = lime needed ÷ the ash's liming value). {49,50}",
+            "Spread it thinly and mix it into the soil well before planting. Keep it away from seeds and seedlings: the salts harm germination. {49,50}",
+            "It is caustic: wear gloves, eye protection and a mask. Burn only clean bamboo, never rubbish, plastic or treated material: ash concentrates heavy metals. {49,50}"
+          ]
+        }
+      ],
+      "rule": "**Never mix ash with wood or bamboo vinegar:** the acid and the alkali cancel each other out and both are wasted. **Never mix ash with urea or ammonium fertilisers:** ammonia gas is lost. {2,50}"
+    }
   },
   "calc": {
     "title": "Dilution calculator",

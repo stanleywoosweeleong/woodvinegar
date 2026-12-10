@@ -199,7 +199,7 @@
       },
       {
         "name": "Buluh",
-        "note": "Menghasilkan \"cuka buluh\"; dikaji di Thailand dan Jepun. {1,5,17}"
+        "note": "Menghasilkan \"cuka buluh\", cecair yang sama jenis (lihat di bawah); dikaji di Thailand, Jepun dan Malaysia. {1,5,17,43}"
       },
       {
         "name": "Eucalyptus",
@@ -222,7 +222,11 @@
         "note": "Sisa ladang juga boleh digunakan. {1,2}"
       }
     ],
-    "avoid": "**Jangan sekali-kali bakar** kayu yang dicat, divarnis, digam atau dirawat dengan bahan kimia, plastik atau getah dalam tanur cuka. Bahan kimianya akan masuk ke dalam asap dan cecair."
+    "avoid": "**Jangan sekali-kali bakar** kayu yang dicat, divarnis, digam atau dirawat dengan bahan kimia, plastik atau getah dalam tanur cuka. Bahan kimianya akan masuk ke dalam asap dan cecair.",
+    "bambooNote": [
+      "**Cuka buluh ialah cuka kayu yang dibuat daripada buluh.** Dalam satu tanur di Thailand ia mempunyai pH 2.97, berbanding 2.91–3.12 bagi tiga jenis kayu. Cuka buluh moso mempunyai keasidan 3.6–8.75%. Dalam ujian Jepun ke atas 61 produk, purata formaldehid cuka buluh 260 ppm dan cuka kayu 275 ppm. Piawaian Jepun meliputi kedua-duanya di bawah satu set peraturan. {5,38,39,40}",
+      "Jadi ia tidak lebih kuat, lebih tulen atau lebih selamat: kumpul, mendapkan dan cairkan dengan cara yang sama. Satu ujian di Malaysia ke atas cuka buluh *Gigantochloa scortechinii* hanya menghalang kulat dan bakteria pada 10% atau lebih pekat, jauh melebihi kekuatan semburan. {43}"
+    ]
   },
   "refine": {
     "title": "Penapisan dan kualiti",
@@ -269,7 +273,7 @@
       }
     ],
     "qualityTitle": "Rupa cuka kayu yang baik",
-    "qualityLead": "Jepun mempunyai garis panduan kualiti, tetapi ia dipetik dalam dua versi berbeza, dan kami tidak dapat membaca yang asal. Julat di bawah diambil daripada ukuran yang diterbitkan. {1,2,5}",
+    "qualityLead": "Piawaian pensijilan Jepun meliputi cuka kayu dan cuka buluh bersama. Kumpul hanya ketika suhu alur keluar cerobong 80 °C hingga bawah 150 °C, guna kayu atau buluh yang tidak dirawat, mendapkan sekurang-kurangnya 90 hari dan ambil lapisan tengah yang jernih. Cecair siap mesti pH 1.5–3.7, graviti tentu 1.005 atau lebih dan keasidan 2–12%, serta jernih tanpa bahan terapung. Versi lebih lama membenarkan keasidan 1–18%. Jadual di bawah meletakkan piawaian di sebelah ukuran yang diterbitkan. {5,38}",
     "qualityHead": [
       "Ciri",
       "Nilai biasa",
@@ -278,13 +282,13 @@
     "quality": [
       [
         "pH",
-        "Kira-kira 2–4 (selalunya hampir 3)",
-        "Asid asetik, formik dan propionik menjadikannya berasid. {1,2}"
+        "Kira-kira 2–4 (selalunya hampir 3); piawaian 1.5–3.7",
+        "Asid asetik, formik dan propionik menjadikannya berasid. {1,2,38}"
       ],
       [
         "Graviti tentu",
-        "1.005–1.016 diukur; satu garis panduan Jepun menyebut 1.010–1.050",
-        "Terlalu ringan bermakna kebanyakannya air; terlalu berat menunjukkan tar terlarut. {1,2}"
+        "1.005–1.016 diukur; piawaian 1.005 atau lebih",
+        "Terlalu ringan bermakna kebanyakannya air; terlalu berat menunjukkan tar terlarut. {1,2,38}"
       ],
       [
         "Tar terlarut",
@@ -308,8 +312,8 @@
       ],
       [
         "Kandungan asid",
-        "Asid asetik kira-kira 3–7% daripada cecair",
-        "Inilah yang menjadikannya berkesan, dan juga yang membakar daun jika terlalu pekat. {1,3}"
+        "Asid asetik kira-kira 3–7% daripada cecair; piawaian keasidan 2–12%",
+        "Inilah yang menjadikannya berkesan, dan juga yang membakar daun jika terlalu pekat. {1,3,38}"
       ]
     ],
     "checksTitle": "Semakan pantas sebelum menggunakan satu kelompok",
@@ -533,7 +537,7 @@
         "t": "Semburan daun untuk pertumbuhan dan hasil",
         "rate": "1:300–1:400",
         "how": "Sembur pada waktu pagi atau petang yang sejuk, basahkan kedua-dua belah daun. Ujian kanola menyembur dua kali: pada peringkat anak benih dan sebelum musim sejuk.",
-        "why": "Kanola yang disembur pada 1:400 memberi 9.6% lebih biji dan 24% lebih lenggai dalam dua musim, dengan kurang penyakit Sclerotinia dan cendawan berbulu (downy mildew). {14}",
+        "why": "Kanola yang disembur pada 1:400 memberi 9.6% lebih biji dan 24% lebih lenggai dalam dua musim, dengan kurang penyakit Sclerotinia dan cendawan berbulu (downy mildew). {14} Bagi sayur-sayuran, cuka buluh pada 1:500–1:800 memberi 19–20% lebih hasil dalam satu ujian ladang di China (kami hanya dapat membaca ringkasannya). {41}",
         "caution": "Daun muda lebih mudah terbakar. Uji dahulu."
       },
       {
@@ -543,7 +547,7 @@
         "t": "Rendaman benih",
         "rate": "Kira-kira 1:900",
         "how": "Rendam benih dalam campuran yang telah dicairkan, kemudian semai. Buat ujian percambahan dengan beberapa biji benih dahulu.",
-        "why": "Benih gandum yang direndam pada 1:900 menumbuhkan akar yang lebih tahan kemarau. Cuka buluh yang cair menggalakkan percambahan benih sayur. {16,17}",
+        "why": "Benih gandum yang direndam pada 1:900 menumbuhkan akar yang lebih tahan kemarau. Cuka buluh yang cair menggalakkan percambahan benih sayur. {16,17} Cuka buluh pada 1:100 menghentikan percambahan, manakala campuran sangat cair, sekitar 1:10,000, membantu. Cecair yang dikumpul daripada asap lebih panas merosakkan benih walaupun pada 1:1000. {17,40}",
         "caution": "Campuran pekat menghalang percambahan: 1:300 merosakkan benih gandum, dan kesan negatif bermula melebihi kira-kira 0.3%. {13,16,17}"
       },
       {
@@ -620,8 +624,8 @@
         "t": "Kompos dan baja kandang",
         "rate": "5–20 L setiap tan baja kandang (0.5–2%): 0.5–2 L untuk longgokan 100 kg, dengan biochar",
         "how": "Campurkan biochar ke dalam baja kandang. Kacau cuka kayu ke dalam air yang digunakan untuk membasahkan longgokan, dan renjiskan semasa membina atau membalikkannya. Kajian tidak menyatakan nisbah pencairan. {26}",
-        "why": "Dengan 5% biochar, kehilangan ammonia daripada baja kandang menurun 19–36%, dan gas rumah hijau juga berkurang. {26}",
-        "caution": "Kajian itu juga menggunakan biochar, jadi kesan cuka kayu sahaja tidak diketahui."
+        "why": "Dengan 5% biochar, kehilangan ammonia daripada baja kandang menurun 19–36%, dan gas rumah hijau juga berkurang. {26} Cuka buluh sahaja, kira-kira 8 L setan (0.8%) dicampur ke dalam baja kandang dan sisa tanaman, mengurangkan puncak kehilangan ammonia sebanyak 25% dan nitrus oksida 35%. {42}",
+        "caution": "Kajian biochar turut menggunakan biochar, jadi kesan cuka kayu sahaja tidak diketahui di situ. Kajian cuka buluh menguji cuka itu sahaja."
       },
       {
         "cat": "soil",
@@ -728,7 +732,36 @@
         "t": "Bukan dengan produk beralkali",
         "d": "Jangan campur dengan kapur, abu kayu atau produk beralkali lain: asid dan alkali akan bertindak balas. {2}"
       }
-    ]
+    ],
+    "charAsh": {
+      "title": "Arang dan abu: tidak sama",
+      "lead": "Arang buluh dan abu buluh semakin popular di ladang, tetapi ia produk yang berbeza. **Arang** tinggal di dalam tanur apabila buluh dipanaskan dengan sedikit udara, dalam pembakaran yang sama yang menghasilkan cuka. **Abu** ialah baki apabila buluh terbakar habis di udara terbuka. Kegunaan dan dosnya berbeza.",
+      "items": [
+        {
+          "icon": "⚫",
+          "t": "Arang buluh (biochar)",
+          "rate": "0.6–1.2 t seekar setahun di tanah berasid; 2.4 t seekar tidak menambah hasil jagung manis di Malaysia",
+          "points": [
+            "Kebanyakannya karbon, berliang dan sedikit beralkali (pH kira-kira 9.5–9.9). Ia memegang air dan membebaskan kalium perlahan-lahan; kandungan kaliumnya sangat berbeza antara kelompok. {45,46}",
+            "Di tanah teh berasid di China, 0.6–1.2 t seekar setahun selama 3 tahun menaikkan pH tanah sebanyak 15% dan kalium tersedia 94%. Hasil tidak dilaporkan. {45}",
+            "Di ladang jagung manis di Malaysia (UPM dan Jabatan Pertanian), 2.4 t seekar menaikkan karbon, kalium dan fosforus tanah, tetapi **bukan hasil**. {44}",
+            "Bersama cuka kayu ia berkesan dalam kompos: lihat kad kompos di atas. {26}"
+          ]
+        },
+        {
+          "icon": "🔥",
+          "t": "Abu buluh",
+          "rate": "Hanya di tanah berasid, kadar ikut ujian tanah; di kebun tidak lebih kira-kira 1 kg setiap 10 m² (kira-kira 395 kg seekar)",
+          "points": [
+            "Hampir tiada karbon tinggal, hanya mineral. Ia sangat beralkali (pH 10–11) dan kaya kalium: 36–63% abu sebagai K₂O dalam satu ujian, bergantung pada suhu pembakaran, kebanyakannya garam larut. {47,48}",
+            "Kami tidak menemui ujian tanaman bagi abu buluh, jadi layan ia seperti abu kayu: tetapkan kadar daripada ujian tanah (abu diperlukan = kapur diperlukan ÷ nilai pengapuran abu). {49,50}",
+            "Tabur nipis dan gaul ke dalam tanah lama sebelum menanam. Jauhkan daripada benih dan anak pokok: garamnya merosakkan percambahan. {49,50}",
+            "Ia mengakis: pakai sarung tangan, pelindung mata dan pelitup muka. Bakar hanya buluh yang bersih, jangan sampah, plastik atau bahan yang dirawat: abu memekatkan logam berat. {49,50}"
+          ]
+        }
+      ],
+      "rule": "**Jangan sekali-kali campur abu dengan cuka kayu atau cuka buluh:** asid dan alkali saling meneutralkan dan kedua-duanya terbazir. **Jangan campur abu dengan urea atau baja ammonium:** gas ammonia hilang. {2,50}"
+    }
   },
   "calc": {
     "title": "Kalkulator pencairan",

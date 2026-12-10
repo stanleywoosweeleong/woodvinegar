@@ -58,6 +58,7 @@ R.make = m => `
   <p>${fmt(m.feedLead)}</p>
   <div class="tbl"><table><thead><tr>${m.feedHead.map(x => `<th>${fmt(x)}</th>`).join("")}</tr></thead>
   <tbody>${m.feeds.map(f => `<tr><td><b>${fmt(f.name)}</b></td><td>${fmt(f.note)}</td></tr>`).join("")}</tbody></table></div>
+  <div class="note">${paras(m.bambooNote)}</div>
   <div class="note warn">${fmt(m.avoid)}</div>`;
 
 R.refine = r => `
@@ -125,7 +126,13 @@ R.uses = u => `
   <div class="tbl"><table><thead><tr>${u.evidenceHead.map(x => `<th>${fmt(x)}</th>`).join("")}</tr></thead>
   <tbody>${u.evidence.map(e => `<tr>${e.map(c => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
   <h3>${fmt(u.comboTitle)}</h3>
-  <div class="grid">${u.combos.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>`;
+  <div class="grid">${u.combos.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>
+  <h3 id="charAsh">${fmt(u.charAsh.title)}</h3>
+  <p>${fmt(u.charAsh.lead)}</p>
+  <div class="grid">${u.charAsh.items.map(k => `<div class="card"><div class="row"><span class="ico" aria-hidden="true">${k.icon}</span><div style="flex:1"><h3>${fmt(k.t)}</h3>
+    <p><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(k.rate)}</span></p></div></div>
+    <ul>${k.points.map(x => `<li>${fmt(x)}</li>`).join("")}</ul></div>`).join("")}</div>
+  <div class="note warn">${fmt(u.charAsh.rule)}</div>`;
 
 R.calc = c => `
   <h2>${fmt(c.title)}</h2>

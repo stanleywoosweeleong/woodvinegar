@@ -28,3 +28,4 @@ Run `python3 build.py`, then `node tests/app-test.js index.html`, `node tests/ba
 
 ## Research notes
 - `docs/research/calcium.md`: evidence behind the liquid calcium card (shells or GML steeped in wood vinegar). No crop trial of the wood-vinegar version exists; keep the card's "Do not claim" limits when editing it.
+- `docs/research/bamboo.md`: bamboo vinegar, bamboo charcoal and bamboo ash. Bamboo vinegar is wood vinegar from bamboo: never claim it is stronger, purer or safer. Keep charcoal and ash apart; no bamboo-ash crop trial exists, so ash doses follow wood-ash extension guidance.
