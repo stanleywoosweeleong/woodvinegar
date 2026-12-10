@@ -32,10 +32,14 @@ Follow these on every change. They come from the owner's requests.
 - Keep the Woo Brothers share box (QR, WhatsApp, Copy, "More apps: Woo Brothers · woobrothers.my").
 
 ## Before pushing
-Run `python3 build.py`, then `node tests/app-test.js index.html`, `node tests/back-test.js index.html`, `node tests/text-test.js index.html` (text size, weight and labels inside pictures, in all three languages), `node tests/robust-test.js index.html` (bad calculator entries, a phone that refuses to save settings, a language change mid-quiz, a broken source link) and `node tests/offline-test.js` (offline use, a failed first install, other pages not answered with the app).
+Run `python3 build.py`, then `node tests/app-test.js index.html`, `node tests/back-test.js index.html`, `node tests/text-test.js index.html` (text size, weight and labels inside pictures, in all three languages), `node tests/robust-test.js index.html` (bad calculator entries, a phone that refuses to save settings, a language change mid-quiz, a broken source link) and `node tests/offline-test.js` (offline use, a failed first install, other pages not answered with the app, another app's files left alone).
 - The calculator never guesses: an empty, zero, negative or impossible ratio or tank size shows a prompt instead of an amount, and a mix stronger than 1:16 shows the crop warning.
 - `build.py` compares each number with its unit, and each ratio, between languages: a swapped dose fails the build. When Chinese or Malay writes a unit as a word (吨, tan), add it to the unit-word list in `pairs()`.
-- The service worker looks only in its own cache (`wood-vinegar-shell`): other apps share the github.io origin. Publish by pushing to `main` (GitHub Pages).
+- **Never touch other apps on the same address.** Soil Recovery, PlantPhysiology and this app all live on stanleywoosweeleong.github.io, so:
+  - the manifest keeps its own `"id": "/woodvinegar/"`, so a phone never mistakes this app for another installed one (or another for this);
+  - icon files carry the app's name (`icons/wood-vinegar-*.png`), never a shared name like `icon-192.png`;
+  - the service worker handles only requests inside its own folder (`/woodvinegar/`) and looks only in its own cache (`wood-vinegar-shell`); it never answers or stores another app's page, icon or manifest.
+- Publish by pushing to `main` (GitHub Pages).
 
 ## Research notes
 - `docs/research/calcium.md`: evidence behind the liquid calcium card (shells or GML steeped in wood vinegar). No crop trial of the wood-vinegar version exists; keep the card's "Do not claim" limits when editing it.

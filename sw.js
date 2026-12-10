@@ -12,15 +12,16 @@
 var CACHE_PREFIX = "wood-vinegar-";        /* unique to THIS app — see activate */
 var CACHE = "wood-vinegar-shell";          /* fixed name; never changes between deploys */
 var INDEX = "./index.html";
+var SCOPE = new URL("./", self.location.href).pathname;   /* e.g. /woodvinegar/ */
 
 var SHELL = [
   INDEX,
   "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png",
-  "./icons/favicon-64.png"
+  "./icons/wood-vinegar-icon-192.png",
+  "./icons/wood-vinegar-icon-512.png",
+  "./icons/wood-vinegar-icon-maskable-512.png",
+  "./icons/wood-vinegar-apple-touch-icon.png",
+  "./icons/wood-vinegar-favicon-64.png"
 ];
 
 function sameBytes(a, b){
@@ -125,12 +126,15 @@ self.addEventListener("fetch", function(e){
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
+  // Every app on this github.io address shares the origin. Anything outside this
+  // app's own folder (another app's page, icon or manifest) is left alone: never
+  // answered from, or stored in, this app's cache.
+  if (url.pathname.indexOf(SCOPE) !== 0) return;
 
   // Only the app's own address (the folder or index.html; the part after # never
   // reaches here) is answered with the cached app. Any other page in the folder
   // goes to the network, with the cache as an offline fallback.
-  var scope = new URL("./", self.location.href).pathname;
-  var isApp = url.pathname === scope || url.pathname === scope + "index.html";
+  var isApp = url.pathname === SCOPE || url.pathname === SCOPE + "index.html";
   if (req.mode === "navigate" && !isApp){
     e.respondWith(fetch(req).catch(function(){ return fromCache(req).then(function(hit){ return hit || Response.error(); }); }));
     return;

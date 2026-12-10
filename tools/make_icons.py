@@ -25,11 +25,11 @@ def icon(size, pad=0.0, radius=0.22):
     return im.resize((size, size), Image.LANCZOS)
 
 
-icon(192).save(out / "icon-192.png")
-icon(512).save(out / "icon-512.png")
-icon(512, pad=0.12, radius=0).save(out / "icon-maskable-512.png")
-icon(180, radius=0).convert("RGB").save(out / "apple-touch-icon.png")
-icon(64).save(out / "favicon-64.png")
+icon(192).save(out / "wood-vinegar-icon-192.png")
+icon(512).save(out / "wood-vinegar-icon-512.png")
+icon(512, pad=0.12, radius=0).save(out / "wood-vinegar-icon-maskable-512.png")
+icon(180, radius=0).convert("RGB").save(out / "wood-vinegar-apple-touch-icon.png")
+icon(64).save(out / "wood-vinegar-favicon-64.png")
 
 og = Image.new("RGB", (1200, 630), "#F6F1E7")
 og.paste(icon(420), (70, 105), icon(420))
@@ -48,5 +48,5 @@ d.text((550, 170), "Wood Vinegar", font=big, fill="#241B12")
 d.text((550, 270), "木醋液 · Cuka Kayu", font=cjk, fill="#8A4B12")
 d.text((550, 380), "Make it · Know it · Use it", font=small, fill="#5E5245")
 d.text((550, 430), "Free, works offline", font=small, fill="#5E5245")
-og.save(out / "og-image.png")
+og.save(out / "wood-vinegar-og-image.png")
 print("icons written to", out)

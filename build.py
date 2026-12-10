@@ -122,13 +122,13 @@ head = f"""<!doctype html>
 <meta property="og:site_name" content="Wood Vinegar">
 <meta property="og:title" content="Wood Vinegar · 木醋液 · Cuka Kayu">
 <meta property="og:description" content="How wood vinegar is made, what is in it, and how to use it safely on the farm. Free, and works offline.">
-<meta property="og:image" content="{APP_URL}icons/og-image.png">
+<meta property="og:image" content="{APP_URL}icons/wood-vinegar-og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-64.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/wood-vinegar-favicon-64.png">
+<link rel="apple-touch-icon" href="icons/wood-vinegar-apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* iPhone home-screen app: a light status bar in light mode, a see-through one (white clock over the dark header) in dark mode */

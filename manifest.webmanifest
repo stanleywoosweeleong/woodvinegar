@@ -1,4 +1,5 @@
 {
+  "id": "/woodvinegar/",
   "name": "Wood Vinegar · 木醋液 · Cuka Kayu",
   "short_name": "Wood Vinegar",
   "description": "Wood vinegar for farmers: how it is made, what is in it, and how to use it on the farm. English, Chinese and Malay. Works offline.",
@@ -11,8 +12,8 @@
   "theme_color": "#5A3210",
   "categories": ["education", "agriculture"],
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icons/wood-vinegar-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/wood-vinegar-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/wood-vinegar-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
