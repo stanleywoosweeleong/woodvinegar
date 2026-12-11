@@ -40,10 +40,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
         const box = document.querySelector('#toast'); box.hidden = false;
         const lh = e => parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.3;
         const msg = box.querySelector('span'), go = box.querySelector('#toastGo'), r = box.getBoundingClientRect();
-        const out = { msgLines: Math.round(msg.getBoundingClientRect().height / lh(msg)), goLines: Math.round((go.scrollHeight - 0) / lh(go)), left: r.left, right: innerWidth - r.right };
+        const m = msg.getBoundingClientRect(), g = go.getBoundingClientRect(), x = box.querySelector('#toastX').getBoundingClientRect();
+        const out = { msgLines: Math.round(m.height / lh(msg)), goLines: (() => { const rg = document.createRange(); rg.selectNodeContents(go); return new Set([...rg.getClientRects()].map(q => Math.round(q.top))).size; })(), left: r.left, right: innerWidth - r.right, below: g.top >= m.bottom - 1, wide: g.width >= r.width * 0.8, xTap: Math.min(x.width, x.height) >= 44 };
         box.hidden = true; return out;
       });
-      ok(t.msgLines <= 2 && t.goLines <= 1 && t.left >= 0 && t.right >= 0, `${L} ${width}px: update notice fits on one or two lines, button on one (${JSON.stringify(t)})`);
+      ok(t.msgLines <= 2 && t.goLines <= 1 && t.left >= 0 && t.right >= 0 && t.below && t.wide && t.xTap, `${L} ${width}px: update notice in two rows (message, then a full-width button; × at least 44 px) (${JSON.stringify(t)})`);
       const h = await p.evaluate(() => { const b = document.querySelector('.brand b'), cs = getComputedStyle(b); return { px: parseFloat(cs.fontSize), w: +cs.fontWeight, cut: b.scrollWidth > b.clientWidth }; });
       ok(h.px >= 20 && h.w >= 800 && !h.cut, `${L} ${width}px: app name in the header is large, bold and whole (${JSON.stringify(h)})`);
     }
