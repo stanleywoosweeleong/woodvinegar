@@ -560,7 +560,8 @@
         "rate": "1:300–1:400",
         "how": "Spray in the cool morning or evening, wetting both sides of the leaves. The rapeseed trial sprayed twice: at seedling stage and before winter.",
         "why": "Rapeseed sprayed at 1:400 gave 9.6% more seed and 24% more pods over two seasons, with less Sclerotinia and downy mildew. {14} For vegetables, bamboo vinegar at 1:500–1:800 gave 19–20% more harvest in one Chinese field trial (we could read only the summary). {41}",
-        "caution": "Young leaves burn more easily. Test first."
+        "caution": "Young leaves burn more easily. Test first.",
+        "often": "The rapeseed trial sprayed twice a season. {14} A Malaysian trial on Brassica rapa sprayed once a week for 3 weeks. {52} We found no field trial that compared schedules."
       },
       {
         "cat": "crop",
@@ -570,7 +571,8 @@
         "rate": "About 1:900",
         "how": "Soak seeds in the diluted mix, then sow. Do a germination test with a few seeds first.",
         "why": "Wheat seeds soaked at 1:900 grew roots that coped better with drought. Weak bamboo vinegar promoted germination of vegetable seeds. {16,17} Bamboo vinegar at 1:100 stopped germination, while very weak mixes, around 1:10,000, helped. Liquid collected from hotter smoke harmed seeds even at 1:1000. {17,40}",
-        "caution": "Strong mixes stop germination: 1:300 harmed wheat seeds, and negative effects started above about 0.3%. {13,16,17}"
+        "caution": "Strong mixes stop germination: 1:300 harmed wheat seeds, and negative effects started above about 0.3%. {13,16,17}",
+        "often": "Once, before sowing. {17}"
       },
       {
         "cat": "crop",
@@ -590,7 +592,8 @@
         "rate": "Leaf spray 1:400 before cold; seed soak 1:900 for drought",
         "how": "Spray the leaves at 1:400 before a cold spell, as in the rapeseed trial, or soak seeds at 1:900 before sowing, as in the wheat drought study. {14,16}",
         "why": "Rapeseed seedlings sprayed before cold had 22% more leaf area and 31% more biomass. The review found the biggest yield gains under salt, drought or disease stress. {13,15,16}",
-        "caution": ""
+        "caution": "",
+        "often": "Before a cold spell, as in the rapeseed trial. {15} In a Malaysian pot trial, pandan sprayed at 1:500 every 3 days for 12 days coped better with drought; every 3 days was chosen after testing every day, every 3 days and every 6 days. {51}"
       },
       {
         "cat": "crop",
@@ -754,6 +757,18 @@
       {
         "t": "Not with alkaline products",
         "d": "Do not mix with lime, wood ash or other alkaline products: the acid and the alkali react. {2}"
+      },
+      {
+        "t": "Copper fungicides",
+        "d": "Acid makes copper dissolve, and dissolved copper can burn leaves and fruit, so extension advice is not to mix copper with acidifiers or other acid products. {59,60} Wood vinegar is an acid (pH 2–4), so spray copper on its own. {1,2}"
+      },
+      {
+        "t": "Insecticides",
+        "d": "Alone, wood vinegar killed no planthoppers, but mixed with carbosulfan it made the insecticide kill more; it did not help the other insecticides tested. {56} In soybean, insecticides worked better combined with wood vinegar. {57} Neither study tried using less insecticide, so keep to the label rate."
+      },
+      {
+        "t": "Weed killers",
+        "d": "In a field trial, wood vinegar added nothing to glyphosate and weakened 2,4-D: at the strongest mix, 2,4-D worked no better than no spray at all. At the strengths used, wood vinegar alone did not kill the weeds. {58}"
       }
     ],
     "charAsh": {
@@ -814,6 +829,38 @@
         "Livestock"
       ],
       "caption": "Where wood vinegar is used on a farm. Tap a label to jump to its card."
+    },
+    "oftenLabel": "How often",
+    "local": {
+      "title": "Malaysian and tropical crops",
+      "lead": "Most trials above were on rice, rapeseed, wheat and maize. These studies are closer to home. Most are small pot trials, so take them as a guide, not a promise.",
+      "items": [
+        {
+          "icon": "🥬",
+          "t": "Leafy greens (Brassica rapa)",
+          "rate": "1:750 (about 21 ml in 16 L)",
+          "d": "Universiti Malaysia Kelantan used wood vinegar from a Kelantan kiln, settled for 6 months. Sprayed weekly for 3 weeks, 1:750 gave the most leaves, the largest leaf area and the highest fresh weight; the strongest mixes held growth back. {52} In lettuce, 1:400 (0.25%) raised chlorophyll by 29–49% and plant weight by 49–73%, while 1:200 (0.5%) did nothing. {55}"
+        },
+        {
+          "icon": "🌿",
+          "t": "Pandan in drought",
+          "rate": "1:500 (32 ml in 16 L)",
+          "d": "Universiti Malaya tested wood vinegar made from oil palm kernel shells. Pandan sprayed every 3 days for 12 days kept more water in its leaves (about 65% against 50% after 7 days without water) and fewer leaves turned yellow (8% against 16%). Pot trial. {51}"
+        },
+        {
+          "icon": "🍅",
+          "t": "Tomato in the open field",
+          "rate": "1:100 (160 ml in 16 L)",
+          "d": "In Côte d'Ivoire, a local wood vinegar sprayed at 1:100 gave the fewest insect attacks and 19.5 t of tomatoes per hectare (about 7.9 t per acre), and fruit from the treated plots kept 21–25 days instead of 7. The paper does not say how often it was sprayed. 1:100 is strong: test it on a few plants first. {54}"
+        },
+        {
+          "icon": "🌴",
+          "t": "Oil palm nursery (lab only)",
+          "rate": "No field dose",
+          "d": "In a lab test, 2.68% wood vinegar in the growing jelly slowed a leaf-spot fungus of oil palm seedlings (Curvularia) from 14.2 to 11 mm a day, about as well as the fungicide carbendazim. It has not been tested on the seedlings themselves. {53}"
+        }
+      ],
+      "gap": "**Not yet studied.** We found no published field trial of wood vinegar on oil palm, durian, chilli, banana or pineapple (searched December 2026). If you try it, test a few plants and leave one row untreated to compare."
     }
   },
   "calc": {

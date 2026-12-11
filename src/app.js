@@ -125,6 +125,7 @@ R.uses = u => `
     <p><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(it.rate)}</span></p>
     ${it.fig === "calcium" ? `<figure class="fig inset">${calSVG(u.calFig)}<figcaption>${fmt(u.calFig.caption)}</figcaption></figure>` : ""}
     ${Array.isArray(it.how) ? `<p><b>${esc(u.howLabel)}:</b></p><ol class="steps-ol">${it.how.map(x => `<li>${fmt(x)}</li>`).join("")}</ol>` : `<p><b>${esc(u.howLabel)}:</b> ${fmt(it.how)}</p>`}
+    ${it.often ? `<p><b>${esc(u.oftenLabel)}:</b> ${fmt(it.often)}</p>` : ""}
     <p><b>${esc(u.whyLabel)}:</b> ${fmt(it.why)}</p>
     ${it.caution ? `<p class="muted"><b>${esc(u.cautionLabel)}:</b> ${fmt(it.caution)}</p>` : ""}
     ${it.calc ? `<button type="button" class="btn alt" data-calc="${i}">${esc(u.toCalc)}</button>` : ""}
@@ -133,6 +134,12 @@ R.uses = u => `
   <p>${fmt(u.evidenceLead)}</p>
   <div class="tbl"><table><thead><tr>${u.evidenceHead.map(x => `<th>${fmt(x)}</th>`).join("")}</tr></thead>
   <tbody>${u.evidence.map(e => `<tr>${e.map(c => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <h3 id="local">${fmt(u.local.title)}</h3>
+  <p>${fmt(u.local.lead)}</p>
+  <div class="grid g2">${u.local.items.map(k => `<div class="card"><div class="hd"><span class="ico" aria-hidden="true">${k.icon}</span><h3>${fmt(k.t)}</h3></div>
+    <p class="dose"><span class="muted">${esc(u.rateLabel)}:</span> <span class="rate">${fmt(k.rate)}</span></p>
+    <p>${fmt(k.d)}</p></div>`).join("")}</div>
+  <div class="note">${fmt(u.local.gap)}</div>
   <h3>${fmt(u.comboTitle)}</h3>
   <div class="grid">${u.combos.map(k => `<div class="card"><h3>${fmt(k.t)}</h3>${paras(k.d)}</div>`).join("")}</div>
   <h3 id="charAsh">${fmt(u.charAsh.title)}</h3>

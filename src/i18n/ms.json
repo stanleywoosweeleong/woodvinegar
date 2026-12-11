@@ -560,7 +560,8 @@
         "rate": "1:300–1:400",
         "how": "Sembur pada waktu pagi atau petang yang sejuk, basahkan kedua-dua belah daun. Ujian kanola menyembur dua kali: pada peringkat anak benih dan sebelum musim sejuk.",
         "why": "Kanola yang disembur pada 1:400 memberi 9.6% lebih biji dan 24% lebih lenggai dalam dua musim, dengan kurang penyakit Sclerotinia dan cendawan berbulu (downy mildew). {14} Bagi sayur-sayuran, cuka buluh pada 1:500–1:800 memberi 19–20% lebih hasil dalam satu ujian ladang di China (kami hanya dapat membaca ringkasannya). {41}",
-        "caution": "Daun muda lebih mudah terbakar. Uji dahulu."
+        "caution": "Daun muda lebih mudah terbakar. Uji dahulu.",
+        "often": "Ujian kanola menyembur dua kali semusim. {14} Satu ujian di Malaysia pada sawi (Brassica rapa) menyembur seminggu sekali selama 3 minggu. {52} Kami tidak menemui ujian ladang yang membandingkan jadual semburan."
       },
       {
         "cat": "crop",
@@ -570,7 +571,8 @@
         "rate": "Kira-kira 1:900",
         "how": "Rendam benih dalam campuran yang telah dicairkan, kemudian semai. Buat ujian percambahan dengan beberapa biji benih dahulu.",
         "why": "Benih gandum yang direndam pada 1:900 menumbuhkan akar yang lebih tahan kemarau. Cuka buluh yang cair menggalakkan percambahan benih sayur. {16,17} Cuka buluh pada 1:100 menghentikan percambahan, manakala campuran sangat cair, sekitar 1:10,000, membantu. Cecair yang dikumpul daripada asap lebih panas merosakkan benih walaupun pada 1:1000. {17,40}",
-        "caution": "Campuran pekat menghalang percambahan: 1:300 merosakkan benih gandum, dan kesan negatif bermula melebihi kira-kira 0.3%. {13,16,17}"
+        "caution": "Campuran pekat menghalang percambahan: 1:300 merosakkan benih gandum, dan kesan negatif bermula melebihi kira-kira 0.3%. {13,16,17}",
+        "often": "Sekali, sebelum menyemai. {17}"
       },
       {
         "cat": "crop",
@@ -590,7 +592,8 @@
         "rate": "Semburan daun 1:400 sebelum cuaca sejuk; rendaman benih 1:900 untuk kemarau",
         "how": "Sembur daun pada 1:400 sebelum cuaca sejuk, seperti dalam ujian kanola, atau rendam benih pada 1:900 sebelum menanam, seperti dalam kajian kemarau gandum. {14,16}",
         "why": "Anak benih kanola yang disembur sebelum cuaca sejuk mempunyai 22% lebih luas daun dan 31% lebih biojisim. Ulasan mendapati peningkatan hasil terbesar di bawah tekanan garam, kemarau atau penyakit. {13,15,16}",
-        "caution": ""
+        "caution": "",
+        "often": "Sebelum cuaca sejuk tiba, seperti dalam ujian kanola. {15} Dalam ujian pasu di Malaysia, pandan yang disembur 1:500 setiap 3 hari selama 12 hari lebih tahan kemarau; selang 3 hari dipilih selepas membandingkan setiap hari, setiap 3 hari dan setiap 6 hari. {51}"
       },
       {
         "cat": "crop",
@@ -754,6 +757,18 @@
       {
         "t": "Bukan dengan produk beralkali",
         "d": "Jangan campur dengan kapur, abu kayu atau produk beralkali lain: asid dan alkali akan bertindak balas. {2}"
+      },
+      {
+        "t": "Racun kulat kuprum",
+        "d": "Asid melarutkan kuprum, dan kuprum yang larut boleh membakar daun dan buah, jadi nasihat pengembangan ialah jangan campur kuprum dengan pengasid atau produk berasid lain. {59,60} Cuka kayu ialah asid (pH 2–4), jadi sembur kuprum secara berasingan. {1,2}"
+      },
+      {
+        "t": "Racun serangga",
+        "d": "Cuka kayu sahaja tidak membunuh bena, tetapi apabila dicampur dengan karbosulfan, racun itu membunuh lebih banyak; ia tidak membantu racun serangga lain yang diuji. {56} Pada kacang soya, racun serangga lebih berkesan apabila digabung dengan cuka kayu. {57} Kedua-dua kajian tidak menguji penggunaan racun yang lebih sedikit, jadi kekalkan kadar pada label."
+      },
+      {
+        "t": "Racun rumpai",
+        "d": "Dalam ujian ladang, cuka kayu tidak menambah kesan glifosat dan melemahkan 2,4-D: pada campuran paling pekat, 2,4-D tidak lebih baik daripada tidak disembur langsung. Pada kepekatan yang digunakan, cuka kayu sahaja tidak membunuh rumpai. {58}"
       }
     ],
     "charAsh": {
@@ -814,6 +829,38 @@
         "Ternakan"
       ],
       "caption": "Di mana cuka kayu digunakan di ladang. Ketik label untuk pergi ke kadnya."
+    },
+    "oftenLabel": "Kekerapan",
+    "local": {
+      "title": "Tanaman Malaysia dan tropika",
+      "lead": "Kebanyakan ujian di atas dibuat pada padi, kanola, gandum dan jagung. Kajian di bawah lebih dekat dengan kita. Kebanyakannya ujian pasu yang kecil, jadi jadikan panduan, bukan janji.",
+      "items": [
+        {
+          "icon": "🥬",
+          "t": "Sayur berdaun (sawi, Brassica rapa)",
+          "rate": "1:750 (kira-kira 21 ml dalam 16 L)",
+          "d": "Universiti Malaysia Kelantan menggunakan cuka kayu dari sebuah relau di Kelantan yang dienapkan 6 bulan. Disembur seminggu sekali selama 3 minggu, 1:750 memberi daun paling banyak, luas daun paling besar dan berat segar paling tinggi; campuran paling pekat pula menyekat pertumbuhan. {52} Pada salad, 1:400 (0.25%) menaikkan klorofil 29–49% dan berat pokok 49–73%, manakala 1:200 (0.5%) tiada kesan. {55}"
+        },
+        {
+          "icon": "🌿",
+          "t": "Pandan semasa kemarau",
+          "rate": "1:500 (32 ml dalam 16 L)",
+          "d": "Universiti Malaya menguji cuka kayu daripada tempurung isirung sawit. Pandan yang disembur setiap 3 hari selama 12 hari menyimpan lebih banyak air dalam daun (kira-kira 65% berbanding 50% selepas 7 hari tanpa air) dan kurang daun menguning (8% berbanding 16%). Ujian pasu. {51}"
+        },
+        {
+          "icon": "🍅",
+          "t": "Tomato di ladang terbuka",
+          "rate": "1:100 (160 ml dalam 16 L)",
+          "d": "Di Côte d'Ivoire, cuka kayu tempatan yang disembur pada 1:100 memberi serangan serangga paling sedikit dan 19.5 tan tomato sehektar (kira-kira 7.9 tan seekar), dan buah dari plot yang dirawat tahan 21–25 hari, bukan 7 hari. Kajian itu tidak menyatakan kekerapan semburan. 1:100 agak pekat: cuba pada beberapa pokok dahulu. {54}"
+        },
+        {
+          "icon": "🌴",
+          "t": "Tapak semaian sawit (makmal sahaja)",
+          "rate": "Tiada dos ladang",
+          "d": "Dalam ujian makmal, 2.68% cuka kayu dalam agar memperlahankan kulat bintik daun anak benih sawit (Curvularia) daripada 14.2 kepada 11 mm sehari, hampir sama dengan racun kulat karbendazim. Ia belum diuji pada anak benih itu sendiri. {53}"
+        }
+      ],
+      "gap": "**Belum dikaji.** Kami tidak menemui ujian ladang yang diterbitkan bagi cuka kayu pada sawit, durian, cili, pisang atau nanas (carian Disember 2026). Jika anda mencubanya, uji beberapa pokok dan tinggalkan satu baris tanpa rawatan sebagai perbandingan."
     }
   },
   "calc": {
