@@ -51,6 +51,9 @@ const listen = s => new Promise(res => s.listen(0, () => res(`http://localhost:$
     await ctx.setOffline(true); await p.reload();
     const n = await p.evaluate(() => caches.open('wood-vinegar-shell').then(c => c.keys()).then(k => k.length));
     ok((await p.textContent('#sec-home h2') || '').length > 5, `offline reload works (${n} files cached)`);
+    // Chrome checks offline support by fetching the start address without a page visit
+    const start = await p.evaluate(u => fetch(u).then(r => r.text()).then(t => /<html/i.test(t)).catch(e => String(e)), url);
+    ok(start === true, `offline, a plain request for the start address gets the app (${start})`);
     await ctx.close(); srv.close();
   }
   { // first install with index.html unreachable for the worker
