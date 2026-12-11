@@ -20,6 +20,8 @@
     "sections": "Sections",
     "newVersion": "A new version is ready.",
     "update": "Update",
+    "play": "Play",
+    "pause": "Pause",
     "source": "Source",
     "tabs": {
       "home": "Overview",
@@ -237,9 +239,7 @@
         "Layers are forming, but tar is still settling out. Keep it closed and wait.",
         "After at least 3 months: a thin oil film on top (sometimes), clear brown wood vinegar in the middle and black tar at the bottom. Draw off the middle layer. {1,2}"
       ],
-      "caption": "Teaching sketch. Some batches separate into only two layers: vinegar above and tar below. {3}",
-      "play": "Play",
-      "pause": "Pause"
+      "caption": "Teaching sketch. Some batches separate into only two layers: vinegar above and tar below. {3}"
     },
     "stepsTitle": "Refining steps",
     "steps": [

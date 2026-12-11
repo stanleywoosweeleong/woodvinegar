@@ -20,6 +20,8 @@
     "sections": "Bahagian",
     "newVersion": "Versi baharu sudah sedia.",
     "update": "Kemas kini",
+    "play": "Main",
+    "pause": "Jeda",
     "source": "Sumber",
     "tabs": {
       "home": "Gambaran umum",
@@ -237,9 +239,7 @@
         "Lapisan mula terbentuk, tetapi tar masih mendap. Tutup bekas dan tunggu.",
         "Selepas sekurang-kurangnya 3 bulan: lapisan minyak nipis di atas (kadangkala), cuka kayu perang jernih di tengah dan tar hitam di bawah. Ambil lapisan tengah. {1,2}"
       ],
-      "caption": "Lakaran pengajaran. Sesetengah kelompok hanya terpisah kepada dua lapisan: cuka di atas dan tar di bawah. {3}",
-      "play": "Main",
-      "pause": "Jeda"
+      "caption": "Lakaran pengajaran. Sesetengah kelompok hanya terpisah kepada dua lapisan: cuka di atas dan tar di bawah. {3}"
     },
     "stepsTitle": "Langkah penapisan",
     "steps": [

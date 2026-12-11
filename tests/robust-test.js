@@ -1,5 +1,5 @@
 // Failure paths: bad calculator entries, a phone that refuses to save settings,
-// a language change in the middle of a quiz question, a broken source link, and the settling jar's Play button.
+// a language change in the middle of a quiz question, a broken source link, and the kiln and settling jar Play buttons.
 // Usage: node tests/robust-test.js index.html
 const { chromium, devices } = require('playwright');
 const path = require('path');
@@ -47,6 +47,30 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
     ok(await p.$$eval('#quizBox .qopt', o => o.findIndex(x => x.classList.contains('right'))) === right0, 'the right answer is still marked');
     await p.click('#quizBox .qopt >> nth=1'); await p.click('#qNext'); await p.waitForTimeout(50);
     ok(/2\D+17/.test(await p.textContent('#quizBox p.muted')), 'it moves on to question 2 (no second answer to question 1)');
+    await ctx.close(); }
+
+  // kiln: Play heats it through the three stages; touching the slider stops it; smoke keeps moving
+  { const { p, ctx, errs } = await page(() => { localStorage.setItem('wv-lang', 'en'); localStorage.setItem('wv-sec', 'make'); });
+    await p.evaluate(() => { const s = document.querySelector('#kilnT'); s.value = 40; s.dispatchEvent(new Event('input')); });
+    ok(/Play/.test(await p.textContent('#kilnPlay')), 'the kiln has a Play button');
+    ok(await p.$eval('#kilnStatus', e => e.classList.contains('mid')), 'at 40 °C it is too early');
+    await p.click('#kilnPlay'); await p.waitForTimeout(2000);
+    const t = await p.$eval('#kilnT', s => +s.value);
+    ok(t > 80 && t < 150 && await p.$eval('#kilnStatus', e => e.classList.contains('ok')) && /Pause/.test(await p.textContent('#kilnPlay')), 'after 2 s it is in the collect window (' + Math.round(t) + ' °C)');
+    ok(/^\d+5? °C$|0 °C$/.test(await p.textContent('#kilnRead')) && (parseInt(await p.textContent('#kilnRead')) % 5) === 0, 'the readout goes in 5 °C steps: ' + await p.textContent('#kilnRead'));
+    const sm = () => p.$eval('#kilnSvg .anim-smoke', e => e.getAnimations().length ? e.getAnimations()[0].currentTime : -1);
+    const s0 = await sm(); await p.waitForTimeout(300); const s1 = await sm();
+    ok(s0 >= 0 && s1 - s0 > 200, 'the smoke keeps moving while the kiln heats (not restarted every frame: ' + Math.round(s0) + ' → ' + Math.round(s1) + ' ms)');
+    await p.evaluate(() => { const s = document.querySelector('#kilnT'); s.value = 100; s.dispatchEvent(new Event('input')); });
+    await p.waitForTimeout(400);
+    ok(await p.$eval('#kilnT', s => +s.value) === 100 && /Play/.test(await p.textContent('#kilnPlay')), 'moving the slider by hand stops the kiln');
+    await p.click('#kilnPlay'); await p.waitForTimeout(5500);
+    ok(await p.$eval('#kilnT', s => +s.value) === 250 && await p.$eval('#kilnStatus', e => e.classList.contains('bad')), 'played to the end: stop collecting');
+    await p.click('#kilnPlay'); await p.waitForTimeout(300);
+    ok(await p.$eval('#kilnT', s => +s.value) < 60, 'Play at the end starts again from the coolest');
+    await p.evaluate(() => { location.hash = ''; document.querySelector('[data-sec="refine"]').click(); }); await p.waitForTimeout(300);
+    ok(/Play/.test(await p.$eval('#kilnPlay', b => b.textContent)), 'leaving the page stops the kiln');
+    ok(!errs.length, 'no script errors ' + errs.join(' '));
     await ctx.close(); }
 
   // settling jar: Play moves the slider to clear; touching the slider stops it; readout in half months

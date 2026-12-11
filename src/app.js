@@ -48,7 +48,8 @@ R.make = m => `
     <h3>${fmt(m.kilnFig.title)}</h3>
     <div id="kilnSvg"></div>
     <div class="ctl"><label for="kilnT">${fmt(m.kilnFig.label)}: <span class="readout" id="kilnRead"></span></label>
-    <input type="range" id="kilnT" min="40" max="250" step="5" value="60"></div>
+    <div class="playrow"><button type="button" class="btn alt play" id="kilnPlay" aria-pressed="false"></button>
+    <input type="range" id="kilnT" min="40" max="250" step="any" value="60"></div></div>
     <div id="kilnStatus" class="status" aria-live="polite"></div>
     <figcaption>${fmt(m.kilnFig.caption)}</figcaption>
   </figure>
@@ -430,16 +431,20 @@ const KILN = [ // upper bound of the chimney-outlet temperature in °C, smoke co
   { max: 999, col: "#9AA3AE", cls: "bad" }];
 function drawKiln() {
   const el = $("#kilnSvg"); if (!el) return;
-  const t = +$("#kilnT").value, f = P.make.kilnFig;
-  const z = KILN.findIndex(k => t < k.max), Z = KILN[z], on = Z.cls === "ok";
-  const smokeOp = z === 2 ? .55 : .9;
-  const puffs = [0, 1, 2].map(i => `<circle class="anim-smoke" style="animation-delay:${i * 1.05}s" cx="${118 + i * 5}" cy="${52 - i * 4}" r="${13 + i * 3}" fill="${Z.col}" stroke="#8A8A80" stroke-width="1" opacity="${smokeOp}"/>`).join("");
-  const fillH = on ? 34 : 6;
-  el.innerHTML = `<svg viewBox="0 0 480 250" role="img" aria-label="${esc(f.title)}">
+  const t = Math.round(+$("#kilnT").value / 5) * 5, f = P.make.kilnFig; // the slider moves smoothly; readout in 5 °C steps
+  const z = KILN.findIndex(k => t < k.max), Z = KILN[z], on = Z.cls === "ok", lit = t > 60;
+  const fl = Math.min(1.6, .6 + (t - 40) / 210); // the fire grows as the kiln heats
+  const key = z + "|" + lit + "|" + L;
+  if (el.dataset.key !== key) { // rebuild only when the stage changes, so the smoke and drip keep moving
+    el.dataset.key = key;
+    const smokeOp = z === 2 ? .55 : .9;
+    const puffs = [0, 1, 2].map(i => `<circle class="anim-smoke" style="animation-delay:${i * 1.05}s" cx="${118 + i * 5}" cy="${52 - i * 4}" r="${13 + i * 3}" fill="${Z.col}" stroke="#8A8A80" stroke-width="1" opacity="${smokeOp}"/>`).join("");
+    const fillH = on ? 34 : 6;
+    el.innerHTML = `<svg viewBox="0 0 480 250" role="img" aria-label="${esc(f.title)}">
     <rect x="0" y="222" width="480" height="28" fill="#8A6A44" opacity=".35"/>
     <path d="M30 222V150a90 70 0 0 1 180 0v72z" fill="#9C5B2E" stroke="#5A3210" stroke-width="3"/>
-    <path d="M60 222v-38a20 20 0 0 1 40 0v38z" fill="${t > 60 ? "#F28C28" : "#5A3210"}"/>
-    <path d="M66 222c4-16 10-20 14-30 4 10 10 14 14 30z" fill="#FFD25A" opacity="${t > 60 ? 1 : 0}"/>
+    <path d="M60 222v-38a20 20 0 0 1 40 0v38z" fill="${lit ? "#F28C28" : "#5A3210"}"/>
+    <path class="kflame" d="M66 222c4-16 10-20 14-30 4 10 10 14 14 30z" fill="#FFD25A" opacity="${lit ? 1 : 0}"/>
     <rect x="108" y="64" width="24" height="56" fill="#6E4A2A" stroke="#3E2610" stroke-width="2"/>
     ${puffs}
     <path d="M132 86 L360 150" stroke="#C9A36B" stroke-width="14" stroke-linecap="round"/>
@@ -451,34 +456,63 @@ function drawKiln() {
     <text x="360" y="244" font-size="21" font-weight="600" text-anchor="middle" fill="var(--ink)">${esc(f.jar)}</text>
     <text x="150" y="224" font-size="21" text-anchor="middle" fill="#fff" font-weight="700">${esc(f.kiln)}</text>
     <g transform="translate(392 26)"><rect width="80" height="38" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="40" y="26" font-size="23" font-weight="800" text-anchor="middle" fill="var(--accent)">${t} °C</text></g>
+    <text class="ktemp" x="40" y="26" font-size="23" font-weight="800" text-anchor="middle" fill="var(--accent)"></text></g>
     <path d="M400 47 L140 60" stroke="var(--muted)" stroke-dasharray="3 4"/>
   </svg>`;
+    const st = $("#kilnStatus"); st.className = "status " + Z.cls;
+    st.innerHTML = `<b>${fmt(f.zones[z].name)}</b> — ${fmt(f.zones[z].d)}`;
+  }
+  $(".ktemp", el).textContent = t + " °C";
+  $(".kflame", el).setAttribute("transform", `translate(80 222) scale(${fl.toFixed(3)}) translate(-80 -222)`);
   $("#kilnRead").textContent = t + " °C";
-  const st = $("#kilnStatus"); st.className = "status " + Z.cls;
-  st.innerHTML = `<b>${fmt(f.zones[z].name)}</b> — ${fmt(f.zones[z].d)}`;
+  $("#kilnT").setAttribute("aria-valuetext", t + " °C");
+  playBtn("kiln");
 }
 
 /* Settling jar: three layers appear over the months */
-/* The settling jar can play by itself: Play runs the months forward (one second a month); touching
-   the slider, leaving the page or changing language stops it. With reduced motion, Play jumps to the end. */
-let jarAnim = null, jarSeen = false;
-function jarStop() { if (!jarAnim) return; cancelAnimationFrame(jarAnim); jarAnim = null; if ($("#jarM")) drawJar(); }
-function jarPlay() {
-  const sl = $("#jarM"); if (!sl) return;
-  if (jarAnim) { jarStop(); return; }
-  const max = +sl.max; let from = +sl.value; if (from >= max) from = 0;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { sl.value = max; drawJar(); return; }
+/* Sliders that can play by themselves (kiln, settling jar): Play runs the slider forward; touching it,
+   leaving the page or changing language stops it. Each plays once by itself the first time it comes into
+   view if the reader has not touched it. With reduced motion, Play jumps to the end and nothing plays by itself. */
+const PLAY = {
+  kiln: { sl: "#kilnT", btn: "#kilnPlay", fig: "#kilnSvg", sec: "make", rate: 30, draw: () => drawKiln() }, // 30 °C a second
+  jar: { sl: "#jarM", btn: "#jarPlay", fig: "#jarSvg", sec: "refine", rate: 1, draw: () => drawJar() } // a month a second
+};
+const anim = {}, seen = {}, touched = {};
+const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function stopPlay(k) { if (!anim[k]) return; cancelAnimationFrame(anim[k]); anim[k] = null; if ($(PLAY[k].sl)) PLAY[k].draw(); }
+const stopAll = () => Object.keys(PLAY).forEach(stopPlay);
+function startPlay(k, fromMin) {
+  const o = PLAY[k], sl = $(o.sl); if (!sl) return;
+  if (anim[k]) { stopPlay(k); return; }
+  const min = +sl.min, max = +sl.max; let from = +sl.value; if (fromMin || from >= max) from = min;
+  if (reduced()) { sl.value = max; o.draw(); return; }
   const t0 = performance.now();
   const tick = now => {
-    const v = Math.min(max, from + (now - t0) / 1000);
-    sl.value = v; drawJar();
-    if (v >= max) { jarAnim = null; drawJar(); return; }
-    jarAnim = requestAnimationFrame(tick);
+    const v = Math.min(max, from + (now - t0) / 1000 * o.rate);
+    sl.value = v;
+    if (v >= max) { anim[k] = null; o.draw(); return; }
+    anim[k] = requestAnimationFrame(tick); o.draw();
   };
-  jarAnim = requestAnimationFrame(tick); drawJar();
+  anim[k] = requestAnimationFrame(tick); o.draw();
 }
-document.addEventListener("visibilitychange", () => { if (document.hidden) jarStop(); });
+const playIcon = on => `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">${on ? '<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/>' : '<path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 4 2.2z"/>'}</svg> ${esc(on ? P.ui.pause : P.ui.play)}`;
+function playBtn(k) { const b = $(PLAY[k].btn); if (!b) return; const on = !!anim[k]; if (b.dataset.on !== String(on)) { b.innerHTML = playIcon(on); b.dataset.on = on; } b.setAttribute("aria-pressed", on); }
+function wirePlay() {
+  for (const k in PLAY) {
+    const o = PLAY[k], sl = $(o.sl);
+    sl.oninput = () => { touched[k] = true; stopPlay(k); o.draw(); };
+    sl.onpointerdown = () => { touched[k] = true; stopPlay(k); };
+    $(o.btn).onclick = () => { touched[k] = true; startPlay(k); };
+    if (seen[k] || !("IntersectionObserver" in window) || reduced()) continue;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting || seen[k]) return;
+      seen[k] = true; io.disconnect();
+      setTimeout(() => { if (cur === o.sec && !anim[k] && !touched[k]) startPlay(k, true); }, 400);
+    }), { threshold: .6 });
+    io.observe($(o.fig));
+  }
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopAll(); });
 function drawJar() {
   const el = $("#jarSvg"); if (!el) return;
   const m = +$("#jarM").value, f = P.refine.jarFig, k = Math.min(m / 3, 1);
@@ -510,7 +544,7 @@ function drawJar() {
   const shown = Math.round(m * 2) / 2; // the slider moves smoothly; the readout goes in half months
   $("#jarRead").textContent = shown === 0 ? f.fresh : fill(f.months, { n: num(shown) });
   $("#jarM").setAttribute("aria-valuetext", $("#jarRead").textContent);
-  const pb = $("#jarPlay"); if (pb) { pb.innerHTML = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">${jarAnim ? '<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/>' : '<path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 4 2.2z"/>'}</svg> ${esc(jarAnim ? f.pause : f.play)}`; pb.setAttribute("aria-pressed", !!jarAnim); }
+  playBtn("jar");
   const i = m < 1 ? 0 : m < 3 ? 1 : 2, st = $("#jarStatus");
   st.className = "status " + ["bad", "mid", "ok"][i];
   st.innerHTML = fmt(f.states[i]);
@@ -636,7 +670,7 @@ function drawQuiz() {
 /* ---------- page, navigation ---------- */
 let calcState = null;
 function render() {
-  if (jarAnim) { cancelAnimationFrame(jarAnim); jarAnim = null; }
+  for (const k in anim) { cancelAnimationFrame(anim[k]); anim[k] = null; }
   if ($("#cUse")) calcState = { use: $("#cUse").value, ratio: $("#cRatio").value, tank: $("#cTank").value, litres: $("#cLitres").value };
   document.documentElement.lang = L;
   document.title = P.ui.appName + " · " + P.ui.tagline;
@@ -656,19 +690,8 @@ function render() {
   show(cur);
 }
 function wire() {
-  $("#kilnT").oninput = drawKiln; $("#doseR").oninput = drawDose;
-  $("#jarM").oninput = () => { jarStop(); drawJar(); };
-  $("#jarM").onpointerdown = jarStop;
-  $("#jarPlay").onclick = jarPlay;
-  // play once by itself the first time the jar comes into view (not with reduced motion)
-  if (!jarSeen && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting || jarSeen) return;
-      jarSeen = true; io.disconnect();
-      if (+$("#jarM").value === 0) setTimeout(() => { if (cur === "refine" && !jarAnim && +$("#jarM").value === 0) jarPlay(); }, 400);
-    }), { threshold: .6 });
-    io.observe($("#jarSvg"));
-  }
+  $("#doseR").oninput = drawDose;
+  wirePlay();
   drawKiln(); drawJar(); drawMix(); drawDose();
   const filt = (chips, list, attr) => $$(".chip", chips).forEach(b => b.onclick = () => {
     $$(".chip", chips).forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -706,7 +729,7 @@ const REF = ["glossary", "sources"], NUMBERED = SECTIONS.filter(x => !REF.includ
 const secLabel = s => (NUMBERED.includes(s) ? NUMBERED.indexOf(s) + 1 + ". " : "") + P.ui.tabs[s];
 function show(s) {
   if (!SECTIONS.includes(s)) s = "home";
-  if (s !== "refine") jarStop();
+  for (const k in PLAY) if (PLAY[k].sec !== s) stopPlay(k);
   cur = s; try { localStorage.setItem(LS.sec, s); } catch (e) { }
   $$(".sec").forEach(x => x.hidden = x.dataset.s !== s);
   $$("#tabs button, #menuList button").forEach(b => b.dataset.sec === s ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
