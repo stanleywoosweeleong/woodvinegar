@@ -1,5 +1,5 @@
 // Failure paths: bad calculator entries, a phone that refuses to save settings,
-// a language change in the middle of a quiz question, and a broken source link.
+// a language change in the middle of a quiz question, a broken source link, and the settling jar's Play button.
 // Usage: node tests/robust-test.js index.html
 const { chromium, devices } = require('playwright');
 const path = require('path');
@@ -47,6 +47,23 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
     ok(await p.$$eval('#quizBox .qopt', o => o.findIndex(x => x.classList.contains('right'))) === right0, 'the right answer is still marked');
     await p.click('#quizBox .qopt >> nth=1'); await p.click('#qNext'); await p.waitForTimeout(50);
     ok(/2\D+17/.test(await p.textContent('#quizBox p.muted')), 'it moves on to question 2 (no second answer to question 1)');
+    await ctx.close(); }
+
+  // settling jar: Play moves the slider to clear; touching the slider stops it; readout in half months
+  { const { p, ctx, errs } = await page(() => { localStorage.setItem('wv-lang', 'en'); localStorage.setItem('wv-sec', 'refine'); });
+    await p.evaluate(() => { const s = document.querySelector('#jarM'); s.value = 0; s.dispatchEvent(new Event('input')); });
+    ok(/Play/.test(await p.textContent('#jarPlay')), 'the jar has a Play button');
+    await p.click('#jarPlay'); await p.waitForTimeout(1500);
+    const mid = await p.$eval('#jarM', s => +s.value);
+    ok(mid > 0.5 && mid < 6 && /Pause/.test(await p.textContent('#jarPlay')), 'Play moves the slider and shows Pause (' + mid.toFixed(2) + ')');
+    await p.evaluate(() => { const s = document.querySelector('#jarM'); s.value = 2.3; s.dispatchEvent(new Event('input')); });
+    await p.waitForTimeout(400);
+    ok(await p.$eval('#jarM', s => +s.value) === 2.3 && /Play/.test(await p.textContent('#jarPlay')), 'moving the slider by hand stops the animation');
+    ok(/2\.5/.test(await p.textContent('#jarRead')), 'the readout rounds to half months: ' + await p.textContent('#jarRead'));
+    await p.click('#jarPlay'); await p.waitForTimeout(4500);
+    ok(await p.$eval('#jarM', s => +s.value) === 6 && await p.$eval('#jarStatus', e => e.classList.contains('ok')), 'played to the end, the jar is ready');
+    ok(/Play/.test(await p.textContent('#jarPlay')), 'the button returns to Play at the end');
+    ok(!errs.length, 'no script errors ' + errs.join(' '));
     await ctx.close(); }
 
   // a broken source link in the address bar does nothing harmful

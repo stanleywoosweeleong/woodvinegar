@@ -71,7 +71,8 @@ R.refine = r => `
     <h3>${fmt(r.jarFig.title)}</h3>
     <div id="jarSvg"></div>
     <div class="ctl"><label for="jarM">${fmt(r.jarFig.label)}: <span class="readout" id="jarRead"></span></label>
-    <input type="range" id="jarM" min="0" max="6" step="0.5" value="0"></div>
+    <div class="playrow"><button type="button" class="btn alt play" id="jarPlay" aria-pressed="false"></button>
+    <input type="range" id="jarM" min="0" max="6" step="any" value="0"></div></div>
     <div id="jarStatus" class="status" aria-live="polite"></div>
     <figcaption>${fmt(r.jarFig.caption)}</figcaption>
   </figure>
@@ -459,6 +460,25 @@ function drawKiln() {
 }
 
 /* Settling jar: three layers appear over the months */
+/* The settling jar can play by itself: Play runs the months forward (one second a month); touching
+   the slider, leaving the page or changing language stops it. With reduced motion, Play jumps to the end. */
+let jarAnim = null, jarSeen = false;
+function jarStop() { if (!jarAnim) return; cancelAnimationFrame(jarAnim); jarAnim = null; if ($("#jarM")) drawJar(); }
+function jarPlay() {
+  const sl = $("#jarM"); if (!sl) return;
+  if (jarAnim) { jarStop(); return; }
+  const max = +sl.max; let from = +sl.value; if (from >= max) from = 0;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { sl.value = max; drawJar(); return; }
+  const t0 = performance.now();
+  const tick = now => {
+    const v = Math.min(max, from + (now - t0) / 1000);
+    sl.value = v; drawJar();
+    if (v >= max) { jarAnim = null; drawJar(); return; }
+    jarAnim = requestAnimationFrame(tick);
+  };
+  jarAnim = requestAnimationFrame(tick); drawJar();
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) jarStop(); });
 function drawJar() {
   const el = $("#jarSvg"); if (!el) return;
   const m = +$("#jarM").value, f = P.refine.jarFig, k = Math.min(m / 3, 1);
@@ -473,7 +493,12 @@ function drawJar() {
     <g clip-path="url(#jc)">
       <rect x="100" y="${midTop}" width="120" height="${midH}" fill="#C27A2C"/>
       <rect x="100" y="${midTop}" width="120" height="${midH}" fill="#3A2210" opacity="${murk}"/>
-      ${[...Array(14)].map((_, i) => `<circle cx="${112 + (i * 37) % 100}" cy="${midTop + 12 + ((i * 53) % Math.max(midH - 20, 1))}" r="2.5" fill="#1B0F06" opacity="${(1 - k) * .8}"/>`).join("")}
+      ${[...Array(14)].map((_, i) => { // tar specks sink at slightly different speeds and end in the tar layer
+        const y0 = top + 12 + (i * 53) % (H - 20), kk = Math.min(1, k * (1 + (i % 3) * .35));
+        return `<circle cx="${112 + (i * 37) % 100}" cy="${y0 + (bot - 6 - y0) * kk}" r="2.5" fill="#1B0F06" opacity=".8"/>`; }).join("")}
+      ${[...Array(6)].map((_, i) => { // oil droplets rise to the film on top
+        const y0 = top + 50 + (i * 29) % 110, kk = Math.min(1, k * (1.2 + (i % 2) * .4));
+        return `<circle cx="${116 + (i * 17) % 88}" cy="${y0 - (y0 - top - 4) * kk}" r="3" fill="#E6C25A" opacity="${kk < 1 ? .9 : 0}"/>`; }).join("")}
       <rect x="100" y="${top}" width="120" height="${oilH}" fill="#E6C25A" opacity=".95"/>
       <rect x="100" y="${bot - tarH}" width="120" height="${tarH}" fill="#140B05"/>
     </g>
@@ -482,7 +507,10 @@ function drawJar() {
     ${lab(bot - tarH / 2, f.layers.tar, k > .3)}
     <text x="40" y="${bot}" font-size="30" text-anchor="middle">${m >= 3 ? "✅" : "⏳"}</text>
   </svg>`;
-  $("#jarRead").textContent = m === 0 ? f.fresh : fill(f.months, { n: num(m) });
+  const shown = Math.round(m * 2) / 2; // the slider moves smoothly; the readout goes in half months
+  $("#jarRead").textContent = shown === 0 ? f.fresh : fill(f.months, { n: num(shown) });
+  $("#jarM").setAttribute("aria-valuetext", $("#jarRead").textContent);
+  const pb = $("#jarPlay"); if (pb) { pb.innerHTML = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">${jarAnim ? '<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/>' : '<path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8A.8.8 0 0 0 4 2.2z"/>'}</svg> ${esc(jarAnim ? f.pause : f.play)}`; pb.setAttribute("aria-pressed", !!jarAnim); }
   const i = m < 1 ? 0 : m < 3 ? 1 : 2, st = $("#jarStatus");
   st.className = "status " + ["bad", "mid", "ok"][i];
   st.innerHTML = fmt(f.states[i]);
@@ -608,6 +636,7 @@ function drawQuiz() {
 /* ---------- page, navigation ---------- */
 let calcState = null;
 function render() {
+  if (jarAnim) { cancelAnimationFrame(jarAnim); jarAnim = null; }
   if ($("#cUse")) calcState = { use: $("#cUse").value, ratio: $("#cRatio").value, tank: $("#cTank").value, litres: $("#cLitres").value };
   document.documentElement.lang = L;
   document.title = P.ui.appName + " · " + P.ui.tagline;
@@ -627,7 +656,19 @@ function render() {
   show(cur);
 }
 function wire() {
-  $("#kilnT").oninput = drawKiln; $("#jarM").oninput = drawJar; $("#doseR").oninput = drawDose;
+  $("#kilnT").oninput = drawKiln; $("#doseR").oninput = drawDose;
+  $("#jarM").oninput = () => { jarStop(); drawJar(); };
+  $("#jarM").onpointerdown = jarStop;
+  $("#jarPlay").onclick = jarPlay;
+  // play once by itself the first time the jar comes into view (not with reduced motion)
+  if (!jarSeen && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting || jarSeen) return;
+      jarSeen = true; io.disconnect();
+      if (+$("#jarM").value === 0) setTimeout(() => { if (cur === "refine" && !jarAnim && +$("#jarM").value === 0) jarPlay(); }, 400);
+    }), { threshold: .6 });
+    io.observe($("#jarSvg"));
+  }
   drawKiln(); drawJar(); drawMix(); drawDose();
   const filt = (chips, list, attr) => $$(".chip", chips).forEach(b => b.onclick = () => {
     $$(".chip", chips).forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -665,6 +706,7 @@ const REF = ["glossary", "sources"], NUMBERED = SECTIONS.filter(x => !REF.includ
 const secLabel = s => (NUMBERED.includes(s) ? NUMBERED.indexOf(s) + 1 + ". " : "") + P.ui.tabs[s];
 function show(s) {
   if (!SECTIONS.includes(s)) s = "home";
+  if (s !== "refine") jarStop();
   cur = s; try { localStorage.setItem(LS.sec, s); } catch (e) { }
   $$(".sec").forEach(x => x.hidden = x.dataset.s !== s);
   $$("#tabs button, #menuList button").forEach(b => b.dataset.sec === s ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
