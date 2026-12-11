@@ -97,7 +97,7 @@
     "kilnFig": {
       "title": "Try it: when to collect",
       "label": "Smoke temperature at the chimney outlet",
-      "condenser": "condenser pipe",
+      "condenser": "pipe through cooling water",
       "jar": "collector",
       "kiln": "kiln",
       "zones": [

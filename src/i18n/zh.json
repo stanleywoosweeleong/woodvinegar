@@ -97,7 +97,7 @@
     "kilnFig": {
       "title": "试一试：什么时候收集",
       "label": "烟囱出口处的烟温",
-      "condenser": "冷凝管",
+      "condenser": "穿过冷却水的管子",
       "jar": "收集器",
       "kiln": "炭窑",
       "zones": [

@@ -217,6 +217,8 @@ function wrap2(t, max = 14) {
   const at = cuts.reduce((a, b) => Math.abs(b - t.length / 2) < Math.abs(a - t.length / 2) ? b : a);
   return [t.slice(0, at + (t[at] === " " ? 0 : 1)).trim(), t.slice(at + 1).trim()];
 }
+// rough width of a label (Chinese characters are about 1 em, Latin letters about .55 em), to keep it inside a picture
+const textW = (t, size) => [...t].reduce((n, ch) => n + (/[\u3000-\u9fff]/.test(ch) ? 1 : .55), 0) * size;
 // a centred label of one or two lines; y is the first baseline
 const lbl = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || 16}" font-weight="${o.w || 600}" text-anchor="${o.a || "middle"}" fill="${o.fill || "var(--ink)"}">${wrap2(t, o.max || 14).map((s, i) => `<tspan x="${x}" dy="${i ? Math.round((o.size || 16) * 1.2) : 0}">${esc(s)}</tspan>`).join("")}</text>`;
 // four numbered panels in a 2 × 2 grid (calcium steps, safety)
@@ -447,13 +449,15 @@ function drawKiln() {
     <path class="kflame" d="M66 222c4-16 10-20 14-30 4 10 10 14 14 30z" fill="#FFD25A" opacity="${lit ? 1 : 0}"/>
     <rect x="108" y="64" width="24" height="56" fill="#6E4A2A" stroke="#3E2610" stroke-width="2"/>
     ${puffs}
-    <path d="M132 86 L360 150" stroke="#C9A36B" stroke-width="14" stroke-linecap="round"/>
-    <path d="M132 86 L360 150" stroke="#2F6B2A" stroke-width="3" stroke-dasharray="6 10" opacity=".8"/>
-    <text x="246" y="100" font-size="21" font-weight="600" text-anchor="middle" fill="var(--ink)" transform="rotate(15 246 100)">${esc(f.condenser)}</text>
-    <circle cx="360" cy="160" r="4" fill="#C98A2B" class="${on ? "drip" : ""}" opacity="${on ? 1 : 0}"/>
-    <rect x="330" y="166" width="60" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
-    <rect x="333" y="${219 - fillH}" width="54" height="${fillH}" rx="5" fill="#B86A1E" opacity=".85"/>
-    <text x="360" y="244" font-size="21" font-weight="600" text-anchor="middle" fill="var(--ink)">${esc(f.jar)}</text>
+    <path d="M132 86 L380 180" stroke="#C9A36B" stroke-width="14" stroke-linecap="round"/>
+    <path d="M132 86 L380 180" stroke="#2F6B2A" stroke-width="3" stroke-dasharray="6 10" opacity=".8"/>
+    <path d="M216 122 q11 -5 22 0 t22 0 t22 0 t22 0 t22 0 t22 0 V216 H216z" fill="#4C93C4" opacity=".55"/>
+    <path d="M216 110 V214 a6 6 0 0 0 6 6 H342 a6 6 0 0 0 6 -6 V110" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+    ${lbl(282, 78, f.condenser, { size: 21, max: 14 })}
+    <circle cx="383" cy="190" r="4" fill="#C98A2B" class="${on ? "drip" : ""}" opacity="${on ? 1 : 0}"/>
+    <rect x="360" y="194" width="56" height="28" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="363" y="${219 - fillH * .6}" width="50" height="${fillH * .6}" rx="4" fill="#B86A1E" opacity=".85"/>
+    <text x="${Math.min(388, 474 - textW(f.jar, 21) / 2)}" y="244" font-size="21" font-weight="600" text-anchor="middle" fill="var(--ink)">${esc(f.jar)}</text>
     <text x="150" y="224" font-size="21" text-anchor="middle" fill="#fff" font-weight="700">${esc(f.kiln)}</text>
     <g transform="translate(392 26)"><rect width="80" height="38" rx="8" fill="var(--surface)" stroke="var(--line)"/>
     <text class="ktemp" x="40" y="26" font-size="23" font-weight="800" text-anchor="middle" fill="var(--accent)"></text></g>

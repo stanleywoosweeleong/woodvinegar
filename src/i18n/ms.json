@@ -97,7 +97,7 @@
     "kilnFig": {
       "title": "Cuba: bila hendak mengumpul",
       "label": "Suhu asap di saluran keluar cerobong",
-      "condenser": "paip pemeluwap",
+      "condenser": "paip melalui air penyejuk",
       "jar": "bekas pengumpul",
       "kiln": "tanur",
       "zones": [
