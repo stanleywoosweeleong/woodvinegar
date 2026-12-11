@@ -29,6 +29,7 @@ Follow these on every change. They come from the owner's requests.
 - Languages: English, Simplified Chinese (Traditional is generated), Malay. Change all three packs together; `python3 build.py` checks structure, citations and placeholders.
 - **Malaysian audience:** most readers are Malay Muslims. Never mention pigs, pork or pig manure anywhere, including in a reference title: use "animal" or "livestock manure" (baja kandang, 畜禽粪肥), and if a study's title names pigs, leave that study out rather than alter its title.
 - **Left out on purpose: swiftlet (bird's nest) houses.** Farmers use wood vinegar there, but no published study or official guideline backs any use or dose (researched December 2026; every claim found came from sellers). Do not add it unless published evidence appears.
+- **Left out on purpose: Malaysian rules on selling or registering wood vinegar** (Pesticides Act 1974, Pesticides Board, myOrganic). The owner decided the app will not discuss them (December 2026): raising it could invite more rules for farmers. Do not add a Malaysia regulation note, and do not claim it is unrestricted either. The general line on the Safety page ("not registered as a pesticide or herbicide in many countries", Japan source) stays as it is.
 - Keep the Woo Brothers share box (QR, WhatsApp, Copy, "More apps: Woo Brothers · woobrothers.my").
 
 ## Before pushing
