@@ -44,6 +44,8 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
         box.hidden = true; return out;
       });
       ok(t.msgLines <= 2 && t.goLines <= 1 && t.left >= 0 && t.right >= 0, `${L} ${width}px: update notice fits on one or two lines, button on one (${JSON.stringify(t)})`);
+      const h = await p.evaluate(() => { const b = document.querySelector('.brand b'), cs = getComputedStyle(b); return { px: parseFloat(cs.fontSize), w: +cs.fontWeight, cut: b.scrollWidth > b.clientWidth }; });
+      ok(h.px >= 20 && h.w >= 800 && !h.cut, `${L} ${width}px: app name in the header is large, bold and whole (${JSON.stringify(h)})`);
     }
     await ctx.close();
   }

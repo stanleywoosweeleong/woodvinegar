@@ -5,6 +5,7 @@ Follow these on every change. They come from the owner's requests.
 ## Mobile first
 - Most readers use a phone. Check every change at 360–390 px wide, light and dark.
 - **Font size:** body text 17 px (17.5 px under 600 px wide). Secondary text (captions, legends, hints, tables, tabs, pills) no smaller than about 15 px (.95rem). No sideways scrolling.
+- **App name in the header:** 1.3rem (about 21 px) on phones, 1.4rem wider, weight 800, never cut off. The header icon buttons are 44 px, so a smaller name looks weak beside them. Button labels ("EN") show only above 520 px; the logo hides only at 365 px or less.
 - **Font weight:** body 450, Chinese 500 (`--w-body`); headings 800, card titles 700, buttons, tabs and chips 600–700. No thin text.
 - **Words inside pictures (SVG):** labels must show at 15 px or more on a 390 px phone. A picture shows at about 352 px wide there, so the font size in the viewBox must be at least 15 × viewBox width ÷ 352: 16 for a 360-wide picture, 18 for 400, 19 for 440, 21 for 480. Wrap long labels onto two lines rather than shrink them.
 - Form fields (calculator dropdowns and number box) show their value at weight 600.
@@ -37,7 +38,7 @@ Follow these on every change. They come from the owner's requests.
 - Keep the Woo Brothers share box (QR, WhatsApp, Copy, "More apps: Woo Brothers · woobrothers.my").
 
 ## Before pushing
-Run `python3 build.py`, then `node tests/app-test.js index.html`, `node tests/back-test.js index.html`, `node tests/text-test.js index.html` (text size, weight, labels inside pictures and the update notice's layout, in all three languages), `node tests/robust-test.js index.html` (bad calculator entries, a phone that refuses to save settings, a language change mid-quiz, a broken source link) and `node tests/offline-test.js` (offline use, a failed first install, other pages not answered with the app, another app's files left alone, at most one update check an hour).
+Run `python3 build.py`, then `node tests/app-test.js index.html`, `node tests/back-test.js index.html`, `node tests/text-test.js index.html` (text size, weight, labels inside pictures, the header name and the update notice's layout, in all three languages), `node tests/robust-test.js index.html` (bad calculator entries, a phone that refuses to save settings, a language change mid-quiz, a broken source link) and `node tests/offline-test.js` (offline use, a failed first install, other pages not answered with the app, another app's files left alone, at most one update check an hour).
 - The calculator never guesses: an empty, zero, negative or impossible ratio or tank size shows a prompt instead of an amount, and a mix stronger than 1:16 shows the crop warning.
 - `build.py` compares each number with its unit, and each ratio, between languages: a swapped dose fails the build. When Chinese or Malay writes a unit as a word (吨, tan), add it to the unit-word list in `pairs()`.
 - **Never touch other apps on the same address.** Soil Recovery, PlantPhysiology and this app all live on stanleywoosweeleong.github.io, so:

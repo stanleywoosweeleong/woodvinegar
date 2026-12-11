@@ -34,13 +34,13 @@ p{margin:0 0 .8em}
 .brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1;text-decoration:none;color:inherit}
 .brand svg{flex:none}
 .brand>span{min-width:0;overflow:hidden}
-.brand b{display:block;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{display:block;font-size:1.4rem;font-weight:800;letter-spacing:-.01em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:block;color:var(--muted);font-size:.84rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ibtn{flex:none;min-width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;cursor:pointer}
 .ibtn svg{width:22px;height:22px}
 .ibtn .lbl{font-size:.95rem;font-weight:700}
-@media (max-width:420px){.ibtn .lbl{display:none}.brand b{font-size:1.05rem}}
-@media (max-width:380px){.brand svg{display:none}} /* small phones: the full app name matters more than the icon */
+@media (max-width:520px){.ibtn .lbl{display:none}.brand b{font-size:1.3rem}}
+@media (max-width:365px){.brand svg{display:none}} /* small phones: the full app name matters more than the icon */
 
 /* tab strip */
 .tabs{position:sticky;top:calc(61px + env(safe-area-inset-top,0px));z-index:19;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
@@ -208,7 +208,7 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 
 <header class="top">
   <a class="brand" href="#home" id="brand">
-    <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5A3210"/><path d="M24 14h16v8l6 8v22a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V30l6-8z" fill="#F3D9A8"/><path d="M19 36h26v16a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4z" fill="#D9902B"/><rect x="23" y="10" width="18" height="6" rx="2" fill="#2F6B2A"/><path d="M32 40c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#FFF3DC"/></svg>
+    <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5A3210"/><path d="M24 14h16v8l6 8v22a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V30l6-8z" fill="#F3D9A8"/><path d="M19 36h26v16a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4z" fill="#D9902B"/><rect x="23" y="10" width="18" height="6" rx="2" fill="#2F6B2A"/><path d="M32 40c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z" fill="#FFF3DC"/></svg>
     <span><b data-t="ui.appName">Wood Vinegar</b></span>
   </a>
   <button type="button" class="ibtn" id="langBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lbl" data-t="ui.langShort">EN</span><span class="sr" data-t="ui.language">Language</span></button>
