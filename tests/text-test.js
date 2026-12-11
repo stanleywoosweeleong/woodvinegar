@@ -33,6 +33,18 @@ let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); 
     ok(!r.small.length, `${L}: all text at least 15 px on a 390 px phone ${r.small.slice(0, 5).join(', ')}`);
     ok(!r.light.length, `${L}: no text lighter than 450 ${r.light.slice(0, 5).join(', ')}`);
     ok(!r.spill.length, `${L}: picture labels stay inside their pictures ${r.spill.slice(0, 5).join(', ')}`);
+    // the "new version" notice: its words and button must not be squeezed into a narrow column
+    for (const width of [360, 390]) {
+      await p.setViewportSize({ width, height: 844 });
+      const t = await p.evaluate(() => {
+        const box = document.querySelector('#toast'); box.hidden = false;
+        const lh = e => parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.3;
+        const msg = box.querySelector('span'), go = box.querySelector('#toastGo'), r = box.getBoundingClientRect();
+        const out = { msgLines: Math.round(msg.getBoundingClientRect().height / lh(msg)), goLines: Math.round((go.scrollHeight - 0) / lh(go)), left: r.left, right: innerWidth - r.right };
+        box.hidden = true; return out;
+      });
+      ok(t.msgLines <= 2 && t.goLines <= 1 && t.left >= 0 && t.right >= 0, `${L} ${width}px: update notice fits on one or two lines, button on one (${JSON.stringify(t)})`);
+    }
     await ctx.close();
   }
   await b.close();
